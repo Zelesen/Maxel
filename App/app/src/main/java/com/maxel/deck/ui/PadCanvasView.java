@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * OpenPixel Deck frosted dot-grid trackpad with glowing cyan square pointer trail.
+ * Maxel Deck frosted dot-grid trackpad with glowing cyan square pointer trail.
  */
 public final class PadCanvasView extends View {
     public interface PadActionSink {
@@ -292,7 +292,7 @@ public final class PadCanvasView extends View {
         surfacePaint.setColor(lightSurface ? Color.argb(210, 250, 252, 255) : Color.argb(32, 255, 255, 255));
         canvas.drawRoundRect(bounds, rad, rad, surfacePaint);
 
-        // Signature OpenPixel Deck radial cyan-white dot-matrix touch indicator
+        // Signature Maxel Deck radial cyan-white dot-matrix touch indicator
         int ar = Color.red(accentColor), ag = Color.green(accentColor), ab = Color.blue(accentColor);
         float clusterX = activeCursorX >= 0f ? activeCursorX : w * 0.62f;
         float clusterY = activeCursorY >= 0f ? activeCursorY : h * 0.54f;
