@@ -35,7 +35,7 @@ public:
     IDWriteFactory* WriteFactory() const { return m_dwriteFactory; }
     float DpiScale() const { return m_dpiScale; }
 
-    // Geometry Builders (Exact match to openpixel.com/assets/island.js)
+    // Geometry Builders (Exact match to maxel.com/assets/island.js)
     ID2D1PathGeometry* CreateIslandOrNotchPath(
         float left, float top, float width, float height,
         float cornerRadius, float notchFactor01, EdgePlacement edge);
