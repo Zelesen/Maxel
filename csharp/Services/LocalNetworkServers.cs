@@ -18,10 +18,10 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
+using Maxel.Core;
+using Maxel.Rendering;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // ========================================================================
     // Local Network Servers (Windows PC Side)
@@ -84,14 +84,14 @@ namespace OpenPixel.Services
                 if (_pcCert != null) return _pcCert;
                 try
                 {
-                string certPath = Path.Combine(ConfigManager.GetAppDataDirectory(), "openpixel_deck.pfx");
+                string certPath = Path.Combine(ConfigManager.GetAppDataDirectory(), "maxel_deck.pfx");
                 if (File.Exists(certPath))
                 {
                     try
                     {
                         _pcCert = X509CertificateLoader.LoadPkcs12FromFile(
                             certPath,
-                            "openpixel-local",
+                            "maxel-local",
                             X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.Exportable);
                     }
                     catch
@@ -106,14 +106,14 @@ namespace OpenPixel.Services
                 if (_pcCert == null)
                 {
                     using RSA rsa = RSA.Create(2048);
-                    var req = new CertificateRequest($"CN={Environment.MachineName}.openpixel.local", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+                    var req = new CertificateRequest($"CN={Environment.MachineName}.maxel.local", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
                     req.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, false));
                     using X509Certificate2 ephemeral = req.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(5));
-                    byte[] pfxBytes = ephemeral.Export(X509ContentType.Pfx, "openpixel-local");
+                    byte[] pfxBytes = ephemeral.Export(X509ContentType.Pfx, "maxel-local");
                     File.WriteAllBytes(certPath, pfxBytes);
                     _pcCert = X509CertificateLoader.LoadPkcs12(
                         pfxBytes,
-                        "openpixel-local",
+                        "maxel-local",
                         X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.Exportable);
                 }
 
@@ -297,11 +297,11 @@ namespace OpenPixel.Services
             return codeStr;
         }
 
-        // The QR in the "Send to your phone" card has to install OpenPixel on the
+        // The QR in the "Send to your phone" card has to install Maxel on the
         // phone, so it carries the published Android build instead of a custom
-        // scheme (a camera app cannot open openpixel-deck://) or the shelf page.
+        // scheme (a camera app cannot open maxel-deck://) or the shelf page.
         public const string AndroidAppDownloadUrl =
-            "https://github.com/JustNightt/OpenPixel/releases/latest/download/main.apk";
+            "https://github.com/JustNightt/Maxel/releases/latest/download/main.apk";
 
         public static string BuildShelfShareUrl(GlobalAppState state)
         {
@@ -322,7 +322,7 @@ namespace OpenPixel.Services
             {
                 // Only the fields the phone scanner consumes; keeping the payload short
                 // lets the code stay at a large, scannable module size (<= 213 bytes).
-                return $"openpixel-deck://pair?ip={state.LocalPrivateIp}&port={state.Settings.PcDeckTlsPort}&code={state.ActivePairingCode}&cert={state.PcCertFingerprint}";
+                return $"maxel-deck://pair?ip={state.LocalPrivateIp}&port={state.Settings.PcDeckTlsPort}&code={state.ActivePairingCode}&cert={state.PcCertFingerprint}";
             }
         }
 
@@ -330,7 +330,7 @@ namespace OpenPixel.Services
         {
             replyJson = "";
             if (state == null || string.IsNullOrEmpty(msg)) return false;
-            if (!msg.StartsWith("OPENPIXEL_DECK_DISCOVER", StringComparison.Ordinal))
+            if (!msg.StartsWith("MAXEL_DECK_DISCOVER", StringComparison.Ordinal))
             {
                 return false;
             }
@@ -566,7 +566,7 @@ namespace OpenPixel.Services
                 return true;
             }
 
-            outJson = $"{{\"app\":\"OpenPixel\",\"version\":\"{AutoUpdater.CurrentVersion}\",\"loopback\":true}}";
+            outJson = $"{{\"app\":\"Maxel\",\"version\":\"{AutoUpdater.CurrentVersion}\",\"loopback\":true}}";
             return true;
         }
 
@@ -677,7 +677,7 @@ namespace OpenPixel.Services
                 {
                     using var form = new Form
                     {
-                        Text = "OpenPixel Deck — Pairing Request",
+                        Text = "Maxel Deck — Pairing Request",
                         Width = 420,
                         Height = 230,
                         FormBorderStyle = FormBorderStyle.FixedDialog,
@@ -692,7 +692,7 @@ namespace OpenPixel.Services
 
                     var lblTitle = new Label
                     {
-                        Text = "Allow new OpenPixel Deck device?",
+                        Text = "Allow new Maxel Deck device?",
                         Left = 20,
                         Top = 18,
                         Width = 370,
@@ -807,7 +807,7 @@ namespace OpenPixel.Services
             if (path.Equals("/shelf", StringComparison.OrdinalIgnoreCase))
             {
                 var sb = new StringBuilder();
-                sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>OpenPixel Files</title>");
+                sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Maxel Files</title>");
                 sb.Append("<style>");
                 sb.Append("*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f4f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:22px 18px 40px;max-width:560px;margin-inline:auto}");
                 sb.Append(".top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}h1{font-size:20px;margin:0;font-weight:700}.sub{color:#8e8e98;font-size:13px;margin:4px 0 0}");
@@ -837,7 +837,7 @@ namespace OpenPixel.Services
                     }
                     if (state.ShelfFiles.Count == 0)
                     {
-                        sb.Append("<div class='empty'>No files on the PC shelf yet.<br>Drop files on the OpenPixel island or click <strong>+ Pick files from PC</strong> in the QR card, then tap Refresh.</div>");
+                        sb.Append("<div class='empty'>No files on the PC shelf yet.<br>Drop files on the Maxel island or click <strong>+ Pick files from PC</strong> in the QR card, then tap Refresh.</div>");
                     }
                     else
                     {
@@ -974,14 +974,14 @@ namespace OpenPixel.Services
                         state.Notifications.Insert(0, new NotificationItem
                         {
                             Id = ConfigManager.GetTickMs(),
-                            AppName = "OpenPixel Deck",
+                            AppName = "Maxel Deck",
                             Title = $"Pair request: {deviceName}",
                             Body = $"{model} ({osVer}) from {remoteIp}",
                             TimeStr = DateTime.Now.ToString("HH:mm"),
                             RelativeStr = "Just now"
                         });
                         state.ToastPopupType = TopPopupType.Notice;
-                        state.ToastTitle = "OpenPixel Deck Pairing";
+                        state.ToastTitle = "Maxel Deck Pairing";
                         state.ToastSubtitle = $"Approve {deviceName} ({model})?";
                         state.ToastAccent = Color.FromArgb(255, 43, 228, 234);
                         state.ToastIsReminder = false;
@@ -1533,7 +1533,7 @@ namespace OpenPixel.Services
                 return ("200 OK", "application/json", Encoding.UTF8.GetBytes("{\"ok\":true}"), "");
             }
 
-            return ("200 OK", "application/json", Encoding.UTF8.GetBytes("{\"ok\":true,\"service\":\"OpenPixelDeck\"}"), "");
+            return ("200 OK", "application/json", Encoding.UTF8.GetBytes("{\"ok\":true,\"service\":\"MaxelDeck\"}"), "");
         }
 
         internal static void ExecutePadCommand(string act, int dx = 0, int dy = 0, string text = "")
