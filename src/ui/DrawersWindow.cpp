@@ -129,7 +129,7 @@ void DrawersWindow::Initialize(HINSTANCE hInst, GlobalAppState& state) {
     wc.lpfnWndProc = DrawerWndProc;
     wc.hInstance = hInst;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
-    wc.lpszClassName = L"OpenPixelDrawerWnd";
+    wc.lpszClassName = L"MaxelDrawerWnd";
     RegisterClassExW(&wc);
 
     int scrW = GetSystemMetrics(SM_CXSCREEN);
@@ -137,21 +137,21 @@ void DrawersWindow::Initialize(HINSTANCE hInst, GlobalAppState& state) {
     // 0: Synced Lyrics Drawer (docked under island)
     state.hwndLyricsDrawer = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        wc.lpszClassName, L"OpenPixel Lyrics Drawer", WS_POPUP,
+        wc.lpszClassName, L"Maxel Lyrics Drawer", WS_POPUP,
         (scrW - 380) / 2, 168, 380, 190, nullptr, nullptr, hInst, nullptr);
     SetWindowLongPtrW(state.hwndLyricsDrawer, GWLP_USERDATA, 0);
 
     // 1: Movable Twitch & YouTube Stream Chat Drawer
     state.hwndChatDrawer = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        wc.lpszClassName, L"OpenPixel Stream Chat Drawer", WS_POPUP,
+        wc.lpszClassName, L"Maxel Stream Chat Drawer", WS_POPUP,
         scrW - 340, 90, 310, 210, nullptr, nullptr, hInst, nullptr);
     SetWindowLongPtrW(state.hwndChatDrawer, GWLP_USERDATA, 1);
 
     // 2: Lazy-Loaded Web Drawer (under island, dormant until opened)
     state.hwndWebDrawer = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        wc.lpszClassName, L"OpenPixel Web Drawer", WS_POPUP,
+        wc.lpszClassName, L"Maxel Web Drawer", WS_POPUP,
         (scrW - 420) / 2, 248, 420, 240, nullptr, nullptr, hInst, nullptr);
     SetWindowLongPtrW(state.hwndWebDrawer, GWLP_USERDATA, 2);
 }
