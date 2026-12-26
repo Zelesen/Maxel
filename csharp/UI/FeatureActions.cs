@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     public static class FeatureActions
     {
@@ -185,7 +185,7 @@ namespace OpenPixel.UI
             if (state == null) return;
             using var dlg = new Form
             {
-                Text = "Connect Discord to OpenPixel",
+                Text = "Connect Discord to Maxel",
                 Width = 480,
                 Height = 400,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
@@ -212,7 +212,7 @@ namespace OpenPixel.UI
             var steps = new Label
             {
                 Text =
-                    "1. Click 'Open Discord Portal' → click 'New Application' → name it OpenPixel.\n" +
+                    "1. Click 'Open Discord Portal' → click 'New Application' → name it Maxel.\n" +
                     "2. In the left menu click 'OAuth2' → under 'Redirects' click 'Add Redirect',\n" +
                     "    paste  http://localhost  (click Copy URL below) → click 'Save Changes'.\n" +
                     "3. Still on 'OAuth2', copy your Client ID and click 'Reset Secret' to copy Secret.\n" +
@@ -384,7 +384,7 @@ namespace OpenPixel.UI
 
             var dlg = new Form
             {
-                Text = Localization.T("Turn on Discord in OpenPixel"),
+                Text = Localization.T("Turn on Discord in Maxel"),
                 Width = 520,
                 Height = 610,
                 FormBorderStyle = FormBorderStyle.FixedSingle,
@@ -401,7 +401,7 @@ namespace OpenPixel.UI
 
             var title = new Label
             {
-                Text = Localization.T("Turn on Discord in OpenPixel"),
+                Text = Localization.T("Turn on Discord in Maxel"),
                 Font = new Font("Segoe UI", 14.5f, FontStyle.Bold),
                 ForeColor = Color.White,
                 Left = 24, Top = 18, Width = 460, Height = 30
@@ -423,7 +423,7 @@ namespace OpenPixel.UI
             var card1 = MakeStepCard(80, 82);
             var step1 = new Label
             {
-                Text = "1.  " + Localization.T("Open the Discord page, click New Application, and name it OpenPixel."),
+                Text = "1.  " + Localization.T("Open the Discord page, click New Application, and name it Maxel."),
                 ForeColor = Color.FromArgb(224, 227, 236),
                 Left = 14, Top = 10, Width = 432, Height = 32
             };
