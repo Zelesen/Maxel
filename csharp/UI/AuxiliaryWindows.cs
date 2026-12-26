@@ -10,12 +10,12 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 using SkiaSharp;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // Auxiliary window manager.
@@ -935,9 +935,9 @@ namespace OpenPixel.UI
                 string dir = Path.GetDirectoryName(path) ?? "";
                 string file = Path.GetFileName(path);
                 _webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
-                    "openpixel.wallpaper", dir, CoreWebView2HostResourceAccessKind.Allow);
+                    "maxel.wallpaper", dir, CoreWebView2HostResourceAccessKind.Allow);
 
-                string url = "https://openpixel.wallpaper/" + Uri.EscapeDataString(file);
+                string url = "https://maxel.wallpaper/" + Uri.EscapeDataString(file);
                 var s = _state.Settings;
                 float hue = ((s.WallpaperHue % 360.0f) + 360.0f) % 360.0f;
                 float sat = Math.Clamp(s.WallpaperSaturation, 0.0f, 200.0f);
@@ -2916,7 +2916,7 @@ namespace OpenPixel.UI
             }
             else
             {
-                items.Add(new TaskbarGlassMenuItem { Label = "OpenPixel Dock", IsHeader = true });
+                items.Add(new TaskbarGlassMenuItem { Label = "Maxel Dock", IsHeader = true });
                 items.Add(TaskbarGlassMenuItem.Separator());
                 items.Add(new TaskbarGlassMenuItem
                 {
@@ -2945,7 +2945,7 @@ namespace OpenPixel.UI
                 });
                 items.Add(new TaskbarGlassMenuItem
                 {
-                    Label = _state.Settings.TaskbarMacDockStyle ? "Switch to OpenPixel bar" : "Switch to macOS Dock",
+                    Label = _state.Settings.TaskbarMacDockStyle ? "Switch to Maxel bar" : "Switch to macOS Dock",
                     Icon = "layout-grid",
                     OnClick = () =>
                     {
@@ -3544,7 +3544,7 @@ namespace OpenPixel.UI
                     new RectangleF(0, 0, Width, Height), r, _state.Settings.Theme, minAlpha: 96, maxAlpha: 168);
             }
             _renderer.ApplyAntialiasedSkiaPathMask(cardPath);
-            // Crisp optical glass border matching OpenPixel's thin white rim
+            // Crisp optical glass border matching Maxel's thin white rim
             _renderer.StrokeAntialiasedSkiaPath(cardPath, 1.5f, Color.FromArgb(64, 0, 0, 0), Color.FromArgb(20, 0, 0, 0), 0, Height);
             _renderer.StrokeAntialiasedSkiaPath(cardPath, 1.05f, Color.FromArgb(148, 255, 255, 255), Color.FromArgb(42, 255, 255, 255), 0, Height);
 
