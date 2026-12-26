@@ -1,4 +1,4 @@
-package com.openpixel.deck.service;
+package com.maxel.deck.service;
 
 import java.util.HashMap;
 import java.util.Locale;
