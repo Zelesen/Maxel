@@ -12,14 +12,14 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
+using Maxel.Core;
+using Maxel.Rendering;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     /// <summary>
-    /// Exact 1:1 iOS / iPadOS Liquid Glass Web App (PWA) replica of OpenPixel Deck (Android),
-    /// served directly by OpenPixel PC over local Wi-Fi at /ios.
+    /// Exact 1:1 iOS / iPadOS Liquid Glass Web App (PWA) replica of Maxel Deck (Android),
+    /// served directly by Maxel PC over local Wi-Fi at /ios.
     /// Reuses LocalNetworkServers PC action, thumbnail, icon, audio, and telemetry helpers directly.
     /// </summary>
     public static class IosDeckWebApp
@@ -54,7 +54,7 @@ namespace OpenPixel.Services
                     if (AuthorizedTokens.Contains(tok)) { issuedToken = tok; return true; }
                 }
                 // Also accept persisted tokens from PairedDeckDevices so iOS never gets stuck
-                // "Connecting forever" or loses pairing after OpenPixel restarts!
+                // "Connecting forever" or loses pairing after Maxel restarts!
                 bool persisted = false;
                 lock (state.SyncRoot)
                 {
@@ -120,8 +120,8 @@ namespace OpenPixel.Services
                 string startUrl = string.IsNullOrEmpty(tokQ) ? "/ios" : $"/ios?tok={Uri.EscapeDataString(tokQ)}";
                 string manifest = JsonSerializer.Serialize(new
                 {
-                    name = "OpenPixel Deck",
-                    short_name = "OpenPixel",
+                    name = "Maxel Deck",
+                    short_name = "Maxel",
                     start_url = startUrl,
                     display = "standalone",
                     background_color = "#090A0D",
@@ -668,10 +668,10 @@ namespace OpenPixel.Services
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="OpenPixel">
+<meta name="apple-mobile-web-app-title" content="Maxel">
 <link rel="manifest" id="manifestLink" href="/ios/manifest.json">
 <link rel="apple-touch-icon" href="/ios/icon.svg">
-<title>OpenPixel Deck</title>
+<title>Maxel Deck</title>
 <style>
   :root {
     --accent: #2BE4EA;
@@ -1456,7 +1456,7 @@ namespace OpenPixel.Services
         </div>
       </div>
 
-      <div class="ver-footer">OpenPixel Deck &middot; iOS Beta</div>
+      <div class="ver-footer">Maxel Deck &middot; iOS Beta</div>
     </div>
   </div>
 
@@ -1472,7 +1472,7 @@ namespace OpenPixel.Services
 <div class="pin-overlay" id="pinOverlay">
   <div class="glass-card" style="width:100%;max-width:340px;text-align:center;padding:24px 18px">
     <div style="font-size:18px;font-weight:600;margin-bottom:6px">Pair with Windows PC</div>
-    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Enter the 6-digit code shown in OpenPixel's Phone tab</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Enter the 6-digit code shown in Maxel's Phone tab</div>
     <input id="pinInput" type="tel" maxlength="6" placeholder="000000" style="width:180px;text-align:center;font-size:26px;letter-spacing:6px;padding:10px;border-radius:14px;border:1px solid var(--card-rim);background:rgba(0,0,0,0.35);color:#fff;margin-bottom:12px">
     <button class="btn-primary-full pressable" style="margin-top:0" onclick="submitPin()">Connect</button>
     <div id="pinErr" style="color:var(--danger-ink);font-size:12px;margin-top:8px"></div>
@@ -2359,7 +2359,7 @@ function wakePcInfo() {
   openModal(`
     <div style="font-size:17px;font-weight:600;margin-bottom:8px">Wake-on-LAN Ready</div>
     <div style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px">
-      OpenPixel PC stays reachable over Wi-Fi when you use <strong>Sleep</strong> (lid-close standby). For cold boot, your PC's Magic Packet details are:<br><br>
+      Maxel PC stays reachable over Wi-Fi when you use <strong>Sleep</strong> (lid-close standby). For cold boot, your PC's Magic Packet details are:<br><br>
       <strong>MAC:</strong> <code>${esc(mac)}</code><br>
       <strong>Local IP:</strong> <code>${esc(ip)}</code>
     </div>
@@ -2661,7 +2661,7 @@ setInterval(pollState, 1000);
 <meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'>
 <meta name='apple-mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
-<title>OpenPixel Second Monitor</title>
+<title>Maxel Second Monitor</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;background:#050608;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;overflow:hidden;user-select:none}
