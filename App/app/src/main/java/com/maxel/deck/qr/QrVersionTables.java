@@ -1,4 +1,4 @@
-package com.openpixel.deck.qr;
+package com.maxel.deck.qr;
 
 /**
  * ISO/IEC 18004 tables for QR Versions 1-14 across ECC levels M, L, H, Q,
