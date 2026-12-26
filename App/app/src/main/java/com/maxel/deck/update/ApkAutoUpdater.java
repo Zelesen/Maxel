@@ -1,4 +1,4 @@
-package com.openpixel.deck.update;
+package com.maxel.deck.update;
 
 import android.app.Activity;
 import android.app.PendingIntent;
@@ -31,16 +31,16 @@ import java.util.List;
 
 /**
  * Direct GitHub Releases in-app auto-updater for Android (zero Google Play Store dependency).
- * Checks https://api.github.com/repos/JustNightt/OpenPixel/releases/latest,
+ * Checks https://api.github.com/repos/JustNightt/Maxel/releases/latest,
  * automatically downloads the newer main.apk in the background, and installs it in-place
  * via Android's native PackageInstaller.Session + BroadcastReceiver API (Android 12-16 compliant)
  * with USER_ACTION_NOT_REQUIRED so future updates install automatically while preserving paired PC secrets.
  */
 public final class ApkAutoUpdater {
 
-    public static final String ACTION_INSTALL_RESULT = "com.openpixel.deck.ACTION_INSTALL_UPDATE";
+    public static final String ACTION_INSTALL_RESULT = "com.maxel.deck.ACTION_INSTALL_UPDATE";
     private static final String LATEST_RELEASE_API =
-            "https://api.github.com/repos/JustNightt/OpenPixel/releases/latest";
+            "https://api.github.com/repos/JustNightt/Maxel/releases/latest";
 
     public interface Callback {
         void onDownloading(String versionTag, int percent);
@@ -138,7 +138,7 @@ public final class ApkAutoUpdater {
 
         if (!activity.getPackageManager().canRequestPackageInstalls()) {
             Toast.makeText(activity,
-                    "Enable 'Install unknown apps' for OpenPixel Deck, then tap Update again.",
+                    "Enable 'Install unknown apps' for Maxel Deck, then tap Update again.",
                     Toast.LENGTH_LONG).show();
             Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     Uri.parse("package:" + activity.getPackageName()));
@@ -176,7 +176,7 @@ public final class ApkAutoUpdater {
                 session = installer.openSession(sessionId);
 
                 try (InputStream in = new FileInputStream(apkFile);
-                     OutputStream out = session.openWrite("openpixel_update.apk", 0, apkFile.length())) {
+                     OutputStream out = session.openWrite("maxel_update.apk", 0, apkFile.length())) {
                     byte[] buf = new byte[65536];
                     int n;
                     while ((n = in.read(buf)) > 0) {
@@ -259,7 +259,7 @@ public final class ApkAutoUpdater {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(12000);
-        conn.setRequestProperty("User-Agent", "OpenPixelDeck-Android");
+        conn.setRequestProperty("User-Agent", "MaxelDeck-Android");
         conn.setRequestProperty("Accept", "application/vnd.github+json");
         if (conn.getResponseCode() != 200) return null;
         StringBuilder sb = new StringBuilder();
@@ -280,7 +280,7 @@ public final class ApkAutoUpdater {
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
-            conn.setRequestProperty("User-Agent", "OpenPixelDeck-Android");
+            conn.setRequestProperty("User-Agent", "MaxelDeck-Android");
             int code = conn.getResponseCode();
             if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                 String loc = conn.getHeaderField("Location");
