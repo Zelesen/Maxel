@@ -8,9 +8,9 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     /// <summary>
     /// One published Windows build: its tag, release notes and the installer asset.
@@ -27,7 +27,7 @@ namespace OpenPixel.Services
     }
 
     /// <summary>
-    /// Zero-dependency GitHub Releases updater for Windows (OpenPixel.exe).
+    /// Zero-dependency GitHub Releases updater for Windows (Maxel.exe).
     /// Reads the published release list, downloads one Windows asset, and swaps it
     /// in on restart. Nothing is installed unless the user pressed a button or
     /// turned on "Auto-update latest features".
@@ -35,10 +35,10 @@ namespace OpenPixel.Services
     public static class AutoUpdater
     {
         public const string RepoOwner = "JustNightt";
-        public const string RepoName = "OpenPixel";
-        // Generated from version.txt by OpenPixel.csproj. AssemblyInfo, the tray,
+        public const string RepoName = "Maxel";
+        // Generated from version.txt by Maxel.csproj. AssemblyInfo, the tray,
         // the Settings About pane and the Android build all use this same number.
-        public const string CurrentVersion = OpenPixel.Core.AppVersion.Value;
+        public const string CurrentVersion = Maxel.Core.AppVersion.Value;
 
         private const string ReleasesApi =
             $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases?per_page=50";
@@ -63,7 +63,7 @@ namespace OpenPixel.Services
         private static volatile string _stagedPath = "";
         private static volatile bool _stagedIsZip = false;
 
-        /// <summary>Called to close OpenPixel so the installer can replace the EXE.</summary>
+        /// <summary>Called to close Maxel so the installer can replace the EXE.</summary>
         public static Action RequestExit { get; set; }
 
         /// <summary>True while a version is downloading or being prepared.</summary>
@@ -97,15 +97,15 @@ namespace OpenPixel.Services
         // The restarted app reads it once and shows "Update installed".
         private static string UpdateMarkerPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "OpenPixel", "last_update.txt");
+            "Maxel", "last_update.txt");
 
         private static string UpdateAttemptPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "OpenPixel", "last_attempt.txt");
+            "Maxel", "last_attempt.txt");
 
         private static string UpdatesRoot => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "OpenPixel", "updates");
+            "Maxel", "updates");
 
         private static bool RecentlyAttemptedSameTag(string tag)
         {
@@ -149,7 +149,7 @@ namespace OpenPixel.Services
                 {
                     state.ToastPopupType = TopPopupType.Notice;
                     state.ToastTitle = "Version installed";
-                    state.ToastSubtitle = $"OpenPixel {tag} is now running";
+                    state.ToastSubtitle = $"Maxel {tag} is now running";
                     state.ToastAccent = Color.FromArgb(255, 48, 209, 88);
                     state.ToastIsReminder = false;
                     state.ToastActive = true;
@@ -163,7 +163,7 @@ namespace OpenPixel.Services
         {
             var handler = new HttpClientHandler { AllowAutoRedirect = true };
             var client = new HttpClient(handler) { Timeout = timeout };
-            try { client.DefaultRequestHeaders.UserAgent.ParseAdd($"OpenPixel/{CurrentVersion}"); } catch { }
+            try { client.DefaultRequestHeaders.UserAgent.ParseAdd($"Maxel/{CurrentVersion}"); } catch { }
             try { client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json"); } catch { }
             return client;
         }
@@ -284,7 +284,7 @@ namespace OpenPixel.Services
                             string lower = assetName.ToLowerInvariant();
                             if (lower.EndsWith(".zip") && !lower.Contains("android") && !lower.Contains("apk"))
                             {
-                                if (string.IsNullOrEmpty(zipUrl) || lower.Contains("openpixel") || lower.Contains("win"))
+                                if (string.IsNullOrEmpty(zipUrl) || lower.Contains("maxel") || lower.Contains("win"))
                                 {
                                     zipUrl = assetUrl;
                                     zipName = assetName;
@@ -293,8 +293,8 @@ namespace OpenPixel.Services
                             }
                             else if (lower.EndsWith(".exe"))
                             {
-                                // Prefer the canonical "openpixel.exe"; ignore other tools.
-                                if (string.IsNullOrEmpty(exeUrl) || lower.Contains("openpixel"))
+                                // Prefer the canonical "maxel.exe"; ignore other tools.
+                                if (string.IsNullOrEmpty(exeUrl) || lower.Contains("maxel"))
                                 {
                                     exeUrl = assetUrl;
                                     exeName = assetName;
@@ -468,7 +468,7 @@ namespace OpenPixel.Services
                 _stagedPath = path;
                 _stagedIsZip = release.IsZip;
 
-                SetStatus($"Installing {release.Tag} \u00b7 OpenPixel restarts now", 100);
+                SetStatus($"Installing {release.Tag} \u00b7 Maxel restarts now", 100);
                 await Task.Delay(TimeSpan.FromMilliseconds(1200)).ConfigureAwait(false);
                 ApplyStagedUpdateAndRestart(RequestExit);
             }
@@ -609,7 +609,7 @@ namespace OpenPixel.Services
                     {
                         if (Directory.Exists(blocker)) Directory.Delete(blocker, recursive: true);
                         if (!File.Exists(blocker))
-                            File.WriteAllText(blocker, $"OpenPixel is pinned to {targetTag}; this version is not installed automatically.", Encoding.UTF8);
+                            File.WriteAllText(blocker, $"Maxel is pinned to {targetTag}; this version is not installed automatically.", Encoding.UTF8);
                     }
                     catch { }
                 }
@@ -648,19 +648,19 @@ namespace OpenPixel.Services
                 string escExe = exePath.Replace("'", "''");
                 string escTag = (_stagedTag ?? "").Replace("'", "''");
                 string escMarker = UpdateMarkerPath.Replace("'", "''");
-                string targetExe = Path.Combine(appDir, "OpenPixel.exe").Replace("'", "''");
+                string targetExe = Path.Combine(appDir, "Maxel.exe").Replace("'", "''");
 
                 sb.AppendLine("for ($i = 0; $i -lt 40; $i++) {");
                 sb.AppendLine("  if (-not (Get-Process -Id $targetPid -ErrorAction SilentlyContinue)) { break }");
                 sb.AppendLine("  Start-Sleep -Milliseconds 250");
                 sb.AppendLine("}");
-                // Kill main process AND any sibling OpenPixel process (e.g. --watchdog) running from the same folder
+                // Kill main process AND any sibling Maxel process (e.g. --watchdog) running from the same folder
                 sb.AppendLine("Stop-Process -Id $targetPid -Force -ErrorAction SilentlyContinue");
-                sb.AppendLine($"Get-Process -Name 'OpenPixel*' -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -and $_.Path.StartsWith('{escAppDir}', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force -ErrorAction SilentlyContinue");
+                sb.AppendLine($"Get-Process -Name 'Maxel*' -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -and $_.Path.StartsWith('{escAppDir}', [StringComparison]::OrdinalIgnoreCase) }} | Stop-Process -Force -ErrorAction SilentlyContinue");
                 sb.AppendLine("Start-Sleep -Milliseconds 450");
 
                 // Only write the "installed" marker after every file copied cleanly.
-                // Always relaunch OpenPixel.exe (never a stale versioned filename like OpenPixel-v0.5.139.exe).
+                // Always relaunch Maxel.exe (never a stale versioned filename like Maxel-v0.5.139.exe).
                 sb.AppendLine("$ok = $false");
                 sb.AppendLine("try {");
                 sb.AppendLine("  $ErrorActionPreference = 'Stop'");
@@ -672,7 +672,7 @@ namespace OpenPixel.Services
                     sb.AppendLine($"  $srcRoot = '{extractDir}'");
                     sb.AppendLine("  $entries = @(Get-ChildItem -Path $srcRoot)");
                     sb.AppendLine("  if ($entries.Count -eq 1 -and $entries[0].PSIsContainer) { $srcRoot = $entries[0].FullName }");
-                    sb.AppendLine($"  if (-not (Test-Path (Join-Path $srcRoot 'OpenPixel.dll'))) {{ Remove-Item (Join-Path '{escAppDir}' 'OpenPixel.dll') -Force -ErrorAction SilentlyContinue }}");
+                    sb.AppendLine($"  if (-not (Test-Path (Join-Path $srcRoot 'Maxel.dll'))) {{ Remove-Item (Join-Path '{escAppDir}' 'Maxel.dll') -Force -ErrorAction SilentlyContinue }}");
                     sb.AppendLine("  for ($try = 0; $try -lt 5; $try++) {");
                     sb.AppendLine("    try {");
                     sb.AppendLine($"      Copy-Item -Path (Join-Path $srcRoot '*') -Destination '{escAppDir}' -Recurse -Force");
@@ -690,7 +690,7 @@ namespace OpenPixel.Services
                     sb.AppendLine("    } catch { Start-Sleep -Milliseconds 400 }");
                     sb.AppendLine("  }");
                     sb.AppendLine("  if ($ok) {");
-                    sb.AppendLine($"    foreach ($f in @('OpenPixel.dll','OpenPixel.deps.json','OpenPixel.runtimeconfig.json','libSkiaSharp.dll','WebView2Loader.dll','openpixel_native.dll')) {{ Remove-Item (Join-Path '{escAppDir}' $f) -Force -ErrorAction SilentlyContinue }}");
+                    sb.AppendLine($"    foreach ($f in @('Maxel.dll','Maxel.deps.json','Maxel.runtimeconfig.json','libSkiaSharp.dll','WebView2Loader.dll','maxel_native.dll')) {{ Remove-Item (Join-Path '{escAppDir}' $f) -Force -ErrorAction SilentlyContinue }}");
                     sb.AppendLine("  }");
                     sb.AppendLine($"  $ok = $ok -and (Test-Path '{targetExe}')");
                 }
