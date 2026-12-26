@@ -5,11 +5,11 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // One dock entry: a pinned shortcut, a running window, or both.
     public sealed class TaskbarApp
@@ -527,7 +527,7 @@ namespace OpenPixel.UI
                             procName.Equals("TextInputHost", StringComparison.OrdinalIgnoreCase) ||
                             procName.Equals("LockApp", StringComparison.OrdinalIgnoreCase) ||
                             procName.Equals("OpenPlayer", StringComparison.OrdinalIgnoreCase) ||
-                            procName.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase))
+                            procName.Equals("Maxel", StringComparison.OrdinalIgnoreCase))
                         {
                             return true;
                         }
