@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace OpenPixel.Core
+namespace Maxel.Core
 {
     public enum NotchInputKind
     {
@@ -238,16 +238,16 @@ namespace OpenPixel.Core
 
     public static class FeatureCredentialTargets
     {
-        public const string DiscordToken = "OpenPixel/Discord/AccessToken";
-        public const string DiscordRefreshToken = "OpenPixel/Discord/RefreshToken";
-        public const string DiscordClientSecret = "OpenPixel/Discord/ClientSecret";
-        public const string SteamApiKey = "OpenPixel/Friends/SteamApiKey";
-        public const string XboxApiKey = "OpenPixel/Friends/XboxApiKey";
+        public const string DiscordToken = "Maxel/Discord/AccessToken";
+        public const string DiscordRefreshToken = "Maxel/Discord/RefreshToken";
+        public const string DiscordClientSecret = "Maxel/Discord/ClientSecret";
+        public const string SteamApiKey = "Maxel/Friends/SteamApiKey";
+        public const string XboxApiKey = "Maxel/Friends/XboxApiKey";
 
         public static string AiApiKey(string provider)
         {
             string p = string.IsNullOrWhiteSpace(provider) ? "OpenAI" : provider.Trim().ToLowerInvariant();
-            return "OpenPixel/AI/" + p;
+            return "Maxel/AI/" + p;
         }
     }
 }
