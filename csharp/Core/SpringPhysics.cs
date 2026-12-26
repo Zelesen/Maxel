@@ -1,6 +1,6 @@
 using System;
 
-namespace OpenPixel.Core
+namespace Maxel.Core
 {
     public readonly struct SpringSpec
     {
