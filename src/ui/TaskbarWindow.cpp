@@ -28,7 +28,7 @@ static BOOL CALLBACK EnumTaskbarWindowsProc(HWND hwnd, LPARAM lParam) {
 
     wchar_t title[128] = {};
     if (GetWindowTextW(hwnd, title, 128) <= 0) return TRUE;
-    if (wcscmp(title, L"Program Manager") == 0 || wcscmp(title, L"OpenPixel") == 0) return TRUE;
+    if (wcscmp(title, L"Program Manager") == 0 || wcscmp(title, L"Maxel") == 0) return TRUE;
 
     auto* list = reinterpret_cast<std::vector<TaskbarAppItem>*>(lParam);
     if (list->size() >= 8) return FALSE;
@@ -260,7 +260,7 @@ static LRESULT CALLBACK TaskbarWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARA
             return 0;
         }
         case WM_DROPFILES: {
-            // 0.5.126: Dragging a file over an app on OpenPixel's taskbar brings its window forward
+            // 0.5.126: Dragging a file over an app on Maxel's taskbar brings its window forward
             if (s_hoveredAppIndex >= 0 && s_hoveredAppIndex < static_cast<int>(s_taskbarApps.size())) {
                 HWND target = s_taskbarApps[s_hoveredAppIndex].hwnd;
                 if (target && IsWindow(target)) SetForegroundWindow(target);
@@ -291,7 +291,7 @@ bool TaskbarWindow::CreateOrUpdate(HINSTANCE hInst, GlobalAppState& state) {
         wc.lpfnWndProc = TaskbarWndProc;
         wc.hInstance = hInst;
         wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
-        wc.lpszClassName = L"OpenPixelTaskbarWnd";
+        wc.lpszClassName = L"MaxelTaskbarWnd";
         RegisterClassExW(&wc);
 
         int scrW = GetSystemMetrics(SM_CXSCREEN);
@@ -302,7 +302,7 @@ bool TaskbarWindow::CreateOrUpdate(HINSTANCE hInst, GlobalAppState& state) {
         state.hwndTaskbar = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_ACCEPTFILES,
             wc.lpszClassName,
-            L"OpenPixel Taskbar",
+            L"Maxel Taskbar",
             WS_POPUP,
             (scrW - wPx) / 2, scrH - hPx, wPx, hPx,
             nullptr, nullptr, hInst, nullptr);
