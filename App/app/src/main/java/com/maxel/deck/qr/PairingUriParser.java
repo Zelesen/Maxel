@@ -1,4 +1,4 @@
-package com.openpixel.deck.qr;
+package com.maxel.deck.qr;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -7,8 +7,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Pure-Java parser for OpenPixel Deck pairing URIs:
- *   openpixel-deck://pair?host=...&port=...&code=...&fp=...&mac=...&name=...
+ * Pure-Java parser for Maxel Deck pairing URIs:
+ *   maxel-deck://pair?host=...&port=...&code=...&fp=...&mac=...&name=...
  */
 public final class PairingUriParser {
     public static final class PairingPayload {
@@ -40,7 +40,7 @@ public final class PairingUriParser {
         int schemeSep = s.indexOf("://");
         if (schemeSep <= 0) return null;
         String scheme = s.substring(0, schemeSep).toLowerCase(Locale.US);
-        if (!"openpixel-deck".equals(scheme)) {
+        if (!"maxel-deck".equals(scheme)) {
             return null;
         }
 
