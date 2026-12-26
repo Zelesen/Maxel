@@ -8,10 +8,10 @@ using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using Xunit;
 
-namespace OpenPixel.E2E.Tests.Infrastructure;
+namespace Maxel.E2E.Tests.Infrastructure;
 
-[CollectionDefinition("OpenPixelE2E", DisableParallelization = true)]
-public sealed class OpenPixelE2ECollection : ICollectionFixture<E2ETestSessionFixture>
+[CollectionDefinition("MaxelE2E", DisableParallelization = true)]
+public sealed class MaxelE2ECollection : ICollectionFixture<E2ETestSessionFixture>
 {
 }
 
@@ -56,38 +56,38 @@ public sealed class E2ETestSessionFixture : IDisposable
 public static class TestWorkspace
 {
     public const string RunRegistrySubKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    public const string RunRegistryValueName = "OpenPixel";
+    public const string RunRegistryValueName = "Maxel";
 
     private static readonly Lazy<string> LazyRepoRoot = new(ResolveRepoRoot);
 
     public static string RepoRoot => LazyRepoRoot.Value;
 
-    public static string OpenPixelExePath
+    public static string MaxelExePath
     {
         get
         {
-            string rootExe = Path.Combine(RepoRoot, "OpenPixel.exe");
+            string rootExe = Path.Combine(RepoRoot, "Maxel.exe");
             if (File.Exists(rootExe)) return rootExe;
 
-            string releaseExe = Path.Combine(RepoRoot, "bin", "Release", "net10.0-windows", "OpenPixel.exe");
+            string releaseExe = Path.Combine(RepoRoot, "bin", "Release", "net10.0-windows", "Maxel.exe");
             if (File.Exists(releaseExe)) return releaseExe;
 
-            string debugExe = Path.Combine(RepoRoot, "bin", "Debug", "net10.0-windows", "OpenPixel.exe");
+            string debugExe = Path.Combine(RepoRoot, "bin", "Debug", "net10.0-windows", "Maxel.exe");
             if (File.Exists(debugExe)) return debugExe;
 
             return rootExe;
         }
     }
 
-    public static string LocalAppDataOpenPixelDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenPixel");
+    public static string LocalAppDataMaxelDir =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Maxel");
 
-    public static string RoamingAppDataOpenPixelDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OpenPixel");
+    public static string RoamingAppDataMaxelDir =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Maxel");
 
-    public static string SettingsJsonPath => Path.Combine(LocalAppDataOpenPixelDir, "settings.json");
+    public static string SettingsJsonPath => Path.Combine(LocalAppDataMaxelDir, "settings.json");
 
-    public static string DiagnosticLogPath => Path.Combine(RoamingAppDataOpenPixelDir, "openpixel.log");
+    public static string DiagnosticLogPath => Path.Combine(RoamingAppDataMaxelDir, "maxel.log");
 
     public static string RunRegistryKeyPath => @"HKCU\" + RunRegistrySubKey + @"\" + RunRegistryValueName;
 
@@ -105,14 +105,14 @@ public static class TestWorkspace
             var dir = new DirectoryInfo(seed);
             while (dir != null)
             {
-                if (File.Exists(Path.Combine(dir.FullName, "OpenPixel.csproj")))
+                if (File.Exists(Path.Combine(dir.FullName, "Maxel.csproj")))
                 {
                     return dir.FullName;
                 }
                 dir = dir.Parent;
             }
         }
-        throw new DirectoryNotFoundException("Could not locate OpenPixel.csproj walking up from BaseDirectory or CurrentDirectory.");
+        throw new DirectoryNotFoundException("Could not locate Maxel.csproj walking up from BaseDirectory or CurrentDirectory.");
     }
 
     public static string? ReadRunRegistryValue()
@@ -137,7 +137,7 @@ public static class TestWorkspace
 
     public static string CreateIsolatedTempDir(string prefix = "npx")
     {
-        string path = Path.Combine(Path.GetTempPath(), "OpenPixelE2E", $"{prefix}_{Guid.NewGuid():N}");
+        string path = Path.Combine(Path.GetTempPath(), "MaxelE2E", $"{prefix}_{Guid.NewGuid():N}");
         Directory.CreateDirectory(path);
         return path;
     }
@@ -159,16 +159,16 @@ public sealed class StateBackupGuard : IDisposable
         _localBackupDir = Path.Combine(_backupRoot, "local");
         _roamingBackupDir = Path.Combine(_backupRoot, "roaming");
 
-        _hadLocalDir = Directory.Exists(TestWorkspace.LocalAppDataOpenPixelDir);
+        _hadLocalDir = Directory.Exists(TestWorkspace.LocalAppDataMaxelDir);
         if (_hadLocalDir)
         {
-            CopyDirectory(TestWorkspace.LocalAppDataOpenPixelDir, _localBackupDir);
+            CopyDirectory(TestWorkspace.LocalAppDataMaxelDir, _localBackupDir);
         }
 
-        _hadRoamingDir = Directory.Exists(TestWorkspace.RoamingAppDataOpenPixelDir);
+        _hadRoamingDir = Directory.Exists(TestWorkspace.RoamingAppDataMaxelDir);
         if (_hadRoamingDir)
         {
-            CopyDirectory(TestWorkspace.RoamingAppDataOpenPixelDir, _roamingBackupDir);
+            CopyDirectory(TestWorkspace.RoamingAppDataMaxelDir, _roamingBackupDir);
         }
 
         _originalRunRegistryValue = TestWorkspace.ReadRunRegistryValue();
@@ -176,8 +176,8 @@ public sealed class StateBackupGuard : IDisposable
 
     public void Restore()
     {
-        RestoreDirectory(TestWorkspace.LocalAppDataOpenPixelDir, _hadLocalDir, _localBackupDir);
-        RestoreDirectory(TestWorkspace.RoamingAppDataOpenPixelDir, _hadRoamingDir, _roamingBackupDir);
+        RestoreDirectory(TestWorkspace.LocalAppDataMaxelDir, _hadLocalDir, _localBackupDir);
+        RestoreDirectory(TestWorkspace.RoamingAppDataMaxelDir, _hadRoamingDir, _roamingBackupDir);
         TestWorkspace.WriteRunRegistryValue(_originalRunRegistryValue);
     }
 
