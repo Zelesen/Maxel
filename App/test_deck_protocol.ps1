@@ -8,7 +8,7 @@ $Java = Join-Path $JavaBin "java.exe"
 
 if (-not (Test-Path $Javac)) { throw "JBR javac not found at $Javac" }
 
-$TempDir = Join-Path $env:TEMP ("OpenPixel_M6_Test_" + [Guid]::NewGuid().ToString("N"))
+$TempDir = Join-Path $env:TEMP ("Maxel_M6_Test_" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
 
 try {
@@ -20,11 +20,11 @@ try {
     New-Item -ItemType Directory -Force -Path $JavaOut | Out-Null
 
     $StubFiles = @(Get-ChildItem -Path (Join-Path $AppRoot "test_jvm\stubs") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
-    $QrFiles = @(Get-ChildItem -Path (Join-Path $AppRoot "app\src\main\java\com\openpixel\deck\qr") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
+    $QrFiles = @(Get-ChildItem -Path (Join-Path $AppRoot "app\src\main\java\com\maxel\deck\qr") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
     $NetFiles = @(
-        (Join-Path $AppRoot "app\src\main\java\com\openpixel\deck\network\WakeOnLanSender.java"),
-        (Join-Path $AppRoot "app\src\main\java\com\openpixel\deck\security\SecurePairingStore.java"),
-        (Join-Path $AppRoot "app\src\main\java\com\openpixel\deck\security\PinnedDeckClient.java")
+        (Join-Path $AppRoot "app\src\main\java\com\maxel\deck\network\WakeOnLanSender.java"),
+        (Join-Path $AppRoot "app\src\main\java\com\maxel\deck\security\SecurePairingStore.java"),
+        (Join-Path $AppRoot "app\src\main\java\com\maxel\deck\security\PinnedDeckClient.java")
     )
     $TestFiles = @(Get-ChildItem -Path (Join-Path $AppRoot "test_jvm\src") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
 
@@ -32,20 +32,20 @@ try {
     & $Javac --release 11 -d $JavaOut @AllJava
     if ($LASTEXITCODE -ne 0) { throw "Java test compilation failed" }
 
-    & $Java -cp $JavaOut com.openpixel.deck.test.DeckJvmTestRunner $TempDir
+    & $Java -cp $JavaOut com.maxel.deck.test.DeckJvmTestRunner $TempDir
     if ($LASTEXITCODE -ne 0) { throw "DeckJvmTestRunner failed" }
 
     # ========================================================================
     # 2. .NET 10 Live LocalNetworkServers Protocol Harness
     # ========================================================================
     Write-Host "=== [2/2] Compiling and running .NET 10 PC Deck Protocol Harness ==="
-    $OpenPixelOutDir = Join-Path $RepoRoot "bin\Release\net10.0-windows10.0.19041.0"
-    $OpenPixelDll = Join-Path $OpenPixelOutDir "OpenPixel.dll"
-    if (-not (Test-Path $OpenPixelDll)) {
-        $OpenPixelDll = Join-Path $RepoRoot "OpenPixel.dll"
+    $MaxelOutDir = Join-Path $RepoRoot "bin\Release\net10.0-windows10.0.19041.0"
+    $MaxelDll = Join-Path $MaxelOutDir "Maxel.dll"
+    if (-not (Test-Path $MaxelDll)) {
+        $MaxelDll = Join-Path $RepoRoot "Maxel.dll"
     }
-    if (-not (Test-Path $OpenPixelDll)) {
-        throw "OpenPixel.dll not found. Run dotnet build OpenPixel.csproj -c Release first."
+    if (-not (Test-Path $MaxelDll)) {
+        throw "Maxel.dll not found. Run dotnet build Maxel.csproj -c Release first."
     }
 
     $HarnessDir = Join-Path $TempDir "PcDeckHarness"
@@ -61,8 +61,8 @@ try {
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="OpenPixel">
-      <HintPath>$OpenPixelDll</HintPath>
+    <Reference Include="Maxel">
+      <HintPath>$MaxelDll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>
@@ -81,9 +81,9 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
 internal static class Program
 {
@@ -144,11 +144,11 @@ internal static class Program
             string code = LocalNetworkServers.GenerateTwoMinutePairingCode(state);
             string qrUri = LocalNetworkServers.BuildDeckPairingQrPayload(state);
             var qrMat = QrCodeEncoder.Encode(qrUri);
-            Check("BuildDeckPairingQrPayload uses openpixel-deck:// and encodes <= Version 10",
-                qrUri.StartsWith("openpixel-deck://pair?") && Encoding.UTF8.GetByteCount(qrUri) <= 213 && qrMat.Version <= 10);
+            Check("BuildDeckPairingQrPayload uses maxel-deck:// and encodes <= Version 10",
+                qrUri.StartsWith("maxel-deck://pair?") && Encoding.UTF8.GetByteCount(qrUri) <= 213 && qrMat.Version <= 10);
 
             // 3. UDP Discovery JSON contract
-            bool udpBuilt = LocalNetworkServers.TryBuildUdpDiscoveryReply(state, "OPENPIXEL_DECK_DISCOVER", out string udpJson);
+            bool udpBuilt = LocalNetworkServers.TryBuildUdpDiscoveryReply(state, "MAXEL_DECK_DISCOVER", out string udpJson);
             using var udpDoc = JsonDocument.Parse(udpJson);
             var root = udpDoc.RootElement;
             Check("TryBuildUdpDiscoveryReply uses exact keys certFingerprint & pcName (not cert/pc)",
@@ -277,7 +277,7 @@ internal static class Program
             using (var udp = new UdpClient())
             {
                 udp.Client.ReceiveTimeout = 1500;
-                byte[] disc = Encoding.UTF8.GetBytes("OPENPIXEL_DECK_DISCOVER");
+                byte[] disc = Encoding.UTF8.GetBytes("MAXEL_DECK_DISCOVER");
                 udp.Send(disc, disc.Length, new IPEndPoint(IPAddress.Loopback, 47826));
                 IPEndPoint remote = new(IPAddress.Any, 0);
                 byte[] reply = udp.Receive(ref remote);
@@ -313,9 +313,9 @@ internal static class Program
     & dotnet build (Join-Path $HarnessDir "PcDeckHarness.csproj") -c Release -o $HarnessBin --nologo -v quiet
     if ($LASTEXITCODE -ne 0) { throw "PcDeckHarness build failed" }
 
-    Copy-Item -Force (Join-Path $OpenPixelOutDir "*.dll") $HarnessBin
-    if (Test-Path (Join-Path $OpenPixelOutDir "runtimes")) {
-        Copy-Item -Recurse -Force (Join-Path $OpenPixelOutDir "runtimes") (Join-Path $HarnessBin "runtimes")
+    Copy-Item -Force (Join-Path $MaxelOutDir "*.dll") $HarnessBin
+    if (Test-Path (Join-Path $MaxelOutDir "runtimes")) {
+        Copy-Item -Recurse -Force (Join-Path $MaxelOutDir "runtimes") (Join-Path $HarnessBin "runtimes")
     }
 
     & (Join-Path $HarnessBin "PcDeckHarness.exe")
