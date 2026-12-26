@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
-    // Floating Web Drawer (WebView2 / Edge engine) matching OpenPixel's
+    // Floating Web Drawer (WebView2 / Edge engine) matching Maxel's
     // dark rounded vertical browser window directly below the top resting pill.
     // ========================================================================
     public sealed class WebViewWindow : Form
@@ -40,7 +40,7 @@ namespace OpenPixel.UI
         public WebViewWindow(GlobalAppState state)
         {
             _state = state;
-            Text = "OpenPixel Web";
+            Text = "Maxel Web";
             FormBorderStyle = FormBorderStyle.None;
             TopMost = true;
             StartPosition = FormStartPosition.Manual;
@@ -292,7 +292,7 @@ namespace OpenPixel.UI
         private async Task InitAsync()
         {
             string dataFolder = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenPixel", "WebView2");
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Maxel", "WebView2");
             try
             {
                 Directory.CreateDirectory(dataFolder);
