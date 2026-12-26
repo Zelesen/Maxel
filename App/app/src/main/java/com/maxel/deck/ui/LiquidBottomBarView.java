@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -260,7 +260,7 @@ public final class LiquidBottomBarView extends View {
                 },
                 new float[]{0f, 1f}, Shader.TileMode.CLAMP));
 
-        // Signature OpenPixel Deck bright frosted active pill with subtle top sheen
+        // Signature Maxel Deck bright frosted active pill with subtle top sheen
         float pad = 5f * getResources().getDisplayMetrics().density;
         pillPaint.setShader(new LinearGradient(0, pad, 0, h - pad,
                 new int[]{
