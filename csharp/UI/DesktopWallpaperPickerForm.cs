@@ -6,11 +6,11 @@ using System.Drawing.Drawing2D;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // Transparent Floating Desktop Wallpaper Picker (Matuwall-inspired)
