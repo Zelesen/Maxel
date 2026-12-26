@@ -4,13 +4,13 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
-    // Custom borderless dark Liquid Glass dialogs matching OpenPixel's native
+    // Custom borderless dark Liquid Glass dialogs matching Maxel's native
     // aesthetic — zero standard Windows XP-style titlebars, borders, or buttons.
     // ========================================================================
     internal static class GlassModalDialogs
@@ -373,7 +373,7 @@ namespace OpenPixel.UI
 
         private static void ShowDiscordSetupOnUiThread(GlobalAppState state)
         {
-            var dlg = CreateGlassShell("Turn on Discord in OpenPixel", 510, 560);
+            var dlg = CreateGlassShell("Turn on Discord in Maxel", 510, 560);
             _discordForm = dlg;
 
             var title = new Label
@@ -397,7 +397,7 @@ namespace OpenPixel.UI
             var card1 = MakeStepCard(24, 84, 462, 82);
             card1.Controls.Add(new Label
             {
-                Text = "1.  Open Discord Developer Portal → New Application → name it OpenPixel",
+                Text = "1.  Open Discord Developer Portal → New Application → name it Maxel",
                 ForeColor = Color.FromArgb(228, 232, 242),
                 BackColor = Color.Transparent,
                 Location = new Point(14, 12),
