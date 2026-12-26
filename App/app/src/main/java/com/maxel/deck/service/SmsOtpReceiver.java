@@ -1,4 +1,4 @@
-package com.openpixel.deck.service;
+package com.maxel.deck.service;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
