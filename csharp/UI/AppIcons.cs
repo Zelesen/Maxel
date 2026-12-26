@@ -8,7 +8,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // Real application icons for the bottom notch taskbar.
@@ -476,9 +476,9 @@ namespace OpenPixel.UI
             if (string.IsNullOrWhiteSpace(appName)) return null;
 
             string key = appName.Trim();
-            // Never let browser window titles containing "OpenPixel" (e.g. GitHub tab in Opera Air)
-            // hijack OpenPixel's own welcome / system notification icon.
-            if (key.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase))
+            // Never let browser window titles containing "Maxel" (e.g. GitHub tab in Opera Air)
+            // hijack Maxel's own welcome / system notification icon.
+            if (key.Equals("Maxel", StringComparison.OrdinalIgnoreCase))
                 return null;
             long now = Environment.TickCount64;
             lock (Sync)
