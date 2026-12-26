@@ -6,12 +6,12 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.UI;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.UI;
 using SkiaSharp;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // Static desktop wallpaper manager. It keeps the existing live-video wallpaper
     // untouched; applying a still image simply turns the video layer off.
@@ -270,7 +270,7 @@ namespace OpenPixel.Services
                 return path;
 
             string cacheDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenPixel", "wallpaper-cache");
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Maxel", "wallpaper-cache");
             Directory.CreateDirectory(cacheDir);
             string stamp = File.GetLastWriteTimeUtc(path).Ticks.ToString();
             string output = Path.Combine(cacheDir, "wp-" + Math.Abs((long)(path + stamp).GetHashCode()) + ".png");
@@ -296,7 +296,7 @@ namespace OpenPixel.Services
         }
 
         /// <summary>
-        /// Syncs the currently active OpenPixel wallpaper (live video or desktop image)
+        /// Syncs the currently active Maxel wallpaper (live video or desktop image)
         /// to the real Windows Lock Screen wallpaper using the official non-admin WinRT API.
         /// </summary>
         public static void SyncCurrentWallpaperToLockScreen(GlobalAppState state)
@@ -427,7 +427,7 @@ namespace OpenPixel.Services
                 }
                 if (hasNote)
                 {
-                    cards.Add(("note", "NOTE", s.LockScreenCustomNote.Trim(), "OpenPixel"));
+                    cards.Add(("note", "NOTE", s.LockScreenCustomNote.Trim(), "Maxel"));
                 }
 
                 float userScale = Math.Clamp(s.LockScreenWidgetScalePercent, 70, 150) / 100.0f;
@@ -494,9 +494,9 @@ namespace OpenPixel.Services
                 }
 
                 string cacheDir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenPixel", "wallpaper-cache");
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Maxel", "wallpaper-cache");
                 Directory.CreateDirectory(cacheDir);
-                string outPath = Path.Combine(cacheDir, "openpixel-lockscreen-composed.jpg");
+                string outPath = Path.Combine(cacheDir, "maxel-lockscreen-composed.jpg");
                 using var img = surface.Snapshot();
                 using var data = img.Encode(SKEncodedImageFormat.Jpeg, 94);
                 using var fs = File.Create(outPath);
@@ -629,7 +629,7 @@ namespace OpenPixel.Services
                 canvas.DrawRoundRect(rr, termBorder);
                 using var pFont = new SKFont(monoType, 13.0f * ck);
                 using var tFont = new SKFont(monoType, 72.0f * ck);
-                canvas.DrawText($"openpixel@win:~$ date +\"%H:%M\"  # {now:ddd MMM dd}", fr.Left + 16 * ck, fr.Top + 26 * ck, SKTextAlign.Left, pFont, mutedPaint);
+                canvas.DrawText($"maxel@win:~$ date +\"%H:%M\"  # {now:ddd MMM dd}", fr.Left + 16 * ck, fr.Top + 26 * ck, SKTextAlign.Left, pFont, mutedPaint);
                 canvas.DrawText($"[{hh}:{mm}]_", cx, fr.Bottom - 28 * ck, SKTextAlign.Center, tFont, termP);
                 return;
             }
@@ -712,7 +712,7 @@ namespace OpenPixel.Services
                 canvas.DrawRoundRect(rr, cyBorder);
                 using var hdrFont = new SKFont(monoType, 13.0f * wk);
                 using var timeFont = new SKFont(monoType, 68.0f * wk);
-                canvas.DrawText($"OPENPIXEL // {now:ddd dd MMM}".ToUpperInvariant(), fr.Left + 18 * wk, fr.Top + 26 * wk, SKTextAlign.Left, hdrFont, mutedPaint);
+                canvas.DrawText($"MAXEL // {now:ddd dd MMM}".ToUpperInvariant(), fr.Left + 18 * wk, fr.Top + 26 * wk, SKTextAlign.Left, hdrFont, mutedPaint);
                 canvas.DrawText($"{hh}:{mm}", cx, fr.Bottom - 26 * wk, SKTextAlign.Center, timeFont, cyPaint);
             }
             else if (style == "sonoma")
@@ -742,7 +742,7 @@ namespace OpenPixel.Services
             try
             {
                 string cacheDir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenPixel", "wallpaper-cache");
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Maxel", "wallpaper-cache");
                 Directory.CreateDirectory(cacheDir);
                 string stamp = File.GetLastWriteTimeUtc(videoPath).Ticks.ToString();
                 string outFile = Path.Combine(cacheDir, "lock-vid-" + Math.Abs((long)(videoPath + stamp).GetHashCode()) + ".jpg");
