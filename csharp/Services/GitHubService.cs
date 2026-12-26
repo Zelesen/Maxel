@@ -8,9 +8,9 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // GitHub has no public REST endpoint for the contribution calendar without a
     // token, so this reads the same public contributions page a browser does.
@@ -34,7 +34,7 @@ namespace OpenPixel.Services
         private static HttpClient CreateClient()
         {
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(25) };
-            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "OpenPixel/" + AutoUpdater.CurrentVersion);
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Maxel/" + AutoUpdater.CurrentVersion);
             client.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml");
             return client;
         }
@@ -165,7 +165,7 @@ namespace OpenPixel.Services
                 }
                 using var reqMsg = new HttpRequestMessage(HttpMethod.Get, url);
                 reqMsg.Headers.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml");
-                reqMsg.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) OpenPixel/" + AutoUpdater.CurrentVersion);
+                reqMsg.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Maxel/" + AutoUpdater.CurrentVersion);
                 using HttpResponseMessage response = await Http.SendAsync(reqMsg).ConfigureAwait(false);
                 if (response.StatusCode == HttpStatusCode.NotFound)
                     throw new InvalidOperationException("No GitHub user named @" + user + ".");
@@ -275,7 +275,7 @@ namespace OpenPixel.Services
                 string url = "https://api.github.com/users/" + Uri.EscapeDataString(user) + "/repos?sort=updated&per_page=30&type=owner";
                 using var req = new HttpRequestMessage(HttpMethod.Get, url);
                 req.Headers.TryAddWithoutValidation("Accept", "application/vnd.github+json");
-                req.Headers.TryAddWithoutValidation("User-Agent", "OpenPixel/" + AutoUpdater.CurrentVersion);
+                req.Headers.TryAddWithoutValidation("User-Agent", "Maxel/" + AutoUpdater.CurrentVersion);
                 using HttpResponseMessage response = await Http.SendAsync(req).ConfigureAwait(false);
                 if (!response.IsSuccessStatusCode)
                     throw new InvalidOperationException("GitHub API HTTP " + (int)response.StatusCode);
@@ -356,7 +356,7 @@ namespace OpenPixel.Services
                 {
                     using var req = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com/repos/" + fullName.Trim());
                     req.Headers.TryAddWithoutValidation("Accept", "application/vnd.github+json");
-                    req.Headers.TryAddWithoutValidation("User-Agent", "OpenPixel/" + AutoUpdater.CurrentVersion);
+                    req.Headers.TryAddWithoutValidation("User-Agent", "Maxel/" + AutoUpdater.CurrentVersion);
                     using HttpResponseMessage resp = await Http.SendAsync(req).ConfigureAwait(false);
                     if (!resp.IsSuccessStatusCode) continue;
                     string json = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
