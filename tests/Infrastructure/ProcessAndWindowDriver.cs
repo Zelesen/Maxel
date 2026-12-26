@@ -11,7 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace OpenPixel.E2E.Tests.Infrastructure;
+namespace Maxel.E2E.Tests.Infrastructure;
 
 public sealed record CliExecutionResult(
     int ExitCode,
@@ -48,7 +48,7 @@ public static class ProcessAndWindowDriver
     private const long WS_EX_TOPMOST = 0x00000008L;
     private const uint GW_HWNDNEXT = 2;
 
-    private static readonly int[] DefaultOpenPixelPorts = { 47823, 47824, 47825, 47826 };
+    private static readonly int[] DefaultMaxelPorts = { 47823, 47824, 47825, 47826 };
 
     public static Task<CliExecutionResult> RunCliAsync(
         string args,
@@ -56,7 +56,7 @@ public static class ProcessAndWindowDriver
         string? workingDirectory = null)
     {
         return RunProcessAsync(
-            TestWorkspace.OpenPixelExePath,
+            TestWorkspace.MaxelExePath,
             args,
             timeoutMs,
             workingDirectory ?? TestWorkspace.RepoRoot);
@@ -141,9 +141,9 @@ public static class ProcessAndWindowDriver
         return new CliExecutionResult(exitCode, outStr, errStr, timedOut, sw.Elapsed);
     }
 
-    public static IReadOnlyList<int> GetRunningOpenPixelPids()
+    public static IReadOnlyList<int> GetRunningMaxelPids()
     {
-        return Process.GetProcessesByName("OpenPixel")
+        return Process.GetProcessesByName("Maxel")
             .Select(p =>
             {
                 try { return p.Id; }
@@ -155,18 +155,18 @@ public static class ProcessAndWindowDriver
             .ToArray();
     }
 
-    public static IReadOnlyList<int> GetBoundOpenPixelPorts()
+    public static IReadOnlyList<int> GetBoundMaxelPorts()
     {
         var props = IPGlobalProperties.GetIPGlobalProperties();
         var tcp = props.GetActiveTcpListeners().Select(ep => ep.Port);
         var udp = props.GetActiveUdpListeners().Select(ep => ep.Port);
         var active = new HashSet<int>(tcp.Concat(udp));
-        return DefaultOpenPixelPorts.Where(active.Contains).ToArray();
+        return DefaultMaxelPorts.Where(active.Contains).ToArray();
     }
 
-    public static void TerminateAllOpenPixelInstances()
+    public static void TerminateAllMaxelInstances()
     {
-        foreach (Process proc in Process.GetProcessesByName("OpenPixel"))
+        foreach (Process proc in Process.GetProcessesByName("Maxel"))
         {
             try
             {
@@ -188,12 +188,12 @@ public static class ProcessAndWindowDriver
         int readinessTimeoutMs = 12000,
         string? extraArgs = null)
     {
-        IReadOnlyList<int> preExisting = GetRunningOpenPixelPids();
-        if (ensureExclusivePorts && (preExisting.Count > 0 || GetBoundOpenPixelPorts().Count > 0))
+        IReadOnlyList<int> preExisting = GetRunningMaxelPids();
+        if (ensureExclusivePorts && (preExisting.Count > 0 || GetBoundMaxelPorts().Count > 0))
         {
-            TerminateAllOpenPixelInstances();
+            TerminateAllMaxelInstances();
             var portDeadline = DateTime.UtcNow.AddMilliseconds(3000);
-            while (DateTime.UtcNow < portDeadline && GetBoundOpenPixelPorts().Count > 0)
+            while (DateTime.UtcNow < portDeadline && GetBoundMaxelPorts().Count > 0)
             {
                 await Task.Delay(100).ConfigureAwait(false);
             }
@@ -201,14 +201,14 @@ public static class ProcessAndWindowDriver
 
         var psi = new ProcessStartInfo
         {
-            FileName = TestWorkspace.OpenPixelExePath,
+            FileName = TestWorkspace.MaxelExePath,
             Arguments = extraArgs ?? string.Empty,
             WorkingDirectory = TestWorkspace.RepoRoot,
             UseShellExecute = false
         };
 
         var proc = Process.Start(psi)
-            ?? throw new InvalidOperationException($"Failed to start GUI session: {TestWorkspace.OpenPixelExePath}");
+            ?? throw new InvalidOperationException($"Failed to start GUI session: {TestWorkspace.MaxelExePath}");
 
         var session = new GuiSession(proc, preExisting);
         try
@@ -218,7 +218,7 @@ public static class ProcessAndWindowDriver
             while (sw.ElapsedMilliseconds < readinessTimeoutMs)
             {
                 if (proc.HasExited)
-                    throw new InvalidOperationException($"OpenPixel.exe exited prematurely during startup with code {proc.ExitCode}.");
+                    throw new InvalidOperationException($"Maxel.exe exited prematurely during startup with code {proc.ExitCode}.");
 
                 if (await TryProbeTcpPortAsync("127.0.0.1", 47823, 250).ConfigureAwait(false))
                 {
@@ -236,7 +236,7 @@ public static class ProcessAndWindowDriver
             }
 
             if (!loopbackUp && proc.HasExited)
-                throw new InvalidOperationException($"OpenPixel.exe exited during startup settle with code {proc.ExitCode}.");
+                throw new InvalidOperationException($"Maxel.exe exited during startup settle with code {proc.ExitCode}.");
 
             return session;
         }
@@ -268,13 +268,13 @@ public static class ProcessAndWindowDriver
 
         public Process Process { get; }
         public int Pid { get; }
-        public IReadOnlyList<int> PreExistingOpenPixelPids { get; }
+        public IReadOnlyList<int> PreExistingMaxelPids { get; }
 
         internal GuiSession(Process process, IReadOnlyList<int> preExistingPids)
         {
             Process = process;
             Pid = process.Id;
-            PreExistingOpenPixelPids = preExistingPids;
+            PreExistingMaxelPids = preExistingPids;
         }
 
         public IReadOnlyList<WindowSnapshot> GetOwnedWindows(bool visibleOnly = false) =>
@@ -322,7 +322,7 @@ public static class ProcessAndWindowDriver
 
     private static void KillWatchdogsForPid(int parentPid)
     {
-        foreach (Process p in Process.GetProcessesByName("OpenPixel"))
+        foreach (Process p in Process.GetProcessesByName("Maxel"))
         {
             try
             {
@@ -809,7 +809,7 @@ public static class ProcessAndWindowDriver
     // -------------------------------------------------------------------------
 
     public static DummyTestWindow CreateDummyFullscreenWindow(
-        string title = "OpenPixelE2E_FullscreenDummy",
+        string title = "MaxelE2E_FullscreenDummy",
         int screenIndex = 0)
     {
         Screen[] screens = Screen.AllScreens;
@@ -819,7 +819,7 @@ public static class ProcessAndWindowDriver
 
     public static DummyTestWindow CreateDummyNormalWindow(
         Rectangle? bounds = null,
-        string title = "OpenPixelE2E_NormalDummy",
+        string title = "MaxelE2E_NormalDummy",
         bool topMost = false)
     {
         Rectangle area = bounds ?? new Rectangle(120, 120, 640, 420);
