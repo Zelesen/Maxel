@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.content.Context;
 import android.view.View;
