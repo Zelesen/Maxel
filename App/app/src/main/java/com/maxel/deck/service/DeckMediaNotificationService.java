@@ -1,4 +1,4 @@
-package com.openpixel.deck.service;
+package com.maxel.deck.service;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -18,10 +18,10 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.SystemClock;
 
-import com.openpixel.deck.R;
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
-import com.openpixel.deck.ui.MainActivity;
+import com.maxel.deck.R;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
+import com.maxel.deck.ui.MainActivity;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -30,11 +30,11 @@ import java.util.concurrent.Executors;
  * Lock-screen & shade media notification mirroring PC playback; auto-stops after 10 minutes idle.
  */
 public final class DeckMediaNotificationService extends Service {
-    public static final String ACTION_UPDATE = "com.openpixel.deck.MEDIA_UPDATE";
-    public static final String ACTION_PREV = "com.openpixel.deck.MEDIA_PREV";
-    public static final String ACTION_PLAY = "com.openpixel.deck.MEDIA_PLAY";
-    public static final String ACTION_NEXT = "com.openpixel.deck.MEDIA_NEXT";
-    public static final String ACTION_STOP = "com.openpixel.deck.MEDIA_STOP";
+    public static final String ACTION_UPDATE = "com.maxel.deck.MEDIA_UPDATE";
+    public static final String ACTION_PREV = "com.maxel.deck.MEDIA_PREV";
+    public static final String ACTION_PLAY = "com.maxel.deck.MEDIA_PLAY";
+    public static final String ACTION_NEXT = "com.maxel.deck.MEDIA_NEXT";
+    public static final String ACTION_STOP = "com.maxel.deck.MEDIA_STOP";
 
     private static final String CHANNEL_ID = "np_deck_media_v1";
     private static final int NOTIF_ID = 4782;
@@ -47,7 +47,7 @@ public final class DeckMediaNotificationService extends Service {
     private Bitmap brandLargeIcon;
 
     private String title = "Connected to PC";
-    private String artist = "OpenPixel Deck";
+    private String artist = "Maxel Deck";
     private boolean isPlaying = false;
     private long lastActiveElapsedMs = 0L;
 
@@ -89,18 +89,18 @@ public final class DeckMediaNotificationService extends Service {
         netExecutor = Executors.newSingleThreadExecutor();
         SecurePairingStore store = new SecurePairingStore(this);
         deckClient = new PinnedDeckClient(this, store);
-        brandLargeIcon = BitmapFactory.decodeResource(getResources(), R.drawable.ic_openpixel_large);
+        brandLargeIcon = BitmapFactory.decodeResource(getResources(), R.drawable.ic_maxel_large);
         lastActiveElapsedMs = SystemClock.elapsedRealtime();
 
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID, "OpenPixel Deck Media", NotificationManager.IMPORTANCE_LOW);
+                    CHANNEL_ID, "Maxel Deck Media", NotificationManager.IMPORTANCE_LOW);
             ch.setDescription("Lock-screen controls for PC playback");
             NotificationManager nm = getSystemService(NotificationManager.class);
             if (nm != null) nm.createNotificationChannel(ch);
         }
 
-        mediaSession = new MediaSession(this, "OpenPixelDeckMedia");
+        mediaSession = new MediaSession(this, "MaxelDeckMedia");
         mediaSession.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { dispatchRemote("a=play"); }
             @Override public void onPause() { dispatchRemote("a=play"); }
@@ -130,7 +130,7 @@ public final class DeckMediaNotificationService extends Service {
                 String a = intent.getStringExtra("artist");
                 boolean p = intent.getBooleanExtra("playing", false);
                 title = (t == null || t.isEmpty()) ? "No active PC media" : t;
-                artist = (a == null || a.isEmpty()) ? "OpenPixel Deck" : a;
+                artist = (a == null || a.isEmpty()) ? "Maxel Deck" : a;
                 isPlaying = p;
                 if (isPlaying) lastActiveElapsedMs = SystemClock.elapsedRealtime();
             }
@@ -171,7 +171,7 @@ public final class DeckMediaNotificationService extends Service {
                 ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this);
 
-        return b.setSmallIcon(R.drawable.ic_openpixel_notification)
+        return b.setSmallIcon(R.drawable.ic_maxel_notification)
                 .setLargeIcon(brandLargeIcon)
                 .setContentTitle(title)
                 .setContentText(artist)
