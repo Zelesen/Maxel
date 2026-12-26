@@ -10,12 +10,12 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
-using OpenPixel.UI;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
+using Maxel.UI;
 
-namespace OpenPixel
+namespace Maxel
 {
     // --off=<name,...>: a measurement switch. Each name turns one background job
     // off, so a run can say which one costs the CPU. Debug only.
@@ -206,7 +206,7 @@ namespace OpenPixel
         {
             MainThreadId = WindowsSystemHooks.CurrentOsThreadId();
             _forceOnboarding = forceOnboarding;
-            Text = $"OpenPixel {AutoUpdater.CurrentVersion}";
+            Text = $"Maxel {AutoUpdater.CurrentVersion}";
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             TopMost = true;
@@ -325,7 +325,7 @@ namespace OpenPixel
                 try { DiscordService.AutoConnectIfConfigured(_state); } catch { }
             });
 
-            // Seamless GitHub Releases auto-updater: downloads & swaps OpenPixel.exe automatically
+            // Seamless GitHub Releases auto-updater: downloads & swaps Maxel.exe automatically
             if (!Dbg.Off("updater")) AutoUpdater.StartBackgroundLoop(
                 _state,
                 () =>
@@ -529,7 +529,7 @@ namespace OpenPixel
                         }
                     }
                 }
-                // During fullscreen games, throttle telemetry to 750ms (~1.3Hz) so OpenPixel
+                // During fullscreen games, throttle telemetry to 750ms (~1.3Hz) so Maxel
                 // causes zero CPU/DWM frame-pacing stutter in DirectX/Vulkan games.
                 bool liveSensors = _state.Sensors.MicActive || _state.IsRecordingScreen ||
                                    _state.ObsRecordingActive || _state.ToastActive ||
@@ -629,7 +629,7 @@ namespace OpenPixel
             _trayMenu = trayMenu;
             foreach (string key in TrayMenuKeys)
             {
-                if (key == "Quit OpenPixel") trayMenu.Items.Add(new ToolStripSeparator());
+                if (key == "Quit Maxel") trayMenu.Items.Add(new ToolStripSeparator());
                 AddTrayItem(trayMenu, key, TrayHandler(key));
             }
             // The menu is built once, so it must re-read its text when the language changes.
@@ -645,7 +645,7 @@ namespace OpenPixel
             _trayIcon = new NotifyIcon
             {
                 Icon = BrandLogo.TrayIcon() ?? SystemIcons.Application,
-                Text = $"OpenPixel {AutoUpdater.CurrentVersion} (Liquid Glass)",
+                Text = $"Maxel {AutoUpdater.CurrentVersion} (Liquid Glass)",
                 ContextMenuStrip = trayMenu,
                 Visible = true
             };
@@ -663,14 +663,14 @@ namespace OpenPixel
         // never drift apart.
         private static readonly string[] TrayMenuKeys =
         {
-            "OpenPixel {0} Settings",
+            "Maxel {0} Settings",
             "Quick Start (Alt+Space)",
             "Desktop Wallpaper Picker (Ctrl+Alt+W)",
             "Welcome setup",
-            "Star OpenPixel on GitHub",
+            "Star Maxel on GitHub",
             "Pin Desktop Day Clock",
             "Toggle Live Video Wallpaper",
-            "Quit OpenPixel"
+            "Quit Maxel"
         };
 
         private void AddTrayItem(ContextMenuStrip menu, string key, EventHandler onClick)
@@ -689,11 +689,11 @@ namespace OpenPixel
         {
             switch (key)
             {
-                case "OpenPixel {0} Settings": return (_, _) => _instance?.EnsureSettingsWindow().ToggleVisibility();
+                case "Maxel {0} Settings": return (_, _) => _instance?.EnsureSettingsWindow().ToggleVisibility();
                 case "Quick Start (Alt+Space)": return (_, _) => _instance?.EnsureQuickStartWindow().TogglePalette();
                 case "Desktop Wallpaper Picker (Ctrl+Alt+W)": return (_, _) => _instance?._wallpaperPicker?.TogglePicker();
                 case "Welcome setup": return (_, _) => _instance?.EnsureOnboardingWindow().ShowFromStart();
-                case "Star OpenPixel on GitHub": return (_, _) => OpenGitHubPage();
+                case "Star Maxel on GitHub": return (_, _) => OpenGitHubPage();
                 case "Pin Desktop Day Clock": return (_, _) => AuxiliaryWindows.ToggleDesktopWidget(GlobalAppState.Instance, WidgetType.DayClock);
                 case "Toggle Live Video Wallpaper":
                     return (_, _) =>
@@ -702,7 +702,7 @@ namespace OpenPixel
                         s.Settings.LiveVideoWallpaperEnabled = !s.Settings.LiveVideoWallpaperEnabled;
                         AuxiliaryWindows.UpdateLiveVideoWallpaper(s);
                     };
-                case "Quit OpenPixel": return (_, _) => _instance?.Close();
+                case "Quit Maxel": return (_, _) => _instance?.Close();
                 default: return (_, _) => { };
             }
         }
@@ -713,7 +713,7 @@ namespace OpenPixel
             var menu = new ContextMenuStrip();
             foreach (string key in TrayMenuKeys)
             {
-                if (key == "Quit OpenPixel") menu.Items.Add(new ToolStripSeparator());
+                if (key == "Quit Maxel") menu.Items.Add(new ToolStripSeparator());
                 menu.Items.Add(TrayText(key));
             }
             return menu;
@@ -843,7 +843,7 @@ namespace OpenPixel
                 : datePart;
             WindowsSystemHooks.PushNotification(
                 state,
-                "OpenPixel",
+                "Maxel",
                 title,
                 sub,
                 Color.FromArgb(255, 110, 196, 255),
@@ -875,7 +875,7 @@ namespace OpenPixel
             {
                 try
                 {
-                    Process.Start(new ProcessStartInfo("https://github.com/JustNightt/OpenPixel")
+                    Process.Start(new ProcessStartInfo("https://github.com/JustNightt/Maxel")
                     {
                         UseShellExecute = true
                     });
@@ -909,12 +909,12 @@ namespace OpenPixel
                              !_state.IsFullscreenGameActive && !_state.ToastActive;
             WindowsSystemHooks.PushNotification(
                 _state,
-                "OpenPixel",
-                "Don't forget to star OpenPixel",
-                "Support OpenPixel on GitHub",
+                "Maxel",
+                "Don't forget to star Maxel",
+                "Support Maxel on GitHub",
                 Color.FromArgb(255, 232, 192, 39),
                 Environment.ProcessId,
-                "https://github.com/JustNightt/OpenPixel",
+                "https://github.com/JustNightt/Maxel",
                 showNotchToast: showToast);
             try { ConfigManager.SaveAtomic(_state); } catch { }
             RenderIslandNow();
@@ -1636,7 +1636,7 @@ int wantedInterval = needsHighHz
             })
             {
                 IsBackground = true,
-                Name = "OpenPixelVsyncPump",
+                Name = "MaxelVsyncPump",
                 Priority = ThreadPriority.AboveNormal
             };
             _vsyncThread.Start();
@@ -3159,7 +3159,7 @@ int wantedInterval = needsHighHz
             string cfgBackup = File.Exists(cfgPath) ? File.ReadAllText(cfgPath) : null;
             WindowsSystemHooks.Initialize(state);
 
-            string dir = Path.Combine(Path.GetTempPath(), "openpixel-shelf-drag-test");
+            string dir = Path.Combine(Path.GetTempPath(), "maxel-shelf-drag-test");
             try { Directory.CreateDirectory(dir); } catch { }
             string fileA = Path.Combine(dir, "drag-a.txt");
             string fileB = Path.Combine(dir, "drag-b.txt");
@@ -3190,7 +3190,7 @@ int wantedInterval = needsHighHz
                     catch { }
                     Thread.Sleep(15);
                 }
-            }) { IsBackground = true, Name = "OpenPixelShelfDragPing" };
+            }) { IsBackground = true, Name = "MaxelShelfDragPing" };
             pinger.Start();
 
             void Pump(int ms)
@@ -3551,7 +3551,7 @@ int wantedInterval = needsHighHz
             string cfgBackup = File.Exists(cfgPath) ? File.ReadAllText(cfgPath) : null;
             WindowsSystemHooks.Initialize(state);
 
-            string dir = Path.Combine(Path.GetTempPath(), "openpixel-shelf-test");
+            string dir = Path.Combine(Path.GetTempPath(), "maxel-shelf-test");
             try { Directory.CreateDirectory(dir); } catch { }
             // A 3000x2000 photo is the slowest thumbnail the shelf can meet.
             string bigPhoto = Path.Combine(dir, "big-photo.png");
@@ -3598,7 +3598,7 @@ int wantedInterval = needsHighHz
                     catch { }
                     Thread.Sleep(15);
                 }
-            }) { IsBackground = true, Name = "OpenPixelShelfPing" };
+            }) { IsBackground = true, Name = "MaxelShelfPing" };
             pinger.Start();
 
             void Pump(int ms)
@@ -3706,7 +3706,7 @@ int wantedInterval = needsHighHz
                     f.Close();
                 }
                 catch { hungReady.Set(); }
-            }) { IsBackground = true, Name = "OpenPixelHungWindow" };
+            }) { IsBackground = true, Name = "MaxelHungWindow" };
             try { hungThread.SetApartmentState(ApartmentState.STA); } catch { }
             hungThread.Start();
             if (hungReady.Wait(3000) && hungHwnd != IntPtr.Zero)
@@ -3966,7 +3966,7 @@ int wantedInterval = needsHighHz
             s.TextScale = 1.0f;
             s.ShowSongTitleInClosedPill = false;
             s.Visualizer = VisualizerStyle.Pixels;
-            s.ProgressBar = OpenPixel.Core.ProgressBarStyle.Wave;
+            s.ProgressBar = Maxel.Core.ProgressBarStyle.Wave;
             s.CardBackground = CardBackgroundMode.Plain;
             s.PanelOrder = new List<PanelId>
             {
@@ -4029,13 +4029,13 @@ int wantedInterval = needsHighHz
                 Preview = "3 files",
                 SourceInfo = "Temp",
                 TimestampMs = hudNow - 40000,
-                FilePaths = new List<string> { "openpixel-demo.zip", "brand-kit.fig", "island.js" }
+                FilePaths = new List<string> { "maxel-demo.zip", "brand-kit.fig", "island.js" }
             });
             state.ClipboardHistory.Add(new ClipboardEntry
             {
                 Category = ClipboardCategory.Files,
                 Preview = "Invoice",
-                SourceInfo = "OpenPixel demo",
+                SourceInfo = "Maxel demo",
                 TimestampMs = hudNow - 12000,
                 FilePaths = new List<string> { "October.pdf" }
             });
@@ -4043,7 +4043,7 @@ int wantedInterval = needsHighHz
             state.ClipboardHistory.Add(hudImageEntry);
             try
             {
-                string hudImagePath = Path.Combine(Path.GetTempPath(), "openpixel-hud-image.png");
+                string hudImagePath = Path.Combine(Path.GetTempPath(), "maxel-hud-image.png");
                 using (var bmp = new Bitmap(240, 240))
                 {
                     using (var g = Graphics.FromImage(bmp))
@@ -4055,7 +4055,7 @@ int wantedInterval = needsHighHz
                         try
                         {
                             using Stream? photoStream = typeof(Program).Assembly
-                                .GetManifestResourceStream("OpenPixel.Island.clip-photo.png");
+                                .GetManifestResourceStream("Maxel.Island.clip-photo.png");
                             if (photoStream != null) art = new Bitmap(photoStream);
                         }
                         catch { }
@@ -4084,7 +4084,7 @@ int wantedInterval = needsHighHz
             try
             {
                 using Stream? coverStream = typeof(Program).Assembly
-                    .GetManifestResourceStream("OpenPixel.Island.music-cover.png");
+                    .GetManifestResourceStream("Maxel.Island.music-cover.png");
                 if (coverStream != null) albumArt = new Bitmap(coverStream);
             }
             catch { }
@@ -4159,7 +4159,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                 if (!Shot(name, true, panels[i], true)) ++failed;
             }
 
-            Console.WriteLine($"HUD_FONT geist={OpenPixel.Rendering.UiFonts.IsGeist} scale={OpenPixel.Rendering.UiFonts.SizeScaleFactor} mono={OpenPixel.Rendering.UiFonts.MonoFamilyName}");
+            Console.WriteLine($"HUD_FONT geist={Maxel.Rendering.UiFonts.IsGeist} scale={Maxel.Rendering.UiFonts.SizeScaleFactor} mono={Maxel.Rendering.UiFonts.MonoFamilyName}");
             Console.WriteLine($"HUD_TEST dir={Path.GetFullPath(dir)} shots={4 + panels.Length - failed} failed={failed}");
             return failed == 0 ? 0 : 1;
         }
@@ -4351,7 +4351,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                             forms.Add(f);
                         }
 
-                        // Watch parent OpenPixel PID — if main app closes or is killed, restore static wallpaper and exit cleanly
+                        // Watch parent Maxel PID — if main app closes or is killed, restore static wallpaper and exit cleanly
                         _ = System.Threading.Tasks.Task.Run(() =>
                         {
                             try
@@ -4431,7 +4431,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                 }
                 if (args[i] == "--tools-snapshots")
                 {
-                    string toolsDir = i + 1 < args.Length ? args[i + 1] : Path.Combine(Path.GetTempPath(), "openpixel-tools-snapshots");
+                    string toolsDir = i + 1 < args.Length ? args[i + 1] : Path.Combine(Path.GetTempPath(), "maxel-tools-snapshots");
                     return RunToolsSnapshots(toolsDir);
                 }
                 if (args[i] == "--github-live")
@@ -4448,7 +4448,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                     // wherever this exe lives (root copy included).
                     try
                     {
-                        string probeDir = Path.Combine(Path.GetTempPath(), "openpixel-web-probe");
+                        string probeDir = Path.Combine(Path.GetTempPath(), "maxel-web-probe");
                         Directory.CreateDirectory(probeDir);
                         var env = Microsoft.Web.WebView2.Core.CoreWebView2Environment
                             .CreateAsync(null, probeDir).GetAwaiter().GetResult();
@@ -4575,7 +4575,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                 }
                 if (args[i] == "--qr-test")
                 {
-                    QrMatrix qr = QrCodeEncoder.Encode(i + 1 < args.Length ? args[i + 1] : "openpixel-deck://pair");
+                    QrMatrix qr = QrCodeEncoder.Encode(i + 1 < args.Length ? args[i + 1] : "maxel-deck://pair");
                     var json = new StringBuilder();
                     json.Append("{\"version\":").Append(qr.Version)
                         .Append(",\"mask\":").Append(qr.Mask)
@@ -4609,7 +4609,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             }
 
             // If launched from Downloads/Desktop as a standalone single-file EXE, automatically
-            // install into %LOCALAPPDATA%\Programs\OpenPixel, register Start Menu + Auto-Startup, and relaunch.
+            // install into %LOCALAPPDATA%\Programs\Maxel, register Start Menu + Auto-Startup, and relaunch.
             if (WindowsAppInstaller.TryAutoInstallAndRelaunch(args))
                 return 0;
 
@@ -4617,7 +4617,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             ConfigManager.Load(state);
             WindowsSystemHooks.Initialize(state);
 
-            // Explorer's Shift-only "Convert with OpenPixel" verb hands us a file.
+            // Explorer's Shift-only "Convert with Maxel" verb hands us a file.
             // Try the already-running island before opening our own loopback port,
             // otherwise we would forward the request to ourselves.
             if (!string.IsNullOrWhiteSpace(startupConvertPath) &&
@@ -5123,7 +5123,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                     Check(exe + " is not a game", !Decide(exe, false, true, false));
 
                 // Explorer, chat, Office and normal desktop apps are not games.
-                foreach (string exe in new[] { "explorer.exe", "Discord.exe", "ChatGPT.exe", "Telegram.exe", "WINWORD.EXE", "EXCEL.EXE", "notepad.exe", "Code.exe", "OpenPixel.exe" })
+                foreach (string exe in new[] { "explorer.exe", "Discord.exe", "ChatGPT.exe", "Telegram.exe", "WINWORD.EXE", "EXCEL.EXE", "notepad.exe", "Code.exe", "Maxel.exe" })
                     Check(exe + " is not a game", !Decide(exe, false, true, false));
 
                 // When the app is unknown, fullscreen alone is not enough.
@@ -5360,7 +5360,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
         // Brands, units, formats and short codes are not English words to translate.
         private static readonly HashSet<string> BrandOrData = new(StringComparer.OrdinalIgnoreCase)
         {
-            "OpenPixel", "GitHub", "Discord", "Freebuff", "Free Buff", "Opera", "Chrome", "Slack",
+            "Maxel", "GitHub", "Discord", "Freebuff", "Free Buff", "Opera", "Chrome", "Slack",
             "PowerShell", "CMD", "WebView2", "Spotify", "YouTube", "Antigravity", "gemini", "RAM",
             "CPU", "GPU", "PNG", "JPG", "WebP", "BMP", "GIF", "PDF", "URL", "Wi-Fi", "Bluetooth",
             "PC", "AI", "ID", "OK", "min", "GB", "MB", "TB", "KB", "ms", "px", "Hz", "FPS",
@@ -5627,7 +5627,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             // Real decode, not a tautology: write a clip, decode it through the
             // same Media Foundation path the wallpaper uses and require a
             // coloured frame (RGB32, with an NV12 fallback).
-            string wallpaperClip = Path.Combine(Path.GetTempPath(), "openpixel-wallpaper-selftest.avi");
+            string wallpaperClip = Path.Combine(Path.GetTempPath(), "maxel-wallpaper-selftest.avi");
             bool videoDecoded = VideoTestClip.Run(wallpaperClip, generateClip: true, verbose: false) == 0;
             Check("Live Video Wallpaper decodes a real clip and presents a coloured frame",
                   videoDecoded);
@@ -5688,9 +5688,9 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             Check("WinRT SMTC & LRCLIB LRC Parser: Parses [mm:ss.xx] timestamps in order",
                   parsedLrc.Count == 2 && Math.Abs(parsedLrc[0].TimestampSec - 12.5) < 0.01 && parsedLrc[1].Text == "Second line");
 
-            Check("Privacy Sensors: Filter ignores svchost.exe and OpenPixel.exe",
+            Check("Privacy Sensors: Filter ignores svchost.exe and Maxel.exe",
                   !string.Equals(state.Sensors.MicAppName, "svchost.exe", StringComparison.OrdinalIgnoreCase) &&
-                  !string.Equals(state.Sensors.MicAppName, "OpenPixel.exe", StringComparison.OrdinalIgnoreCase));
+                  !string.Equals(state.Sensors.MicAppName, "Maxel.exe", StringComparison.OrdinalIgnoreCase));
 
             // Test Free Buff JSON status parsing, Antigravity detection/pruning & API nudges
             // A nudge is a transition, so the agent must be Working first, exactly as a
@@ -5724,7 +5724,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                   freeBuffOk && prunedExitedOk && fbJsonOk && fbPrunedOk);
 
             // Test File Shelf 12-file drop-order cap & real FileSize
-            string shelfTmpDir = Path.Combine(Path.GetTempPath(), "openpixel-selftest-shelf");
+            string shelfTmpDir = Path.Combine(Path.GetTempPath(), "maxel-selftest-shelf");
             Directory.CreateDirectory(shelfTmpDir);
             var samplePaths = new List<string>();
             for (int fIdx = 0; fIdx < 14; ++fIdx)
@@ -5848,10 +5848,10 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                 state.Settings.PcDeckTlsPort = savedDeckTlsPort;
 
                 // Window identity: Task Manager, file properties and the tray all read
-            // these strings, so they must say OpenPixel rather than a fallback.
+            // these strings, so they must say Maxel rather than a fallback.
             var versionInfo = FileVersionInfo.GetVersionInfo(Application.ExecutablePath);
-            Check("Executable identifies itself as OpenPixel in Task Manager (FileDescription + ProductName)",
-                  versionInfo.FileDescription == "OpenPixel" && versionInfo.ProductName == "OpenPixel");
+            Check("Executable identifies itself as Maxel in Task Manager (FileDescription + ProductName)",
+                  versionInfo.FileDescription == "Maxel" && versionInfo.ProductName == "Maxel");
 
             // Embedded web view (WebView2) actually ships with the app.
             bool webViewShipped = typeof(Microsoft.Web.WebView2.WinForms.WebView2).Assembly.GetName().Name
@@ -5886,7 +5886,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             }
 
             // 5. Closeable Spacious 13-Category Settings Window & Memory Footprint
-                Check("Settings contains all OpenPixel categories (General..About)",
+                Check("Settings contains all Maxel categories (General..About)",
                       Enum.GetValues(typeof(SettingsCategory)).Length >= 13);
             using (var settingsWnd = new SettingsWindow(state, null))
             {
@@ -6030,7 +6030,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
             bool loadOk = ConfigManager.Load(state);
             bool valuesOk = Math.Abs(state.Settings.GlassBlurRadius - 27.0f) < 0.01f &&
                             Math.Abs(state.Settings.TextScale - 1.12f) < 0.01f;
-            Check("100% Local Atomic JSON Config Persistence (%LOCALAPPDATA%\\OpenPixel\\settings.json)", saveOk && loadOk && valuesOk);
+            Check("100% Local Atomic JSON Config Persistence (%LOCALAPPDATA%\\Maxel\\settings.json)", saveOk && loadOk && valuesOk);
 
             // Every language draws the island, the taskbar, the toast and both menus.
             // English is the baseline: a string that already clips in English is a layout
@@ -6079,7 +6079,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                 cs.IdleNotchWidthPercent = 120.0f;
                 cs.Theme = SurfaceTheme.Sakura;
                 cs.GlassBlurRadius = 31.0f;
-                cs.ProgressBar = (OpenPixel.Core.ProgressBarStyle)1;
+                cs.ProgressBar = (Maxel.Core.ProgressBarStyle)1;
                 cs.Visualizer = (VisualizerStyle)1;
                 cs.CardBackground = (CardBackgroundMode)1;
                 cs.FontIndex = 2;
@@ -6239,7 +6239,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                     {
                         // A reload above may have replaced the settings object.
                         string want = Configs.Export(state.Settings);
-                        Clipboard.SetText("openpixel-self-test-placeholder");
+                        Clipboard.SetText("maxel-self-test-placeholder");
                         using var cfgWnd = new SettingsWindow(state, null);
                         state.SettingsSearchQuery = "";
                         state.ActiveSettingsCat = SettingsCategory.Configs;
@@ -6273,7 +6273,7 @@ IslandTabsRenderer.ComputeCurrentIslandGeometry(state, 520, out float dl, out fl
                         var otherProfiles = new List<ConfigProfile>(state.Settings.Profiles);
                         state.Settings.Profiles.Clear();
                         if (made != null) state.Settings.Profiles.Add(made);
-                        Clipboard.SetText("openpixel-row-placeholder");
+                        Clipboard.SetText("maxel-row-placeholder");
                         rowCopyOk = Press("btn-Copy") && (Clipboard.GetText() ?? "") == (made?.Data ?? "-");
                         state.Settings.Profiles.Clear();
                         state.Settings.Profiles.AddRange(otherProfiles);
