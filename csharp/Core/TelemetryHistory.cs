@@ -1,7 +1,7 @@
 using System;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Core
+namespace Maxel.Core
 {
     // ========================================================================
     // Rolling 60-sample history for the PC Stats widget sparklines.
