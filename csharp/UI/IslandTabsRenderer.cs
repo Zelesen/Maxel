@@ -4,11 +4,11 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // IslandTabsRenderer (C# .NET 10)
@@ -659,7 +659,7 @@ namespace OpenPixel.UI
                 "m-prev" or "music-prev" => "Previous track",
                 "m-next" or "music-next" => "Next track",
                 "music-scrub" => "Seek — Drag to scrub through the song",
-                "top-settings" or "gear" => "OpenPixel Settings",
+                "top-settings" or "gear" => "Maxel Settings",
                 "top-mic-dot" => "Microphone active — Click to mute/unmute mic",
                 "w-mode-tabs" => "Tabs view — Give each widget a full-size page",
                 "w-mode-grid" => "Grid view — Show 4 widgets in a 2×2 grid",
@@ -3148,7 +3148,7 @@ namespace OpenPixel.UI
                         {
                             var emptyBox = new RectangleF(bodyLeft, bodyTop + 34, bodyW, 92);
                             r.FillRoundedRect(emptyBox, 14, Color.FromArgb(18, 255, 255, 255));
-                            r.DrawTextStr("No reminders yet \u00B7 Synced with OpenPixel Deck", emptyBox, 11.0f, false, theme.TextMuted, hAlign: StringAlignment.Center);
+                            r.DrawTextStr("No reminders yet \u00B7 Synced with Maxel Deck", emptyBox, 11.0f, false, theme.TextMuted, hAlign: StringAlignment.Center);
                         }
                         else
                         {
@@ -3306,7 +3306,7 @@ namespace OpenPixel.UI
                         ConfigManager.SaveAtomic(state);
                     });
 
-                    // Central floating reminder bell: opens Reminders view synced with OpenPixel Deck
+                    // Central floating reminder bell: opens Reminders view synced with Maxel Deck
                     float bellCx = bodyLeft + bodyW * 0.5f;
                     float bellCy = slots[0].Bottom + 5.0f;
                     r.FillCircle(bellCx, bellCy, 23.0f, theme.IsLight ? Color.FromArgb(255, 236, 236, 238) : Color.FromArgb(255, 11, 11, 12));
@@ -3910,7 +3910,7 @@ namespace OpenPixel.UI
                         if (!hasLive)
                         {
                             r.DrawTextStr("No phone connected", new RectangleF(phonesCard.X + 12.0f, phonesCard.Y + 30.0f, phonesCard.Width - 24.0f, 20.0f), 12.2f, true, theme.TextPrimary);
-                            r.DrawTextStr("Open OpenPixel Deck on your phone or click Show QR to link.", new RectangleF(phonesCard.X + 12.0f, phonesCard.Y + 50.0f, phonesCard.Width - 24.0f, 30.0f), 10.4f, false, theme.TextMuted, noWrap: false);
+                            r.DrawTextStr("Open Maxel Deck on your phone or click Show QR to link.", new RectangleF(phonesCard.X + 12.0f, phonesCard.Y + 50.0f, phonesCard.Width - 24.0f, 30.0f), 10.4f, false, theme.TextMuted, noWrap: false);
                         }
                         else
                         {
@@ -4457,7 +4457,7 @@ namespace OpenPixel.UI
                 try
                 {
                     using Stream? s = typeof(IslandTabsRenderer).Assembly
-                        .GetManifestResourceStream("OpenPixel.Island." + name + ".png");
+                        .GetManifestResourceStream("Maxel.Island." + name + ".png");
                     if (s == null) return null;
                     var bmp = new Bitmap(s);
                     ArtCache[name] = bmp;
@@ -4467,7 +4467,7 @@ namespace OpenPixel.UI
             }
         }
 
-        // The clipboard's file line truncates at the tail ("openpixel-dem…"), the way
+        // The clipboard's file line truncates at the tail ("maxel-dem…"), the way
         // the demo's sample card does, rather than preserving the extension.
         private static string EndEllipsis(string name, int maxLength)
         {
@@ -4769,7 +4769,7 @@ namespace OpenPixel.UI
 
                 case "weather":
                 {
-                    // Exact match to OpenPixel glass Weather widget: clean Liquid Glass, huge temp + outline cloud, thin divider, Cloudy + H/L
+                    // Exact match to Maxel glass Weather widget: clean Liquid Glass, huge temp + outline cloud, thin divider, Cloudy + H/L
                     r.DrawTextStr($"{s.WeatherTempC}\u00B0", new RectangleF(t.X + 12, t.Y + 4, 78, 34), 24.0f, true, theme.TextPrimary);
                     r.DrawLucideIcon("cloud", t.Right - 24, t.Y + 21, 19.0f, theme.TextPrimary, 1.6f);
                     r.DrawLine(t.X + 12, t.Bottom - 23, t.Right - 12, t.Bottom - 23, Color.FromArgb(32, theme.TextPrimary.R, theme.TextPrimary.G, theme.TextPrimary.B), 1.0f);
@@ -4915,7 +4915,7 @@ namespace OpenPixel.UI
 
                 case "clock":
                 {
-                    // Exact match to OpenPixel glass Clock widget: "2:54 PM | SAT" over "🌐 London   10:54 PM +8h"
+                    // Exact match to Maxel glass Clock widget: "2:54 PM | SAT" over "🌐 London   10:54 PM +8h"
                     DateTime dt = DateTime.Now;
                     Color roseAccent = Color.FromArgb(255, 232, 120, 152);
                     string time = s.Use24HourClock ? dt.ToString("HH:mm") : dt.ToString("h:mm");
@@ -5404,7 +5404,7 @@ namespace OpenPixel.UI
 
             switch (state.Settings.ProgressBar)
             {
-                case OpenPixel.Core.ProgressBarStyle.Simple:
+                case Maxel.Core.ProgressBarStyle.Simple:
                 {
                     float h = 4.0f + 4.0f * hover;
                     r.FillRoundedRect(new RectangleF(barLeft, barY - h * 0.5f, barWidth, h), h * 0.5f, white15);
@@ -5412,7 +5412,7 @@ namespace OpenPixel.UI
                         r.FillRoundedRect(new RectangleF(barLeft, barY - h * 0.5f, Math.Max(h, head - barLeft), h), h * 0.5f, strong);
                     break;
                 }
-                case OpenPixel.Core.ProgressBarStyle.Pixels:
+                case Maxel.Core.ProgressBarStyle.Pixels:
                 {
                     float step = 4.5f, px = 3.0f;
                     int n = (int)MathF.Floor(barWidth / step) + 1, headK = -1, headStack = 1;
@@ -5442,7 +5442,7 @@ namespace OpenPixel.UI
                     }
                     break;
                 }
-                case OpenPixel.Core.ProgressBarStyle.Comet:
+                case Maxel.Core.ProgressBarStyle.Comet:
                 {
                     float ch = 3.0f + 3.0f * hover;
                     r.FillRoundedRect(new RectangleF(barLeft, barY - ch * 0.5f, barWidth, ch), ch * 0.5f, Color.FromArgb(31, 255, 255, 255));
@@ -5467,9 +5467,9 @@ namespace OpenPixel.UI
                         (3.4f + 1.6f * hover) * (1.0f + 0.3f * beat) * 2.0f);
                     break;
                 }
-                case OpenPixel.Core.ProgressBarStyle.SongShape:
+                case Maxel.Core.ProgressBarStyle.SongShape:
                 {
-                    float[] bars = SongShapeBars(state.Media.HasSession ? state.Media.Title : "OpenPixel");
+                    float[] bars = SongShapeBars(state.Media.HasSession ? state.Media.Title : "Maxel");
                     int cnt = bars.Length;
                     float st = barWidth / cnt, bw = Math.Max(1.6f, st - 1.4f);
                     float reach = r.IsHovered(barBox, state.PointerDipX, state.PointerDipY) ? state.PointerDipX : -1.0f;
@@ -5485,7 +5485,7 @@ namespace OpenPixel.UI
                     }
                     break;
                 }
-                case OpenPixel.Core.ProgressBarStyle.Hearts:
+                case Maxel.Core.ProgressBarStyle.Hearts:
                 {
                     int n2 = Math.Max(2, (int)MathF.Floor(barWidth / 11.0f));
                     float gap = barWidth / (n2 - 1);
