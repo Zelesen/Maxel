@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.Manifest;
 import android.app.Activity;
@@ -39,10 +39,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.openpixel.deck.qr.PairingUriParser;
-import com.openpixel.deck.qr.QrDecoder;
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
+import com.maxel.deck.qr.PairingUriParser;
+import com.maxel.deck.qr.QrDecoder;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
@@ -140,7 +140,7 @@ public final class QrPairingActivity extends Activity {
         root.addView(headerRow);
 
         TextView sub = new TextView(this);
-        sub.setText("Open OpenPixel on Windows, go to Settings and then PC Deck, then scan the QR code below.");
+        sub.setText("Open Maxel on Windows, go to Settings and then PC Deck, then scan the QR code below.");
         Type.body(sub);
         sub.setTextColor(Color.argb(178, 225, 232, 240));
         sub.setLineSpacing(3 * dp, 1f);
@@ -185,7 +185,7 @@ public final class QrPairingActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         TextView camHint = new TextView(this);
-        camHint.setText("Align OpenPixel QR inside frame");
+        camHint.setText("Align Maxel QR inside frame");
         camHint.setGravity(Gravity.CENTER);
         camHint.setTextSize(12f);
         camHint.setTextColor(Color.WHITE);
@@ -272,7 +272,7 @@ public final class QrPairingActivity extends Activity {
         manualBox.setVisibility(View.GONE);
         manualBox.setPadding(0, Math.round(10 * dp), 0, 0);
 
-        etQrUri = makeField("openpixel-deck://pair?...");
+        etQrUri = makeField("maxel-deck://pair?...");
         etIp = makeField("PC Private Wi-Fi IP (e.g. 192.168.1.42)");
         etPort = makeField("TLS Port (default 47825)");
         etPort.setText("47825");
@@ -479,7 +479,7 @@ public final class QrPairingActivity extends Activity {
             tvStatus.setText("Loaded QR payload — pairing...");
             if (p.isValidForPairing()) submitPair();
         } else {
-            tvStatus.setText("No OpenPixel QR link found in clipboard.");
+            tvStatus.setText("No Maxel QR link found in clipboard.");
         }
     }
 
@@ -630,7 +630,7 @@ public final class QrPairingActivity extends Activity {
             previewSize = chooseOptimalPreviewSize(chars);
             runOnUiThread(() -> configurePreviewTransform(viewfinder.getWidth(), viewfinder.getHeight()));
 
-            scanThread = new HandlerThread("OpenPixelQrScan");
+            scanThread = new HandlerThread("MaxelQrScan");
             scanThread.start();
             scanHandler = new Handler(scanThread.getLooper());
 
