@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -137,7 +137,7 @@ public final class HoldPowerButton extends View {
         rect.set(density, density, w - density, h - density);
         float radius = 18f * density;
 
-        // Translucent frosted tile matching OpenPixel Deck's 2x2 Power grid
+        // Translucent frosted tile matching Maxel Deck's 2x2 Power grid
         bgPaint.setColor(lightSurface ? Color.argb(220, 255, 255, 255) : Color.argb(38, 255, 255, 255));
         canvas.drawRoundRect(rect, radius, radius, bgPaint);
 
