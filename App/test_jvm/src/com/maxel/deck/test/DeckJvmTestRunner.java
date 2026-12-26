@@ -1,16 +1,16 @@
-package com.openpixel.deck.test;
+package com.maxel.deck.test;
 
 import android.content.Context;
 import android.net.wifi.WifiManager;
 import android.security.keystore.KeyGenParameterSpec;
 
-import com.openpixel.deck.network.WakeOnLanSender;
-import com.openpixel.deck.qr.PairingUriParser;
-import com.openpixel.deck.qr.QrDecoder;
-import com.openpixel.deck.qr.QrReedSolomon;
-import com.openpixel.deck.qr.QrVersionTables;
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
+import com.maxel.deck.network.WakeOnLanSender;
+import com.maxel.deck.qr.PairingUriParser;
+import com.maxel.deck.qr.QrDecoder;
+import com.maxel.deck.qr.QrReedSolomon;
+import com.maxel.deck.qr.QrVersionTables;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -174,8 +174,8 @@ public final class DeckJvmTestRunner {
     }
 
     private static void testQrDecoder() {
-        String pairUri = "openpixel-deck://pair?ip=192.168.1.42&port=47825&code=123456&cert=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
-        String openUri = "openpixel-deck://pair?ip=10.0.0.8&port=47825&code=654321&cert=fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
+        String pairUri = "maxel-deck://pair?ip=192.168.1.42&port=47825&code=123456&cert=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        String openUri = "maxel-deck://pair?ip=10.0.0.8&port=47825&code=654321&cert=fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
 
         int[] ecLevels = {QrVersionTables.EC_M, QrVersionTables.EC_L, QrVersionTables.EC_Q, QrVersionTables.EC_H};
         String[] ecNames = {"M", "L", "Q", "H"};
@@ -183,7 +183,7 @@ public final class DeckJvmTestRunner {
             boolean[][] m = QrTestEncoder.encode(pairUri, ecLevels[i], QrTestEncoder.MODE_BYTE, false);
             QrTestEncoder.LumaFrame frame = QrTestEncoder.renderToLuma(m, 6, 24, 15, 240, 0.0, 0.0, false);
             String dec = QrDecoder.decodeLuma(frame.yPlane, frame.width, frame.height);
-            check("QR decode OpenPixel pairing URI with ECC " + ecNames[i], pairUri.equals(dec));
+            check("QR decode Maxel pairing URI with ECC " + ecNames[i], pairUri.equals(dec));
         }
 
         // Rotations 0, 90, 180, 270
@@ -214,10 +214,10 @@ public final class DeckJvmTestRunner {
         boolean[][] numMat = QrTestEncoder.encode("01234567899876543210", QrVersionTables.EC_M, QrTestEncoder.MODE_NUMERIC, false);
         check("QR decode Numeric mode (v1)", "01234567899876543210".equals(QrDecoder.decodeMatrix(numMat)));
 
-        boolean[][] alphaMat = QrTestEncoder.encode("OPENPIXEL DECK 192.168.1.42", QrVersionTables.EC_Q, QrTestEncoder.MODE_ALPHANUMERIC, false);
-        check("QR decode Alphanumeric mode", "OPENPIXEL DECK 192.168.1.42".equals(QrDecoder.decodeMatrix(alphaMat)));
+        boolean[][] alphaMat = QrTestEncoder.encode("MAXEL DECK 192.168.1.42", QrVersionTables.EC_Q, QrTestEncoder.MODE_ALPHANUMERIC, false);
+        check("QR decode Alphanumeric mode", "MAXEL DECK 192.168.1.42".equals(QrDecoder.decodeMatrix(alphaMat)));
 
-        String utf8Sample = "OpenPixel Deck \u2014 caf\u00E9";
+        String utf8Sample = "Maxel Deck \u2014 caf\u00E9";
         boolean[][] eciMat = QrTestEncoder.encode(utf8Sample, QrVersionTables.EC_M, QrTestEncoder.MODE_BYTE, true);
         check("QR decode ECI + UTF-8 mode", utf8Sample.equals(QrDecoder.decodeMatrix(eciMat)));
 
@@ -231,8 +231,8 @@ public final class DeckJvmTestRunner {
 
     private static void testPairingUriParser() {
         PairingUriParser.PairingPayload p1 = PairingUriParser.parse(
-                "openpixel-deck://pair?ip=192.168.1.42&port=47825&code=123456&cert=AA:BB:CC:DD");
-        check("PairingUriParser parses openpixel-deck:// & normalizes cert fp",
+                "maxel-deck://pair?ip=192.168.1.42&port=47825&code=123456&cert=AA:BB:CC:DD");
+        check("PairingUriParser parses maxel-deck:// & normalizes cert fp",
                 p1 != null && p1.isValidForPairing()
                         && "192.168.1.42".equals(p1.ip)
                         && p1.port == 47825
@@ -240,8 +240,8 @@ public final class DeckJvmTestRunner {
                         && "aabbccdd".equals(p1.certFingerprint));
 
         PairingUriParser.PairingPayload p2 = PairingUriParser.parse(
-                "OPENPIXEL-DECK://pair?host=10.0.0.9&fp=0123abcd&code=654321&mac=AA:BB:CC:DD:EE:FF&name=StudioPC");
-        check("PairingUriParser parses openpixel-deck:// with host/fp/mac/name aliases",
+                "MAXEL-DECK://pair?host=10.0.0.9&fp=0123abcd&code=654321&mac=AA:BB:CC:DD:EE:FF&name=StudioPC");
+        check("PairingUriParser parses maxel-deck:// with host/fp/mac/name aliases",
                 p2 != null && p2.isValidForPairing()
                         && "10.0.0.9".equals(p2.ip)
                         && "0123abcd".equals(p2.certFingerprint)
@@ -249,7 +249,7 @@ public final class DeckJvmTestRunner {
                         && "StudioPC".equals(p2.pcName));
 
         check("PairingUriParser rejects http:// scheme", PairingUriParser.parse("https://example.com?ip=1.2.3.4&code=123456") == null);
-        PairingUriParser.PairingPayload shortCode = PairingUriParser.parse("openpixel-deck://pair?ip=1.2.3.4&code=123");
+        PairingUriParser.PairingPayload shortCode = PairingUriParser.parse("maxel-deck://pair?ip=1.2.3.4&code=123");
         check("PairingUriParser rejects short pairing code", shortCode != null && !shortCode.isValidForPairing());
     }
 
@@ -298,7 +298,7 @@ public final class DeckJvmTestRunner {
                 javaBin, "-genkeypair", "-alias", "deck", "-keyalg", "RSA", "-keysize", "2048",
                 "-storetype", "PKCS12", "-keystore", p12File.getAbsolutePath(),
                 "-storepass", "testpass", "-keypass", "testpass",
-                "-dname", "CN=TestPC.openpixel.local", "-validity", "30");
+                "-dname", "CN=TestPC.maxel.local", "-validity", "30");
         pb.redirectErrorStream(true);
         Process proc = pb.start();
         proc.getInputStream().readAllBytes();
@@ -404,8 +404,8 @@ public final class DeckJvmTestRunner {
                         } else if (target.startsWith("/deck/devices")) {
                             JSONArray arr = new JSONArray().put(new JSONObject()
                                     .put("deviceId", "dev1")
-                                    .put("deviceName", "OpenPixelTestPhone")
-                                    .put("model", "OpenPixelTestPhone")
+                                    .put("deviceName", "MaxelTestPhone")
+                                    .put("model", "MaxelTestPhone")
                                     .put("osVersion", "Android 15")
                                     .put("appVersion", "1.0.5")
                                     .put("ipAddress", "127.0.0.1")
@@ -443,7 +443,7 @@ public final class DeckJvmTestRunner {
                         DatagramPacket pkt = new DatagramPacket(buf, buf.length);
                         udpRef.receive(pkt);
                         String msg = new String(pkt.getData(), 0, pkt.getLength(), StandardCharsets.UTF_8);
-                        if (msg.startsWith("OPENPIXEL_DECK_DISCOVER")) {
+                        if (msg.startsWith("MAXEL_DECK_DISCOVER")) {
                             String reply = new JSONObject()
                                     .put("ip", "127.0.0.1")
                                     .put("tlsPort", tlsPort)
