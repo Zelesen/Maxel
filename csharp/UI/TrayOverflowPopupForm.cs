@@ -7,9 +7,9 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     /// <summary>
     /// Sleek Windows 11-style System Tray overflow popup ("Show hidden icons" ^)
@@ -236,7 +236,7 @@ namespace OpenPixel.UI
                             string exePath = Environment.ExpandEnvironmentVariables(rawPath).Trim('"');
                             string fileNameNoExt = Path.GetFileNameWithoutExtension(exePath);
                             if (string.IsNullOrWhiteSpace(fileNameNoExt)) continue;
-                            if (fileNameNoExt.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase) ||
+                            if (fileNameNoExt.Equals("Maxel", StringComparison.OrdinalIgnoreCase) ||
                                 fileNameNoExt.Equals("OpenPlayer", StringComparison.OrdinalIgnoreCase) ||
                                 fileNameNoExt.Equals("explorer", StringComparison.OrdinalIgnoreCase)) continue;
 
