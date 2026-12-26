@@ -37,7 +37,7 @@ std::string WideToUtf8(const std::wstring& wstr) {
 std::wstring ConfigManager::GetAppDataDirectory() {
     wchar_t path[MAX_PATH] = { 0 };
     if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, path))) {
-        std::wstring dir = std::wstring(path) + L"\\OpenPixel";
+        std::wstring dir = std::wstring(path) + L"\\Maxel";
         if (CreateDirectoryW(dir.c_str(), nullptr) || GetLastError() == ERROR_ALREADY_EXISTS) {
             std::wstring probe = dir + L"\\.write_probe";
             HANDLE h = CreateFileW(probe.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
@@ -51,7 +51,7 @@ std::wstring ConfigManager::GetAppDataDirectory() {
     wchar_t exePath[MAX_PATH] = { 0 };
     GetModuleFileNameW(nullptr, exePath, MAX_PATH);
     PathRemoveFileSpecW(exePath);
-    std::wstring localDir = std::wstring(exePath) + L"\\OpenPixelData";
+    std::wstring localDir = std::wstring(exePath) + L"\\MaxelData";
     CreateDirectoryW(localDir.c_str(), nullptr);
     return localDir;
 }
@@ -63,7 +63,7 @@ std::wstring ConfigManager::GetConfigFilePath() {
 std::wstring ConfigManager::GetCapturesDirectory() {
     wchar_t path[MAX_PATH] = { 0 };
     if (SUCCEEDED(SHGetFolderPathW(nullptr, CSIDL_MYPICTURES, nullptr, 0, path))) {
-        std::wstring dir = std::wstring(path) + L"\\OpenPixel Captures";
+        std::wstring dir = std::wstring(path) + L"\\Maxel Captures";
         if (CreateDirectoryW(dir.c_str(), nullptr) || GetLastError() == ERROR_ALREADY_EXISTS) {
             return dir;
         }
