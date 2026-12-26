@@ -1,4 +1,4 @@
-package com.openpixel.deck.qr;
+package com.maxel.deck.qr;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.Charset;
