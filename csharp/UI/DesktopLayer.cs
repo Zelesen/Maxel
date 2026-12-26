@@ -2,11 +2,11 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Collections.Generic;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // Desktop layer host.
