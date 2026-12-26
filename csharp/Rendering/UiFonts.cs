@@ -8,10 +8,10 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using SkiaSharp;
 
-namespace OpenPixel.Rendering
+namespace Maxel.Rendering
 {
     // ========================================================================
-    // Unified Typography for OpenPixel:
+    // Unified Typography for Maxel:
     // - All 6 selectable fonts are embedded directly inside the assembly:
     //   0: Geist (main default), 1: Inter, 2: Roboto, 3: Noto Sans, 4: Manrope, 5: Nunito
     // - Mono / tabular numbers always use embedded GeistMono-Medium / Regular.
@@ -27,35 +27,35 @@ namespace OpenPixel.Rendering
         private static readonly object Sync = new();
         private static readonly string[] EmbeddedFonts =
         {
-            "OpenPixel.Fonts.Geist-Regular.ttf",
-            "OpenPixel.Fonts.Geist-Medium.ttf",
-            "OpenPixel.Fonts.Geist-SemiBold.ttf",
-            "OpenPixel.Fonts.Geist-Bold.ttf",
-            "OpenPixel.Fonts.GeistMono-Regular.ttf",
-            "OpenPixel.Fonts.GeistMono-Medium.ttf",
-            "OpenPixel.Fonts.GeistPixel-Square.ttf",
-            "OpenPixel.Fonts.Anurati-Regular.otf",
-            "OpenPixel.Fonts.Quicksand-Bold.otf",
-            "OpenPixel.Fonts.Inter-Regular.ttf",
-            "OpenPixel.Fonts.Inter-Medium.ttf",
-            "OpenPixel.Fonts.Inter-SemiBold.ttf",
-            "OpenPixel.Fonts.Inter-Bold.ttf",
-            "OpenPixel.Fonts.Roboto-Regular.ttf",
-            "OpenPixel.Fonts.Roboto-Medium.ttf",
-            "OpenPixel.Fonts.Roboto-SemiBold.ttf",
-            "OpenPixel.Fonts.Roboto-Bold.ttf",
-            "OpenPixel.Fonts.NotoSans-Regular.ttf",
-            "OpenPixel.Fonts.NotoSans-Medium.ttf",
-            "OpenPixel.Fonts.NotoSans-SemiBold.ttf",
-            "OpenPixel.Fonts.NotoSans-Bold.ttf",
-            "OpenPixel.Fonts.Manrope-Regular.ttf",
-            "OpenPixel.Fonts.Manrope-Medium.ttf",
-            "OpenPixel.Fonts.Manrope-SemiBold.ttf",
-            "OpenPixel.Fonts.Manrope-Bold.ttf",
-            "OpenPixel.Fonts.Nunito-Regular.ttf",
-            "OpenPixel.Fonts.Nunito-Medium.ttf",
-            "OpenPixel.Fonts.Nunito-SemiBold.ttf",
-            "OpenPixel.Fonts.Nunito-Bold.ttf"
+            "Maxel.Fonts.Geist-Regular.ttf",
+            "Maxel.Fonts.Geist-Medium.ttf",
+            "Maxel.Fonts.Geist-SemiBold.ttf",
+            "Maxel.Fonts.Geist-Bold.ttf",
+            "Maxel.Fonts.GeistMono-Regular.ttf",
+            "Maxel.Fonts.GeistMono-Medium.ttf",
+            "Maxel.Fonts.GeistPixel-Square.ttf",
+            "Maxel.Fonts.Anurati-Regular.otf",
+            "Maxel.Fonts.Quicksand-Bold.otf",
+            "Maxel.Fonts.Inter-Regular.ttf",
+            "Maxel.Fonts.Inter-Medium.ttf",
+            "Maxel.Fonts.Inter-SemiBold.ttf",
+            "Maxel.Fonts.Inter-Bold.ttf",
+            "Maxel.Fonts.Roboto-Regular.ttf",
+            "Maxel.Fonts.Roboto-Medium.ttf",
+            "Maxel.Fonts.Roboto-SemiBold.ttf",
+            "Maxel.Fonts.Roboto-Bold.ttf",
+            "Maxel.Fonts.NotoSans-Regular.ttf",
+            "Maxel.Fonts.NotoSans-Medium.ttf",
+            "Maxel.Fonts.NotoSans-SemiBold.ttf",
+            "Maxel.Fonts.NotoSans-Bold.ttf",
+            "Maxel.Fonts.Manrope-Regular.ttf",
+            "Maxel.Fonts.Manrope-Medium.ttf",
+            "Maxel.Fonts.Manrope-SemiBold.ttf",
+            "Maxel.Fonts.Manrope-Bold.ttf",
+            "Maxel.Fonts.Nunito-Regular.ttf",
+            "Maxel.Fonts.Nunito-Medium.ttf",
+            "Maxel.Fonts.Nunito-SemiBold.ttf",
+            "Maxel.Fonts.Nunito-Bold.ttf"
         };
 
         private static bool _initialized;
@@ -360,7 +360,7 @@ namespace OpenPixel.Rendering
             int fontIndex = 0;
             try
             {
-                var s = OpenPixel.Core.GlobalAppState.Instance.Settings;
+                var s = Maxel.Core.GlobalAppState.Instance.Settings;
                 fontIndex = Math.Clamp(s.FontIndex, 0, FontNames.Length - 1);
             }
             catch { }
