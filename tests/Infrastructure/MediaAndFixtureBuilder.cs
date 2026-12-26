@@ -13,7 +13,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace OpenPixel.E2E.Tests.Infrastructure;
+namespace Maxel.E2E.Tests.Infrastructure;
 
 public static class MediaAndFixtureBuilder
 {
@@ -344,8 +344,8 @@ public static class MediaAndFixtureBuilder
         {
             WriteEbmlUint(ms, new byte[] { 0x2A, 0xD7, 0xB1 }, 1000000); // TimecodeScale = 1ms
             WriteEbmlFloat64(ms, new byte[] { 0x44, 0x89 }, Math.Max(100, durationMs));
-            WriteEbmlString(ms, new byte[] { 0x4D, 0x80 }, "OpenPixelE2E");
-            WriteEbmlString(ms, new byte[] { 0x57, 0x41 }, "OpenPixelE2E");
+            WriteEbmlString(ms, new byte[] { 0x4D, 0x80 }, "MaxelE2E");
+            WriteEbmlString(ms, new byte[] { 0x57, 0x41 }, "MaxelE2E");
         });
 
         byte[] videoElem = EbmlElement(new byte[] { 0xE0 }, ms =>
@@ -715,7 +715,7 @@ public static class MediaAndFixtureBuilder
 
         public MockDeckTlsServer(bool enableUdpDiscovery = true)
         {
-            _cert = CreateEphemeralSelfSignedCert("CN=OpenPixelTestDeck");
+            _cert = CreateEphemeralSelfSignedCert("CN=MaxelTestDeck");
             CertFingerprintSha256 = Convert.ToHexString(SHA256.HashData(_cert.RawData)).ToLowerInvariant();
 
             _tlsListener = new TcpListener(IPAddress.Loopback, 0);
@@ -753,7 +753,7 @@ public static class MediaAndFixtureBuilder
                 {
                     UdpReceiveResult rx = await _udpServer.ReceiveAsync(ct).ConfigureAwait(false);
                     string msg = Encoding.UTF8.GetString(rx.Buffer);
-                    if (msg.StartsWith("OPENPIXEL_DECK_DISCOVER", StringComparison.Ordinal))
+                    if (msg.StartsWith("MAXEL_DECK_DISCOVER", StringComparison.Ordinal))
                     {
                         string respJson = JsonSerializer.Serialize(new
                         {
