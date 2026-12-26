@@ -1,7 +1,7 @@
-package com.openpixel.deck.test;
+package com.maxel.deck.test;
 
-import com.openpixel.deck.qr.QrReedSolomon;
-import com.openpixel.deck.qr.QrVersionTables;
+import com.maxel.deck.qr.QrReedSolomon;
+import com.maxel.deck.qr.QrVersionTables;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
