@@ -309,7 +309,7 @@ void DesktopWidgetsWindow::Initialize(HINSTANCE hInst) {
     wc.lpfnWndProc = DesktopWidgetWndProc;
     wc.hInstance = hInst;
     wc.hCursor = LoadCursor(nullptr, IDC_SIZEALL);
-    wc.lpszClassName = L"OpenPixelDesktopWidgetWnd";
+    wc.lpszClassName = L"MaxelDesktopWidgetWnd";
     RegisterClassExW(&wc);
 }
 
@@ -333,8 +333,8 @@ void DesktopWidgetsWindow::ToggleWidgetOnDesktop(GlobalAppState& state, WidgetTy
 
     inst.hwnd = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        L"OpenPixelDesktopWidgetWnd",
-        L"OpenPixel Desktop Widget",
+        L"MaxelDesktopWidgetWnd",
+        L"Maxel Desktop Widget",
         WS_POPUP,
         inst.x, inst.y, inst.width, inst.height,
         nullptr, nullptr, s_hInst, nullptr);
