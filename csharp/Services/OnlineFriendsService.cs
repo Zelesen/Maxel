@@ -7,9 +7,9 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // Aggregates live online friends across Discord, Xbox, and Steam for the Online Friends widget.
     //
