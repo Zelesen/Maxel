@@ -10,12 +10,12 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenPixel.E2E.Tests.Infrastructure;
+using Maxel.E2E.Tests.Infrastructure;
 using Xunit;
 
-namespace OpenPixel.E2E.Tests.Tier2;
+namespace Maxel.E2E.Tests.Tier2;
 
-[Collection("OpenPixelE2E")]
+[Collection("MaxelE2E")]
 public sealed class Tier2_R3_R6_BoundaryTests
 {
     private const uint WM_CLOSE = 0x0010;
@@ -33,7 +33,7 @@ public sealed class Tier2_R3_R6_BoundaryTests
     private static async Task<bool> CloseGracefullyAsync(ProcessAndWindowDriver.GuiSession session, int timeoutMs = 4000)
     {
         var wins = session.GetOwnedWindows(visibleOnly: false);
-        var main = wins.FirstOrDefault(w => w.Title.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase))
+        var main = wins.FirstOrDefault(w => w.Title.Equals("Maxel", StringComparison.OrdinalIgnoreCase))
                    ?? wins.FirstOrDefault();
         if (main != null)
         {
@@ -51,8 +51,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
 
     private static void SeedPairedDeviceToken(string token)
     {
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        string path = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "paired_deck_devices.json");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        string path = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "paired_deck_devices.json");
         var arr = new JsonArray
         {
             new JsonObject
@@ -443,7 +443,7 @@ public sealed class Tier2_R3_R6_BoundaryTests
 
             await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1400);
             var wins = await session.WaitForVisibleWindowsAsync(1, 5000);
-            var island = wins.First(w => w.Title.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase));
+            var island = wins.First(w => w.Title.Equals("Maxel", StringComparison.OrdinalIgnoreCase));
             Assert.True(vScreen.IntersectsWith(island.Bounds));
         }
     }
@@ -693,8 +693,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F19_B01_ClipboardPins_TruncatedJson_RecoversCleanly()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json"), "[{\"Id\":1,\"Text\":\"abc");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json"), "[{\"Id\":1,\"Text\":\"abc");
 
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1500);
         Assert.False(session.Process.HasExited);
@@ -704,8 +704,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F19_B02_ClipboardPins_WrongJsonObjectInsteadOfArray_RecoversCleanly()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json"), "{\"unexpected\":true}");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json"), "{\"unexpected\":true}");
 
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1500);
         Assert.False(session.Process.HasExited);
@@ -715,8 +715,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F19_B03_ClipboardPins_NullEntriesInArray_IgnoredWithoutCrash()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json");
         File.WriteAllText(pinsPath, "[null, {\"Id\":55,\"Category\":1,\"Text\":\"Valid\",\"Preview\":\"Valid\",\"IsPinned\":true}, null]");
 
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1500);
@@ -728,8 +728,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F19_B04_ClipboardPins_FifteenPinnedItems_AllPreservedAcrossRestart()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json");
 
         var arr = new JsonArray();
         for (int i = 0; i < 15; i++)
@@ -757,8 +757,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F19_B05_ClipboardPins_UnicodeEmojiAndRtlText_SurvivesRoundTrip()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json");
 
         const string rtlUnicode = "مرحبا بالعالم · 日本語テスト · 🔐✨";
         var arr = new JsonArray
@@ -836,7 +836,7 @@ public sealed class Tier2_R3_R6_BoundaryTests
     [Fact]
     public async Task F20_B05_QrTestCli_LongPairingUri_ProducesValidMatrix()
     {
-        string longUri = "openpixel-deck://pair?ip=192.168.100.254&port=47825&code=987654&cert=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        string longUri = "maxel-deck://pair?ip=192.168.100.254&port=47825&code=987654&cert=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
         var res = await ProcessAndWindowDriver.RunCliAsync($"--qr-test \"{longUri}\"", timeoutMs: 12000);
         Assert.Equal(0, res.ExitCode);
         using var doc = JsonDocument.Parse(res.StdOut.Trim());
@@ -1006,11 +1006,11 @@ public sealed class Tier2_R3_R6_BoundaryTests
             o["BottomTaskbarEnabled"] = false;
             o["GameOverlayMasterEnabled"] = true;
             o["GameOverlayMode"] = 1;
-            o["GameRulesAllowList"] = new JsonArray("testhost.exe", "dotnet.exe", "OpenPixel.E2E.Tests.exe");
+            o["GameRulesAllowList"] = new JsonArray("testhost.exe", "dotnet.exe", "Maxel.E2E.Tests.exe");
         });
 
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1600);
-        using var fs = ProcessAndWindowDriver.CreateDummyFullscreenWindow(title: "OpenPixelE2E_F22_B05");
+        using var fs = ProcessAndWindowDriver.CreateDummyFullscreenWindow(title: "MaxelE2E_F22_B05");
         fs.Minimize();
         await Task.Delay(300);
         fs.BringToFront();
@@ -1028,8 +1028,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F23_B01_RemindersJson_CorruptJson_RecoversWithoutCrash()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "reminders.json"), "{corrupt_reminders::[");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        File.WriteAllText(Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "reminders.json"), "{corrupt_reminders::[");
 
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1600);
         Assert.False(session.Process.HasExited);
@@ -1039,8 +1039,8 @@ public sealed class Tier2_R3_R6_BoundaryTests
     public async Task F23_B02_RemindersJson_PastDueAndUnknownRepeatRule_HandledWithoutCrash()
     {
         SettingsJsonHelper.ResetToCleanSettings(o => o["BottomTaskbarEnabled"] = false);
-        Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
-        string remPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "reminders.json");
+        Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
+        string remPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "reminders.json");
 
         var rems = new JsonArray
         {
@@ -1132,7 +1132,7 @@ public sealed class Tier2_R3_R6_BoundaryTests
     }
 
     // =========================================================================
-    // F24 Boundaries: Android OpenPixel Deck Protocol & Security — 7 Tests
+    // F24 Boundaries: Android Maxel Deck Protocol & Security — 7 Tests
     // =========================================================================
 
     [Fact]
@@ -1144,10 +1144,10 @@ public sealed class Tier2_R3_R6_BoundaryTests
             "   ",
             "not-a-uri",
             "http://pair?ip=192.168.1.2&port=47825&code=123456&cert=abcd",
-            "openpixel-deck://wronghost?ip=192.168.1.2&port=47825&code=123456&cert=abcd",
-            "openpixel-deck://pair?ip=192.168.1.2&port=0&code=123456&cert=abcd",
-            "openpixel-deck://pair?ip=192.168.1.2&port=70000&code=123456&cert=abcd",
-            "openpixel-deck://pair?ip=192.168.1.2&port=abc&code=123456&cert=abcd"
+            "maxel-deck://wronghost?ip=192.168.1.2&port=47825&code=123456&cert=abcd",
+            "maxel-deck://pair?ip=192.168.1.2&port=0&code=123456&cert=abcd",
+            "maxel-deck://pair?ip=192.168.1.2&port=70000&code=123456&cert=abcd",
+            "maxel-deck://pair?ip=192.168.1.2&port=abc&code=123456&cert=abcd"
         };
 
         foreach (string uri in badUris)
@@ -1159,24 +1159,24 @@ public sealed class Tier2_R3_R6_BoundaryTests
     }
 
     [Fact]
-    public void F24_B02_PairingUri_AcceptsOpenPixelScheme()
+    public void F24_B02_PairingUri_AcceptsMaxelScheme()
     {
         string fp = new string('a', 64);
         Assert.True(LoopbackAndDeckClient.TryParsePairingUri(
-            $"openpixel-deck://pair?ip=192.168.1.10&port=47825&code=123456&cert={fp}&mac=AA:BB:CC:DD:EE:FF&name=MyPC",
+            $"maxel-deck://pair?ip=192.168.1.10&port=47825&code=123456&cert={fp}&mac=AA:BB:CC:DD:EE:FF&name=MyPC",
             out var p1, out _));
         Assert.NotNull(p1);
-        Assert.Equal("openpixel-deck", p1.Scheme);
+        Assert.Equal("maxel-deck", p1.Scheme);
         Assert.Equal("192.168.1.10", p1.HostIp);
         Assert.Equal(47825, p1.Port);
         Assert.Equal("123456", p1.Code);
         Assert.Equal(fp, p1.CertFingerprint);
 
         Assert.True(LoopbackAndDeckClient.TryParsePairingUri(
-            $"openpixel-deck://pair?host=10.0.0.5&port=47825&code=654321&fp={fp}",
+            $"maxel-deck://pair?host=10.0.0.5&port=47825&code=654321&fp={fp}",
             out var p2, out _));
         Assert.NotNull(p2);
-        Assert.Equal("openpixel-deck", p2.Scheme);
+        Assert.Equal("maxel-deck", p2.Scheme);
         Assert.Equal("10.0.0.5", p2.HostIp);
         Assert.Equal(fp, p2.CertFingerprint);
     }
@@ -1205,7 +1205,7 @@ public sealed class Tier2_R3_R6_BoundaryTests
         await using var session = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1700);
         using var client = new LoopbackAndDeckClient();
 
-        foreach (string badPayload in new[] { "GARBAGE_PROBE", "{}", "OPENPIXEL_WRONG" })
+        foreach (string badPayload in new[] { "GARBAGE_PROBE", "{}", "MAXEL_WRONG" })
         {
             var resp = await client.SendDiscoveryProbeAsync(badPayload, timeoutMs: 400);
             Assert.Null(resp);
