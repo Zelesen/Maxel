@@ -18,7 +18,7 @@
 namespace np {
 
 // ============================================================================
-// Core DIP Geometry Constants (Exact match to openpixel.com/assets/island.js)
+// Core DIP Geometry Constants (Exact match to maxel.com/assets/island.js)
 // ============================================================================
 constexpr float PILL_W        = 212.0f;
 constexpr float PILL_H        = 36.0f;
