@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text.Json.Serialization;
 
-namespace OpenPixel.Core
+namespace Maxel.Core
 {
     public static class DipMetrics
     {
