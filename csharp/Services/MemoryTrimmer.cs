@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // ========================================================================
     // Gives memory back to Windows when the app goes quiet.
