@@ -424,7 +424,7 @@ static LRESULT CALLBACK IslandWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM
 }
 
 // ============================================================================
-// CLI Loopback Helper (`OpenPixel.exe --notify "..."` or `--tile "..."` or `--agent "..."`)
+// CLI Loopback Helper (`Maxel.exe --notify "..."` or `--tile "..."` or `--agent "..."`)
 // ============================================================================
 static int SendCliLoopbackCommand(const std::wstring& pathAndQuery, int port) {
     WSADATA wsa = {};
@@ -613,7 +613,7 @@ static int RunAutomatedSelfTests() {
 
     bool saveOk = ConfigManager::SaveAtomic(state);
     bool loadOk = ConfigManager::Load(state);
-    check("Atomic JSON settings persistence (%LOCALAPPDATA%\\OpenPixel\\settings.json)", saveOk && loadOk);
+    check("Atomic JSON settings persistence (%LOCALAPPDATA%\\Maxel\\settings.json)", saveOk && loadOk);
     check("PC Deck is OFF by default and generates 2-minute expiring 6-digit pairing code",
           !state.settings.pcDeckEnabled && NetworkServers::GenerateTwoMinutePairingCode(state).size() == 6);
 
@@ -695,13 +695,13 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     wc.hInstance = hInstance;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wc.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
-    wc.lpszClassName = L"OpenPixelIslandWnd";
+    wc.lpszClassName = L"MaxelIslandWnd";
     RegisterClassExW(&wc);
 
     state.hwndIsland = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
         wc.lpszClassName,
-        L"OpenPixel",
+        L"Maxel",
         WS_POPUP,
         0, 0, 520, 290,
         nullptr, nullptr, hInstance, nullptr);
@@ -734,7 +734,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     np::s_nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     np::s_nid.uCallbackMessage = np::WM_TRAYICON;
     np::s_nid.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
-    wcscpy_s(np::s_nid.szTip, L"OpenPixel 0.5.126 (Click to toggle Settings)");
+    wcscpy_s(np::s_nid.szTip, L"Maxel 0.5.126 (Click to toggle Settings)");
     Shell_NotifyIconW(NIM_ADD, &np::s_nid);
 
     np::NetworkServers::Start(state);
