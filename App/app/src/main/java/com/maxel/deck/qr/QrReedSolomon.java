@@ -1,4 +1,4 @@
-package com.openpixel.deck.qr;
+package com.maxel.deck.qr;
 
 /**
  * Pure-Java GF(256) (primitive polynomial 0x11D) Reed-Solomon decoder
