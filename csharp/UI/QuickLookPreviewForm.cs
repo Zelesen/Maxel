@@ -6,17 +6,17 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 using SkiaSharp;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // macOS Quick Look-style Instant File Preview (Spacebar on Explorer/Desktop)
     // - Extension classification, text head reading, and aspect fitting run in
-    //   native Rust (openpixel_native.dll).
+    //   native Rust (maxel_native.dll).
     // - Zero-copy unsafe memory blit for instant image decode + live Media
     //   Foundation video playback across mp4/mkv/mov/webm/avi/wmv/m4v/flv/ts/mpg.
     // - macOS vibrancy header with traffic-light close button, centered title,
@@ -68,7 +68,7 @@ namespace OpenPixel.UI
         public QuickLookPreviewForm(GlobalAppState state)
         {
             _state = state;
-            Text = "OpenPixel Quick Look";
+            Text = "Maxel Quick Look";
             AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
