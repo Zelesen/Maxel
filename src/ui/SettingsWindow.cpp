@@ -105,9 +105,9 @@ static void RenderSettings(HWND hwnd, GlobalAppState& state) {
     s_settingsRenderer.FillRoundedRect(frame, 14.0f, theme.fill);
     s_settingsRenderer.DrawRoundedRect(frame, 14.0f, Rgba(239, 237, 232, 0.16f), 1.0f);
 
-    // Titlebar (38 DIP): Brand Logo + OpenPixel 0.5.126 + Escape hint + Close X
+    // Titlebar (38 DIP): Brand Logo + Maxel 0.5.126 + Escape hint + Close X
     s_settingsRenderer.FillRoundedRect(D2D1::RectF(14.0f, 10.0f, 32.0f, 28.0f), 5.0f, Rgba(26, 122, 240, 1.0f));
-    s_settingsRenderer.DrawTextStr(L"OpenPixel  0.5.126",
+    s_settingsRenderer.DrawTextStr(L"Maxel  0.5.126",
                                    D2D1::RectF(40.0f, 7.0f, 210.0f, 31.0f), 13.0f, 700, theme.textPrimary, false);
     s_settingsRenderer.DrawTextStr(L"Zero accounts \x00B7 Zero telemetry \x00B7 Esc to close",
                                    D2D1::RectF(210.0f, 7.0f, wDip - 48.0f, 31.0f), 10.5f, 500, theme.textFaint, false,
@@ -178,7 +178,7 @@ static void RenderSettings(HWND hwnd, GlobalAppState& state) {
 
     switch (state.activeSettingsCat) {
         case SettingsCategory::General: {
-            DrawToggleRow(s_settingsRenderer, L"Launch at Windows startup", L"Start OpenPixel silently in the system tray",
+            DrawToggleRow(s_settingsRenderer, L"Launch at Windows startup", L"Start Maxel silently in the system tray",
                           paneX, py, paneW, s.launchAtStartup, theme, [&]() { s.launchAtStartup = !s.launchAtStartup; refreshIsland(); });
             DrawToggleRow(s_settingsRenderer, L"Draw with the processor (CPU fallback)", L"Software rendering for RTX 50 / non-DX12 GPUs",
                           paneX, py, paneW, s.drawWithProcessor, theme, [&]() { s.drawWithProcessor = !s.drawWithProcessor; refreshIsland(); });
@@ -497,7 +497,7 @@ bool SettingsWindow::Create(HINSTANCE hInst, GlobalAppState& state) {
     wc.lpfnWndProc = SettingsWndProc;
     wc.hInstance = hInst;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
-    wc.lpszClassName = L"OpenPixelSettingsWnd";
+    wc.lpszClassName = L"MaxelSettingsWnd";
     RegisterClassExW(&wc);
 
     // Fit smaller/narrow laptop screens without clipping
@@ -512,7 +512,7 @@ bool SettingsWindow::Create(HINSTANCE hInst, GlobalAppState& state) {
     state.hwndSettings = CreateWindowExW(
         WS_EX_LAYERED | WS_EX_TOPMOST,
         wc.lpszClassName,
-        L"OpenPixel Settings",
+        L"Maxel Settings",
         WS_POPUP,
         workArea.left + (availW - wPx) / 2,
         workArea.top + (availH - hPx) / 2,
