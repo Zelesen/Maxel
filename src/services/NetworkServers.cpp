@@ -291,7 +291,7 @@ bool NetworkServers::HandleLoopbackRequest(GlobalAppState& state, const std::str
         outJson = "{\"ok\":true,\"endpoint\":\"agent\"}";
         return true;
     }
-    outJson = "{\"app\":\"OpenPixel\",\"version\":\"0.5.126\",\"loopback\":true}";
+    outJson = "{\"app\":\"Maxel\",\"version\":\"0.5.126\",\"loopback\":true}";
     return true;
 }
 
@@ -350,7 +350,7 @@ static std::string BuildPcDeckMobileHtml(GlobalAppState& state) {
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>OpenPixel Deck</title>
+<title>Maxel Deck</title>
 <style>
 :root{--bg:#0b0b0c;--card:#18181b;--paper:#efede8;--muted:#a1a09a;--accent:#1a7af0;}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;}
@@ -374,7 +374,7 @@ input[type=range],input[type=text]{width:100%;margin:8px 0;}
 </head>
 <body>
 <header>
-  <strong>OpenPixel Deck</strong>
+  <strong>Maxel Deck</strong>
   <span class="pill">&#x25CF; ENCRYPTED LAN</span>
 </header>
 <main>
@@ -544,10 +544,10 @@ static void DeckAndShelfServerWorker(GlobalAppState* statePtr) {
             if (firstLine.find("GET /shelf") != std::string::npos) {
                 std::ostringstream html;
                 html << "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-                     << "<title>OpenPixel File Shelf</title>"
+                     << "<title>Maxel File Shelf</title>"
                      << "<style>body{background:#0b0b0c;color:#efede8;font-family:system-ui,sans-serif;padding:20px}"
                      << "a.file{display:block;background:#18181b;color:#efede8;text-decoration:none;padding:16px;border-radius:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.1)}</style></head><body>"
-                     << "<h2>OpenPixel Shelf &middot; Files to your phone</h2><p>Tap any file to download over local Wi-Fi:</p>";
+                     << "<h2>Maxel Shelf &middot; Files to your phone</h2><p>Tap any file to download over local Wi-Fi:</p>";
                 {
                     std::lock_guard<std::recursive_mutex> lock(state.mutex);
                     for (size_t i = 0; i < state.shelfFiles.size(); ++i) {
@@ -584,7 +584,7 @@ static void DeckAndShelfServerWorker(GlobalAppState* statePtr) {
             // 2. PC Deck Remote Endpoints (Only active when pcDeckEnabled == true and on Private network)
             else if (!state.settings.pcDeckEnabled || !state.isNetworkPrivate) {
                 SendHttpResponse(client, "403 Forbidden", "text/plain",
-                                 "PC Deck is disabled (Off by default, or network is marked Public). Enable PC Deck in OpenPixel Settings > Tools.");
+                                 "PC Deck is disabled (Off by default, or network is marked Public). Enable PC Deck in Maxel Settings > Tools.");
             } else if (firstLine.find("GET /deck/pair") != std::string::npos) {
                 std::string code = ExtractQueryParam(firstLine, "code");
                 std::string dev  = ExtractQueryParam(firstLine, "device");
@@ -603,8 +603,8 @@ static void DeckAndShelfServerWorker(GlobalAppState* statePtr) {
                     SendHttpResponse(client, "401 Unauthorized", "application/json", "{\"paired\":false,\"error\":\"Invalid or expired 2-minute pairing code\"}");
                 } else {
                     // Explicit "Allow" prompt on PC per requirement
-                    std::wstring msg = L"Allow \"" + Utf8ToWide(dev) + L"\" to control this PC via OpenPixel Deck over your Private Wi-Fi?";
-                    int ans = MessageBoxW(state.hwndIsland, msg.c_str(), L"OpenPixel PC Deck Pairing Request", MB_YESNO | MB_ICONQUESTION | MB_TOPMOST);
+                    std::wstring msg = L"Allow \"" + Utf8ToWide(dev) + L"\" to control this PC via Maxel Deck over your Private Wi-Fi?";
+                    int ans = MessageBoxW(state.hwndIsland, msg.c_str(), L"Maxel PC Deck Pairing Request", MB_YESNO | MB_ICONQUESTION | MB_TOPMOST);
                     if (ans == IDYES) {
                         std::lock_guard<std::recursive_mutex> lock(state.mutex);
                         PairedDeckDevice pdd;
