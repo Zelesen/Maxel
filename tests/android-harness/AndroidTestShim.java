@@ -1,4 +1,4 @@
-package com.openpixel.deck.harness;
+package com.maxel.deck.harness;
 
 import java.net.URI;
 import java.net.URLDecoder;
@@ -90,7 +90,7 @@ public final class AndroidTestShim {
     }
 
     // -------------------------------------------------------------------------
-    // QR URI Parser supporting openpixel-deck://
+    // QR URI Parser supporting maxel-deck://
     // -------------------------------------------------------------------------
 
     public static final class ParsedPairingUri {
@@ -120,7 +120,7 @@ public final class AndroidTestShim {
         }
         URI uri = URI.create(rawUri.trim());
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
-        if (!"openpixel-deck".equals(scheme)) {
+        if (!"maxel-deck".equals(scheme)) {
             throw new IllegalArgumentException("Unsupported scheme: " + scheme);
         }
         if (!"pair".equalsIgnoreCase(uri.getHost())) {
