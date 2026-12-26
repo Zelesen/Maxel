@@ -10,7 +10,7 @@ The Android companion's SMS/notification detection and relay, Windows auto-start
 
 | # | Severity | File | Lines | Vulnerability | Confidence |
 |---|----------|------|-------|---------------|------------|
-| 1 | 🟡 MEDIUM | OpenPixel.csproj | 58 | The `SkiaSharp` dependency uses `Version="*"`, allowing builds to resolve an unreviewed package version and increasing supply-chain risk. | 8/10 |
+| 1 | 🟡 MEDIUM | Maxel.csproj | 58 | The `SkiaSharp` dependency uses `Version="*"`, allowing builds to resolve an unreviewed package version and increasing supply-chain risk. | 8/10 |
 
 ## Recommendation
 
