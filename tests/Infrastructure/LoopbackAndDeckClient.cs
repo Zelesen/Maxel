@@ -15,7 +15,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace OpenPixel.E2E.Tests.Infrastructure;
+namespace Maxel.E2E.Tests.Infrastructure;
 
 public sealed record HttpCallResult(
     int StatusCode,
@@ -296,7 +296,7 @@ public sealed class LoopbackAndDeckClient : IDisposable
     // -------------------------------------------------------------------------
 
     public async Task<UdpDiscoveryResponse?> SendDiscoveryProbeAsync(
-        string payload = "OPENPIXEL_DECK_DISCOVER",
+        string payload = "MAXEL_DECK_DISCOVER",
         int timeoutMs = 1500,
         string? targetIp = null,
         CancellationToken ct = default)
@@ -336,7 +336,7 @@ public sealed class LoopbackAndDeckClient : IDisposable
     }
 
     // -------------------------------------------------------------------------
-    // QR Pairing URI Parser (openpixel-deck://)
+    // QR Pairing URI Parser (maxel-deck://)
     // -------------------------------------------------------------------------
 
     public static bool TryParsePairingUri(string uriText, out DeckPairingUri? parsed, out string? error)
@@ -356,7 +356,7 @@ public sealed class LoopbackAndDeckClient : IDisposable
         }
 
         string scheme = uri.Scheme.ToLowerInvariant();
-        if (scheme != "openpixel-deck")
+        if (scheme != "maxel-deck")
         {
             error = $"Unsupported URI scheme '{uri.Scheme}'.";
             return false;
