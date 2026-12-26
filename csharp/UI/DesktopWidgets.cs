@@ -7,11 +7,11 @@ using System.Management;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // Desktop widget surface.
@@ -596,7 +596,7 @@ namespace OpenPixel.UI
                         _renderer.FillRoundedRect(box, cardR, bg);
                     }
                     _renderer.G.Clip = prevClip;
-                    // Crisp diagonal glass rim shine matching OpenPixel widgets
+                    // Crisp diagonal glass rim shine matching Maxel widgets
                     Color rimTop = isLightSurface ? Color.FromArgb(56, 12, 12, 14) : Color.FromArgb(useGlass ? 92 : 64, 255, 255, 255);
                     Color rimBot = isLightSurface ? Color.FromArgb(20, 12, 12, 14) : Color.FromArgb(useGlass ? 32 : 20, 255, 255, 255);
                     using var rimGrad = new LinearGradientBrush(box, rimTop, rimBot, 45.0f);
@@ -931,7 +931,7 @@ namespace OpenPixel.UI
         }
 
         // ------------------------------------------------------------------
-        // OpenPixel original desktop clock styles (Sonoma, Flip, Dot Matrix,
+        // Maxel original desktop clock styles (Sonoma, Flip, Dot Matrix,
         // Vertical Stack, Cyber HUD) — cleanly rendered in C# with zero external deps.
         private void DrawSonomaClock(DateTime now, Color ink, Color muted, float k, Color shadowCol)
         {
@@ -1005,7 +1005,7 @@ namespace OpenPixel.UI
         }
 
         // Original compact 5x7 dot-matrix glyphs for 0-9
-        private static readonly byte[,] OpenPixelDot5x7 =
+        private static readonly byte[,] MaxelDot5x7 =
         {
             { 0b01110, 0b10001, 0b10011, 0b10101, 0b11001, 0b10001, 0b01110 }, // 0
             { 0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110 }, // 1
@@ -1041,7 +1041,7 @@ namespace OpenPixel.UI
                 if (d < 0 || d > 9) return;
                 for (int row = 0; row < 7; row++)
                 {
-                    byte bits = OpenPixelDot5x7[d, row];
+                    byte bits = MaxelDot5x7[d, row];
                     for (int col = 0; col < 5; col++)
                     {
                         bool on = ((bits >> (4 - col)) & 1) != 0;
@@ -1124,7 +1124,7 @@ namespace OpenPixel.UI
             _renderer.DrawLine(frame.Right, frame.Bottom, frame.Right, frame.Bottom - t, hudAccent, stroke);
 
             // Header micro-bar
-            string hdr = $"OPENPIXEL // {now:ddd dd MMM yyyy}".ToUpperInvariant();
+            string hdr = $"MAXEL // {now:ddd dd MMM yyyy}".ToUpperInvariant();
             _renderer.DrawTextStr(hdr, new RectangleF(frame.X + 14 * k, frame.Y + 10 * k, frame.Width - 28 * k, 18 * k),
                 9.5f * k, true, Color.FromArgb(185, hudAccent.R, hudAccent.G, hudAccent.B), mono: true, hAlign: StringAlignment.Near);
 
@@ -1189,7 +1189,7 @@ namespace OpenPixel.UI
             Color termCol = ink.R > 240 && ink.G > 240 && ink.B > 240 ? Color.FromArgb(255, 255, 184, 48) : ink;
             _renderer.FillRoundedRect(frame, 12 * k, Color.FromArgb(195, 12, 13, 16));
             _renderer.DrawRoundedRect(frame, 12 * k, Color.FromArgb(105, termCol.R, termCol.G, termCol.B), 1.4f * k);
-            _renderer.DrawTextStr($"openpixel@win:~$ {now:ddd MMM dd}", new RectangleF(frame.X + 14 * k, frame.Y + 10 * k, frame.Width - 28 * k, 18 * k),
+            _renderer.DrawTextStr($"maxel@win:~$ {now:ddd MMM dd}", new RectangleF(frame.X + 14 * k, frame.Y + 10 * k, frame.Width - 28 * k, 18 * k),
                 9.5f * k, true, Color.FromArgb(185, termCol.R, termCol.G, termCol.B), mono: true, hAlign: StringAlignment.Near);
             _renderer.DrawTextStr($"[{timeStr}]_", new RectangleF(frame.X + 10 * k, frame.Y + 34 * k, frame.Width - 20 * k, 74 * k),
                 48.0f * k, true, termCol, mono: true, hAlign: StringAlignment.Center);
@@ -1272,7 +1272,7 @@ namespace OpenPixel.UI
 
         private void DrawWorldClock(DateTime now, Color ink, Color muted)
         {
-            // Exact match to OpenPixel glass Clock widget: "2:54 PM | SAT" over "🌐 London   10:54 PM +8h"
+            // Exact match to Maxel glass Clock widget: "2:54 PM | SAT" over "🌐 London   10:54 PM +8h"
             float k = ScalePercent / 100.0f;
             float pad = 18.0f * k;
             Color roseAccent = Color.FromArgb(255, 232, 120, 152);
@@ -1312,7 +1312,7 @@ namespace OpenPixel.UI
 
         private void DrawCalendar(DateTime now, Color ink, Color muted, Color faint, Color accent)
         {
-            // Exact match to OpenPixel glass Today widget: "28 SAT/NOV" + "Week 48" + 7-day strip with vertical rose today pill
+            // Exact match to Maxel glass Today widget: "28 SAT/NOV" + "Week 48" + 7-day strip with vertical rose today pill
             float k = ScalePercent / 100.0f;
             float padX = 16.0f * k;
             float innerW = Width - padX * 2.0f;
@@ -1842,7 +1842,7 @@ namespace OpenPixel.UI
 
             if (!_state.FocusTimerRunning)
             {
-                // Stopped state: - and + minute adjustment pills matching live OpenPixel widget
+                // Stopped state: - and + minute adjustment pills matching live Maxel widget
                 var minusRect = new RectangleF(playRect.Right + 8.0f * k, btnY + 1.0f * k, 28.0f * k, 28.0f * k);
                 _renderer.FillRoundedRect(minusRect, 9.0f * k, Color.FromArgb(30, ink.R, ink.G, ink.B));
                 _renderer.DrawTextStr("\u2212", minusRect, 13.0f * k, true, muted, hAlign: StringAlignment.Center);
@@ -1938,7 +1938,7 @@ namespace OpenPixel.UI
                 return;
             }
 
-            // Exact match to OpenPixel glass Stats widget: Rose CPU, Purple GPU, Orange RAM sparklines + temps + network
+            // Exact match to Maxel glass Stats widget: Rose CPU, Purple GPU, Orange RAM sparklines + temps + network
             TelemetryHistory.Copy("cpu", _sparkCpu);
             TelemetryHistory.Copy("gpu", _sparkGpu);
             TelemetryHistory.Copy("ram", _sparkRam);
@@ -2192,7 +2192,7 @@ namespace OpenPixel.UI
 
             float pad = 12.0f * k;
             string title = m.HasSession && !string.IsNullOrWhiteSpace(m.Title) ? m.Title : "Nothing Playing";
-            string artist = m.HasSession && !string.IsNullOrWhiteSpace(m.Artist) ? m.Artist : "OpenPixel Music";
+            string artist = m.HasSession && !string.IsNullOrWhiteSpace(m.Artist) ? m.Artist : "Maxel Music";
             _renderer.DrawTextStr(title, new RectangleF(pad, Height - 66.0f * k, Width - pad * 2.0f, 20.0f * k), 11.8f * k, true, Color.White);
             _renderer.DrawTextStr(artist, new RectangleF(pad, Height - 48.0f * k, Width - pad * 2.0f, 16.0f * k), 9.4f * k, false, Color.FromArgb(205, 232, 234, 242));
 
@@ -3320,7 +3320,7 @@ namespace OpenPixel.UI
     // ========================================================================
     // Custom Theme-Matching Right-Click Context Menu for Desktop Widgets
     // Replaces the legacy Windows ContextMenuStrip with a rounded glass/themed
-    // floating card matching the user's active OpenPixel ThemeSpec.
+    // floating card matching the user's active Maxel ThemeSpec.
     // ========================================================================
     internal sealed class ThemedWidgetMenuForm : Form
     {
