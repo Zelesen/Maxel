@@ -5,11 +5,11 @@ using System.Drawing.Drawing2D;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
     // GTA-style Radial File Converter Overlay + Hold-Key Hook
