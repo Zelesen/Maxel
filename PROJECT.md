@@ -1,8 +1,8 @@
-# OpenPixel / OpenPixel — Project Guide
+# Maxel / Maxel — Project Guide
 
 ## What this repository is
 
-A Windows desktop companion app ("OpenPixel", UI name OpenPixel): a notched
+A Windows desktop companion app ("Maxel", UI name Maxel): a notched
 Dynamic-Island-style pill, a custom bottom taskbar, desktop widgets, an optional
 live video wallpaper, and an Android "deck" remote that talks to the PC over a
 pinned TLS connection.
@@ -11,21 +11,21 @@ pinned TLS connection.
 
 | Path | What it is | Status |
 | --- | --- | --- |
-| `csharp/` + `OpenPixel.csproj` | **The app of record.** C# / .NET 10 WinForms. Builds `OpenPixel.exe` + `OpenPixel.dll` into the repository root. | Active |
+| `csharp/` + `Maxel.csproj` | **The app of record.** C# / .NET 10 WinForms. Builds `Maxel.exe` + `Maxel.dll` into the repository root. | Active |
 | `App/` | Android deck (APK) + `build_apk.ps1`, `test_deck_protocol.ps1` | Active |
 | `src/` | Older, second C++/Direct2D implementation (`CMakeLists.txt`; `build/` holds only a CMake cache). | **Legacy — not built, not modified.** The E2E suite and `--self-test` target the C# app only. |
 
-`tests/OpenPixel.E2E.Tests.csproj` is an xUnit suite that drives the built
-`OpenPixel.exe` (CLI flags, window snapshots, loopback HTTP, deck TLS mock).
+`tests/Maxel.E2E.Tests.csproj` is an xUnit suite that drives the built
+`Maxel.exe` (CLI flags, window snapshots, loopback HTTP, deck TLS mock).
 
 ## Build and run
 
 ```bash
-dotnet build OpenPixel.csproj -c Release   # writes OpenPixel.exe/dll to repo root
-./OpenPixel.exe                            # normal launch
+dotnet build Maxel.csproj -c Release   # writes Maxel.exe/dll to repo root
+./Maxel.exe                            # normal launch
 ```
 
-Configuration and runtime state live under `%LOCALAPPDATA%\OpenPixel\`
+Configuration and runtime state live under `%LOCALAPPDATA%\Maxel\`
 (`settings.json`, `diagnostic.log`, clipboard pins, reminders).
 
 ## Architecture map (C#)
@@ -60,13 +60,13 @@ Configuration and runtime state live under `%LOCALAPPDATA%\OpenPixel\`
 
 | Command | Checks |
 | --- | --- |
-| `./OpenPixel.exe --self-test` | 31 assertions covering glass clamping, themes, idle CPU, widgets, real video decode, telemetry, persistence, deck protocol, settings. |
-| `./OpenPixel.exe --web-test` | WebView2 runtime resolvable. |
-| `./OpenPixel.exe --qr-test` | QR encoder matrix (deck pairing). |
-| `./OpenPixel.exe --video-test [path]` | Writes a synthetic clip and decodes it end-to-end. |
-| `./OpenPixel.exe --video-test-file <path>` | Decodes an existing `.mp4`/`.mkv` and reports dimensions. |
-| `./OpenPixel.exe --render-test [png]` | Renders the Day Clock typography to a PNG for visual comparison. |
-| `dotnet test tests/OpenPixel.E2E.Tests.csproj` | Full end-to-end suite. |
+| `./Maxel.exe --self-test` | 31 assertions covering glass clamping, themes, idle CPU, widgets, real video decode, telemetry, persistence, deck protocol, settings. |
+| `./Maxel.exe --web-test` | WebView2 runtime resolvable. |
+| `./Maxel.exe --qr-test` | QR encoder matrix (deck pairing). |
+| `./Maxel.exe --video-test [path]` | Writes a synthetic clip and decodes it end-to-end. |
+| `./Maxel.exe --video-test-file <path>` | Decodes an existing `.mp4`/`.mkv` and reports dimensions. |
+| `./Maxel.exe --render-test [png]` | Renders the Day Clock typography to a PNG for visual comparison. |
+| `dotnet test tests/Maxel.E2E.Tests.csproj` | Full end-to-end suite. |
 | `powershell -File App/test_deck_protocol.ps1` | Android deck protocol harness. |
 
 ## Known constraints
