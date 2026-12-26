@@ -1,4 +1,4 @@
-package com.openpixel.deck.update;
+package com.maxel.deck.update;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -8,12 +8,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
 
-import com.openpixel.deck.ui.MainActivity;
+import com.maxel.deck.ui.MainActivity;
 
 /**
  * Receives PackageInstaller commit results (required on Android 12-16 instead of
  * PendingIntent.getActivity, which Android 14+ blocks in the background) and
- * relaunches OpenPixel Deck automatically after an in-place update completes.
+ * relaunches Maxel Deck automatically after an in-place update completes.
  */
 public final class ApkInstallReceiver extends BroadcastReceiver {
 
@@ -50,7 +50,7 @@ public final class ApkInstallReceiver extends BroadcastReceiver {
             }
         } else if (status == PackageInstaller.STATUS_SUCCESS) {
             ApkAutoUpdater.clearCachedUpdates(context);
-            showToast(context, "OpenPixel Deck updated!");
+            showToast(context, "Maxel Deck updated!");
         } else if (status == PackageInstaller.STATUS_FAILURE_ABORTED) {
             // User cancelled — stay quiet
         } else if (status == PackageInstaller.STATUS_FAILURE_CONFLICT ||
