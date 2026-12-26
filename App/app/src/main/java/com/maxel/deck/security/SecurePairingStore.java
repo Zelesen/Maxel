@@ -1,4 +1,4 @@
-package com.openpixel.deck.security;
+package com.maxel.deck.security;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -17,14 +17,14 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
 /**
- * Stores OpenPixel PC Deck pairing secrets encrypted with Android KeyStore AES-GCM.
+ * Stores Maxel PC Deck pairing secrets encrypted with Android KeyStore AES-GCM.
  */
 public final class SecurePairingStore {
     private static final String PREF_NAME = "np_deck_secure_v1";
     private static final String KEY_BLOB = "enc_pairing_blob";
     private static final String KEY_SETTINGS = "deck_ui_prefs";
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
-    private static final String KEY_ALIAS = "openpixel_deck_aes_v1";
+    private static final String KEY_ALIAS = "maxel_deck_aes_v1";
     private static final String AES_GCM = "AES/GCM/NoPadding";
 
     private final SharedPreferences prefs;
