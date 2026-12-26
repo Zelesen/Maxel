@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.Manifest;
 import android.app.Activity;
@@ -33,12 +33,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.openpixel.deck.network.WakeOnLanSender;
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
-import com.openpixel.deck.service.DeckMediaNotificationService;
-import com.openpixel.deck.service.OtpNotificationListenerService;
-import com.openpixel.deck.update.ApkAutoUpdater;
+import com.maxel.deck.network.WakeOnLanSender;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
+import com.maxel.deck.service.DeckMediaNotificationService;
+import com.maxel.deck.service.OtpNotificationListenerService;
+import com.maxel.deck.update.ApkAutoUpdater;
 
 import java.io.File;
 
@@ -52,7 +52,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * OpenPixel Deck floating pill control surface for Android.
+ * Maxel Deck floating pill control surface for Android.
  * Tabs: Now, Pad, Apps, Modes (Game, Present, Movie, Work), and PC.
  */
 public final class MainActivity extends Activity {
@@ -420,7 +420,7 @@ public final class MainActivity extends Activity {
         outerFrame.addView(ambientBackdrop, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // Full-bleed blurred album-art backdrop for OpenPixel Deck's signature "Frosted" look
+        // Full-bleed blurred album-art backdrop for Maxel Deck's signature "Frosted" look
         ambientArtBg = new ImageView(this);
         ambientArtBg.setScaleType(ImageView.ScaleType.CENTER_CROP);
         ambientArtBg.setAlpha(0.55f);
@@ -439,7 +439,7 @@ public final class MainActivity extends Activity {
         outerFrame.addView(rootLayout, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // Sleek OpenPixel Deck top dynamic-island status pill (● Desk PC / ● Recording 0:13)
+        // Sleek Maxel Deck top dynamic-island status pill (● Desk PC / ● Recording 0:13)
         topPillWrap = new LinearLayout(this);
         topPillWrap.setOrientation(LinearLayout.HORIZONTAL);
         topPillWrap.setGravity(Gravity.CENTER);
@@ -855,7 +855,7 @@ public final class MainActivity extends Activity {
                     row.setOnClickListener(v -> {
                         try {
                             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("OpenPixel", ci.text));
+                            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Maxel", ci.text));
                             Toast.makeText(this, "Copied to phone clipboard", Toast.LENGTH_SHORT).show();
                         } catch (Exception ignored) {}
                     });
@@ -993,7 +993,7 @@ public final class MainActivity extends Activity {
                 .setNeutralButton("Copy", (d, w) -> {
                     try {
                         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("OpenPixel Shelf", sf.name));
+                        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Maxel Shelf", sf.name));
                         Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show();
                     } catch (Exception ignored) {}
                 })
@@ -1007,7 +1007,7 @@ public final class MainActivity extends Activity {
                 android.content.ContentValues cv = new android.content.ContentValues();
                 cv.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName);
                 cv.put(android.provider.MediaStore.Downloads.MIME_TYPE, isImage ? "image/*" : "application/octet-stream");
-                cv.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/OpenPixel");
+                cv.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/Maxel");
                 android.net.Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                 if (uri == null) return false;
                 try (java.io.OutputStream os = getContentResolver().openOutputStream(uri)) {
@@ -1017,7 +1017,7 @@ public final class MainActivity extends Activity {
                 return true;
             } else {
                 java.io.File dir = new java.io.File(android.os.Environment.getExternalStoragePublicDirectory(
-                        android.os.Environment.DIRECTORY_DOWNLOADS), "OpenPixel");
+                        android.os.Environment.DIRECTORY_DOWNLOADS), "Maxel");
                 dir.mkdirs();
                 java.io.File out = new java.io.File(dir, fileName);
                 try (java.io.FileOutputStream fos = new java.io.FileOutputStream(out)) {
@@ -1102,7 +1102,7 @@ public final class MainActivity extends Activity {
         padLp.bottomMargin = Math.round(dp(10));
         tabPad.addView(padCanvas, padLp);
 
-        // Signature OpenPixel Deck mouse action bar: [ Left ] [ Right ] [ Keyboard ]
+        // Signature Maxel Deck mouse action bar: [ Left ] [ Right ] [ Keyboard ]
         LinearLayout clickRow = new LinearLayout(this);
         clickRow.setOrientation(LinearLayout.HORIZONTAL);
         clickRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -1569,7 +1569,7 @@ public final class MainActivity extends Activity {
         tabModes = new LinearLayout(this);
         tabModes.setOrientation(LinearLayout.VERTICAL);
 
-        // Signature OpenPixel Deck frosted 4-way segmented pill: [ Game | Present | Movie | Work ]
+        // Signature Maxel Deck frosted 4-way segmented pill: [ Game | Present | Movie | Work ]
         modeSegContainer = new LinearLayout(this);
         modeSegContainer.setOrientation(LinearLayout.HORIZONTAL);
         modeSegContainer.setBackground(pillDrawable(Color.argb(38, 255, 255, 255), Color.argb(46, 255, 255, 255), 16));
@@ -2113,11 +2113,11 @@ public final class MainActivity extends Activity {
             if (!OtpNotificationListenerService.isEnabled(this)) {
                 new AlertDialog.Builder(this)
                         .setTitle("Enable Notification & Code Sync")
-                        .setMessage("Android hides 'Allow restricted settings' until you tap OpenPixel Deck in Notification Access first.\n\n"
+                        .setMessage("Android hides 'Allow restricted settings' until you tap Maxel Deck in Notification Access first.\n\n"
                                 + "Follow these 3 quick steps:\n"
-                                + "1. Tap '1. Notification Access' below → tap OpenPixel Deck (dismiss the 'Restricted setting' popup).\n"
+                                + "1. Tap '1. Notification Access' below → tap Maxel Deck (dismiss the 'Restricted setting' popup).\n"
                                 + "2. Come back and tap '2. App Info' → scroll to the very bottom (Android 15/16 & Samsung) OR tap the top-right ⋮ menu (Android 13/14) → enable 'Allow restricted settings'.\n"
-                                + "3. Tap '1. Notification Access' again and switch OpenPixel Deck ON.")
+                                + "3. Tap '1. Notification Access' again and switch Maxel Deck ON.")
                         .setPositiveButton("1. Notification Access", (d, w) -> {
                             try {
                                 startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
@@ -2167,7 +2167,7 @@ public final class MainActivity extends Activity {
 
         // Build version footer at the very end of the PC tab (shows "Dev Build #<num>" for dev builds)
         TextView tvVersionFooter = new TextView(this);
-        tvVersionFooter.setText(com.openpixel.deck.BuildMeta.DISPLAY_LABEL);
+        tvVersionFooter.setText(com.maxel.deck.BuildMeta.DISPLAY_LABEL);
         Type.style(tvVersionFooter, 11.5f, Type.MEDIUM, 0.02f);
         tvVersionFooter.setTextColor(mutedInk());
         tvVersionFooter.setGravity(Gravity.CENTER);
@@ -2192,7 +2192,7 @@ public final class MainActivity extends Activity {
             btnOtpEnable.setBackground(pillDrawable(Color.argb(24, 48, 209, 88), Color.argb(72, 48, 209, 88), 14));
             OtpNotificationListenerService.syncExistingNotifications(this, false);
         } else {
-            tvOtpStatus.setText("Off · Grant Notification Access once so OpenPixel automatically syncs phone notifications & verification codes to your PC notch.");
+            tvOtpStatus.setText("Off · Grant Notification Access once so Maxel automatically syncs phone notifications & verification codes to your PC notch.");
             tvOtpStatus.setTextColor(mutedInk());
             btnOtpEnable.setText("Enable Sync");
             btnOtpEnable.setTextColor(Color.rgb(12, 12, 14));
@@ -2477,7 +2477,7 @@ public final class MainActivity extends Activity {
                 row.setOnClickListener(v -> {
                     try {
                         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("OpenPixel", ci.text));
+                        if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Maxel", ci.text));
                         Toast.makeText(this, "Copied to phone clipboard", Toast.LENGTH_SHORT).show();
                     } catch (Exception ignored) {}
                 });
