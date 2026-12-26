@@ -1,4 +1,4 @@
-package com.openpixel.deck.ui;
+package com.maxel.deck.ui;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -6,7 +6,7 @@ import android.util.TypedValue;
 import android.widget.TextView;
 
 /**
- * The deck's type scale using the embedded Geist font family (matching OpenPixel Deck).
+ * The deck's type scale using the embedded Geist font family (matching Maxel Deck).
  */
 public final class Type {
 
