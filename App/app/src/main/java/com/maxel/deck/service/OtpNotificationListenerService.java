@@ -1,4 +1,4 @@
-package com.openpixel.deck.service;
+package com.maxel.deck.service;
 
 import android.app.Notification;
 import android.content.ComponentName;
@@ -15,8 +15,8 @@ import android.provider.Settings;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Arrays;
