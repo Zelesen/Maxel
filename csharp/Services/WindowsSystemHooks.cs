@@ -18,8 +18,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
+using Maxel.Core;
+using Maxel.Rendering;
 using Windows.ApplicationModel;
 using Windows.Devices.Radios;
 using Windows.Graphics.Imaging;
@@ -27,7 +27,7 @@ using Windows.Media.Control;
 using Windows.Media.Ocr;
 using Windows.Storage.Streams;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // ========================================================================
     // Real Windows System Hooks (Zero Placeholders)
@@ -202,7 +202,7 @@ namespace OpenPixel.Services
         private static HttpClient CreateSharedHttpClient()
         {
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(6) };
-            try { client.DefaultRequestHeaders.UserAgent.ParseAdd($"OpenPixel/{AutoUpdater.CurrentVersion}"); } catch { }
+            try { client.DefaultRequestHeaders.UserAgent.ParseAdd($"Maxel/{AutoUpdater.CurrentVersion}"); } catch { }
             return client;
         }
 
@@ -849,13 +849,13 @@ namespace OpenPixel.Services
                     bool touchesTop = rc.top <= notchBounds.Top + 48 && w >= (int)(notchBounds.Width * 0.70f);
                     if (!touchesTop) return true;
 
-                    // Exclude OpenPlayer (live video wallpaper), OpenPixel, shell hosts, and wallpaper engines
+                    // Exclude OpenPlayer (live video wallpaper), Maxel, shell hosts, and wallpaper engines
                     try
                     {
                         using var p = Process.GetProcessById((int)pid);
                         string pn = p.ProcessName ?? "";
                         if (pn.Equals("OpenPlayer", StringComparison.OrdinalIgnoreCase) ||
-                            pn.Equals("OpenPixel", StringComparison.OrdinalIgnoreCase) ||
+                            pn.Equals("Maxel", StringComparison.OrdinalIgnoreCase) ||
                             pn.Equals("SearchHost", StringComparison.OrdinalIgnoreCase) ||
                             pn.Equals("StartMenuExperienceHost", StringComparison.OrdinalIgnoreCase) ||
                             pn.Equals("ShellExperienceHost", StringComparison.OrdinalIgnoreCase) ||
@@ -4203,7 +4203,7 @@ namespace OpenPixel.Services
                     isDesktopOrShellClass ||
                     isDesktopContextMenu ||
                     isExplorerDesktop ||
-                    fgExe.Equals("OpenPixel.exe", StringComparison.OrdinalIgnoreCase) ||
+                    fgExe.Equals("Maxel.exe", StringComparison.OrdinalIgnoreCase) ||
                     fgExe.Equals("SearchHost.exe", StringComparison.OrdinalIgnoreCase) ||
                     fgExe.Equals("ShellExperienceHost.exe", StringComparison.OrdinalIgnoreCase) ||
                     fgExe.Equals("StartMenuExperienceHost.exe", StringComparison.OrdinalIgnoreCase) ||
@@ -4218,7 +4218,7 @@ namespace OpenPixel.Services
                 }
                 else if (isOwnProcess || isDesktopContextMenu || isExplorerDesktop ||
                          fgClass == "Shell_TrayWnd" || fgClass == "Shell_SecondaryTrayWnd" ||
-                         fgExe.Equals("OpenPixel.exe", StringComparison.OrdinalIgnoreCase))
+                         fgExe.Equals("Maxel.exe", StringComparison.OrdinalIgnoreCase))
                 {
                     // Interacting with the notch itself, the taskbar, or right-clicking the desktop
                     // preserves whether the user is on the Home Screen vs over an app window.
@@ -4303,7 +4303,7 @@ namespace OpenPixel.Services
                 lock (state.SyncRoot) state.IsAnyFullscreenApp = false;
             }
 
-            // If foreground is on another monitor, or is Start Menu / Search / Windows Taskbar / OpenPixel Taskbar,
+            // If foreground is on another monitor, or is Start Menu / Search / Windows Taskbar / Maxel Taskbar,
             // preserve auto-hide whenever a visible maximized app is still covering the notch's monitor!
             if (!isForegroundMaximized && !desktopForeground)
             {
@@ -4320,7 +4320,7 @@ namespace OpenPixel.Services
             else if (_fullscreenLatchHwnd != IntPtr.Zero)
             {
                 bool fgIsDifferentRealApp = fgWnd != IntPtr.Zero && fgWnd != _fullscreenLatchHwnd && !desktopForeground &&
-                    !fgExe.Equals("OpenPixel.exe", StringComparison.OrdinalIgnoreCase) &&
+                    !fgExe.Equals("Maxel.exe", StringComparison.OrdinalIgnoreCase) &&
                     !fgExe.Equals("SearchHost.exe", StringComparison.OrdinalIgnoreCase) &&
                     !fgExe.Equals("StartMenuExperienceHost.exe", StringComparison.OrdinalIgnoreCase) &&
                     !fgExe.Equals("ShellExperienceHost.exe", StringComparison.OrdinalIgnoreCase);
@@ -4549,7 +4549,7 @@ namespace OpenPixel.Services
         {
             if (string.IsNullOrWhiteSpace(appOrPath)) return true;
             string name = Path.GetFileName(appOrPath);
-            if (name.Equals("OpenPixel.exe", StringComparison.OrdinalIgnoreCase) ||
+            if (name.Equals("Maxel.exe", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("svchost.exe", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("audiodg.exe", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("System", StringComparison.OrdinalIgnoreCase) ||
@@ -5597,7 +5597,7 @@ namespace OpenPixel.Services
                         catch { Interlocked.Increment(ref ShelfClipboardFails); }
                         finally { try { job.Done?.Set(); } catch { } }
                     }
-                }) { IsBackground = true, Name = "OpenPixelShelfClipboard" };
+                }) { IsBackground = true, Name = "MaxelShelfClipboard" };
                 try { worker.SetApartmentState(ApartmentState.STA); } catch { }
                 worker.Start();
                 _shelfClipThread = worker;
@@ -5692,7 +5692,7 @@ namespace OpenPixel.Services
         {
             try
             {
-                // Freeze glass and switch all OpenPixel windows to WDA_NONE BEFORE launching
+                // Freeze glass and switch all Maxel windows to WDA_NONE BEFORE launching
                 // the real Windows Snipping Tool (ms-screenclip:) so the notch & widgets stay visible!
                 lock (state.SyncRoot) { state.Settings.ScreenshotModeBypass = true; }
                 ApplyCaptureAffinityToOwnedWindows(state);
@@ -5798,7 +5798,7 @@ namespace OpenPixel.Services
                 _recThread = new Thread(() => RecordScreenLoop(state, bounds.Left, bounds.Top, srcW, srcH, width, height, outPath))
                 {
                     IsBackground = true,
-                    Name = "OpenPixelScreenRecorder"
+                    Name = "MaxelScreenRecorder"
                 };
                 _recThread.SetApartmentState(ApartmentState.MTA);
                 _recThread.Start();
@@ -6088,7 +6088,7 @@ namespace OpenPixel.Services
             try
             {
                 string logPath = ConfigManager.GetDiagnosticLogPath();
-                string report = $"OpenPixel {AutoUpdater.CurrentVersion} Diagnostic Report\nGenerated: {DateTime.Now:O}\n" +
+                string report = $"Maxel {AutoUpdater.CurrentVersion} Diagnostic Report\nGenerated: {DateTime.Now:O}\n" +
                                 $"OS: {Environment.OSVersion}\nTheme: {state.Settings.Theme}\n" +
                                 $"Blur: {state.Settings.GlassBlurRadius}px\nDrawWithProcessor: {state.Settings.DrawWithProcessor}\n" +
                                 $"GPU Available: {state.Telemetry.GpuPercentAvailable} ({state.Telemetry.GpuPercent:F1}%)\n" +
@@ -6098,7 +6098,7 @@ namespace OpenPixel.Services
                 string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
                 if (!string.IsNullOrEmpty(desktop))
                 {
-                    File.WriteAllText(Path.Combine(desktop, "OpenPixel-Report.txt"), report);
+                    File.WriteAllText(Path.Combine(desktop, "Maxel-Report.txt"), report);
                 }
             }
             catch { }
