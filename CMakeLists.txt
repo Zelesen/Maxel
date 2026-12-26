@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(OpenPixel VERSION 0.5.126 LANGUAGES CXX)
+project(Maxel VERSION 0.5.126 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,16 +20,16 @@ set(SOURCES
     src/services/NetworkServers.cpp
 )
 
-add_executable(OpenPixel WIN32 ${SOURCES})
+add_executable(Maxel WIN32 ${SOURCES})
 
-target_include_directories(OpenPixel PRIVATE src)
+target_include_directories(Maxel PRIVATE src)
 
 if(MINGW)
-    target_compile_options(OpenPixel PRIVATE --specs=${CMAKE_CURRENT_SOURCE_DIR}/build_specs -O2 -Wall -Wno-unused-parameter -Wno-missing-field-initializers -municode)
-    target_link_options(OpenPixel PRIVATE --specs=${CMAKE_CURRENT_SOURCE_DIR}/build_specs -municode -static-libgcc -static-libstdc++)
+    target_compile_options(Maxel PRIVATE --specs=${CMAKE_CURRENT_SOURCE_DIR}/build_specs -O2 -Wall -Wno-unused-parameter -Wno-missing-field-initializers -municode)
+    target_link_options(Maxel PRIVATE --specs=${CMAKE_CURRENT_SOURCE_DIR}/build_specs -municode -static-libgcc -static-libstdc++)
 endif()
 
-target_link_libraries(OpenPixel PRIVATE
+target_link_libraries(Maxel PRIVATE
     d2d1
     dwrite
     d3d11
