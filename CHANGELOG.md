@@ -4,7 +4,7 @@
 
 ### Added
 - **Wireless Second Monitor (Android & iOS)**: Turn your Android phone (**PC → Second screen** in `main.apk`, enabled by default for paired Private Wi-Fi devices at ~25 FPS) or iPhone/iPad (**PC → Use Phone as Second Monitor**) into an interactive wireless second display with multi-monitor switching, touch/tap/drag/type input, and screen Wake Lock.
-- **Windows Desktop Toast Replacement**: Captures native Windows 10/11 desktop notifications into the OpenPixel notch and hides the native Windows desktop banner (toggleable in **Settings → Calls**).
+- **Windows Desktop Toast Replacement**: Captures native Windows 10/11 desktop notifications into the Maxel notch and hides the native Windows desktop banner (toggleable in **Settings → Calls**).
 - **Discord VC Name in Top Bar**: Displays your active Discord voice channel name directly beside the top-left status dot when the notch is open (click to jump straight to the Discord tab).
 - **Shareable Configs**: Export and import your theme, sizing, blur, and desktop widget layout as a single shareable profile string in **Settings → About**.
 - **Independent Sizing Sliders**: Added dedicated **Taskbar size (`70%–130%`)** in **Settings → Taskbar** and **Top icon size (`70%–160%`)** in **Settings → Appearance**, plus a **USB device popups** toggle.
@@ -34,22 +34,22 @@
 - **Four new languages**: Русский, Español, Français and Deutsch now cover the notch, the taskbar, Settings and the new Configs page, next to English.
 
 ### Install
-- **Windows**: one self-contained `openpixel.exe` with the .NET runtime and the native files inside. No ZIP, no loose DLLs.
+- **Windows**: one self-contained `maxel.exe` with the .NET runtime and the native files inside. No ZIP, no loose DLLs.
 - **Android**: `main.apk`, built from the same version.
 
 ## v0.5.144 — 2026-12-04
 
 ### Fixed
-- **True Self-Contained Single-File App (`OpenPixel.exe`)**: Bundles the .NET 10 Windows Desktop Runtime and all native DLLs (`libSkiaSharp.dll`, `WebView2Loader.dll`, `openpixel_native.dll`) directly inside `OpenPixel.exe` — zero separate runtime installs and zero loose DLLs.
-- **Automatic Windows App Installation**: Double-clicking the downloaded `OpenPixel.exe` automatically installs OpenPixel into `%LOCALAPPDATA%\Programs\OpenPixel`, registers Start Menu shortcuts, Windows Settings → Apps → Installed Apps, and Auto-Startup, and launches cleanly.
-- **Auto-Startup Fix**: Fixed `ApplyLaunchAtStartup` to use `Environment.ProcessPath` so Windows startup always launches the real installed `OpenPixel.exe`.
+- **True Self-Contained Single-File App (`Maxel.exe`)**: Bundles the .NET 10 Windows Desktop Runtime and all native DLLs (`libSkiaSharp.dll`, `WebView2Loader.dll`, `maxel_native.dll`) directly inside `Maxel.exe` — zero separate runtime installs and zero loose DLLs.
+- **Automatic Windows App Installation**: Double-clicking the downloaded `Maxel.exe` automatically installs Maxel into `%LOCALAPPDATA%\Programs\Maxel`, registers Start Menu shortcuts, Windows Settings → Apps → Installed Apps, and Auto-Startup, and launches cleanly.
+- **Auto-Startup Fix**: Fixed `ApplyLaunchAtStartup` to use `Environment.ProcessPath` so Windows startup always launches the real installed `Maxel.exe`.
 - **Clean Auto-Updates**: Removes any legacy loose DLLs left behind by earlier builds when updating.
 
 ## v0.5.143 — 2026-12-03
 
 ### Added
 - **Per-App Volume Mixer**: Open the **Controls** tab and tap **Mixer** to adjust individual app volume sliders and mute/unmute apps directly inside the notch.
-- **Themed "What's New" Update Screen**: Automatically displays the new version badge and release highlights styled to your active theme whenever OpenPixel updates.
+- **Themed "What's New" Update Screen**: Automatically displays the new version badge and release highlights styled to your active theme whenever Maxel updates.
 - **Per-Wallpaper Widget Layouts**: Automatically saves and restores different widget positions and themes for each wallpaper (toggleable in **Settings → Widgets**).
 - **Widget Drag Grid & Smart Alignment Guides**: Subtle 48px gray grid with blue center crosshairs and smart alignment snapping to other widgets while dragging.
 - **Customizable Idle Notch Length**: Adjust idle strip width in **Settings → Appearance** — set to `0%` (`Hidden`) to hide the idle line completely until you move your mouse to the top-center of the screen.
@@ -67,14 +67,14 @@
 
 ### Install once, update automatically
 
-- **Windows:** the new single-file `OpenPixel-Setup-v0.5.138.exe` contains the self-contained .NET 10 runtime, OpenPixel itself, and every managed/native dependency. No separate runtime, DLL folder, or extract step is required.
+- **Windows:** the new single-file `Maxel-Setup-v0.5.138.exe` contains the self-contained .NET 10 runtime, Maxel itself, and every managed/native dependency. No separate runtime, DLL folder, or extract step is required.
 - **Android:** the latest `main.apk` is built from the same version and installed normally.
 - Both apps check GitHub Releases and update in place. Once this version is installed, future Windows and Android updates are automatic; there is no need to download future installers or APKs manually.
-- The Windows updater now checks every 10 minutes, stages the payload, restarts OpenPixel after a clean copy, and shows an **Update installed** notice.
+- The Windows updater now checks every 10 minutes, stages the payload, restarts Maxel after a clean copy, and shows an **Update installed** notice.
 
 ### Added
 
-- Optional daily **Star OpenPixel on GitHub** reminder. It appears in the Notifications tab, is available from the tray and Settings → About, and never locks or unlocks a feature.
+- Optional daily **Star Maxel on GitHub** reminder. It appears in the Notifications tab, is available from the tray and Settings → About, and never locks or unlocks a feature.
 - Real source-app artwork on the music card (Spotify, YouTube, Media Player, and others), with a music-note fallback when no icon is available.
 - Real icons and friendly aliases for coding-agent notifications, including Claude Code, Codex, Freebuff, Antigravity, and Hermes.
 - Desktop-focus-aware resting notch behavior: the full island stays on the desktop while apps, flyouts, and the Start menu use the slim strip. Auto-hide now controls the slim strip and remains clickable.
@@ -91,6 +91,6 @@
 ### Build and source
 
 - `version.txt` is the shared source of truth for the Windows assembly, Android APK, installer, and in-app version labels.
-- Added the reproducible Inno Setup installer definition at `installer/OpenPixel.iss`.
+- Added the reproducible Inno Setup installer definition at `installer/Maxel.iss`.
 - `release.ps1` now compiles the single-file Windows setup automatically and attaches it alongside the automatic-update ZIP and optional APK. Installer version and payload path are passed into Inno Setup for each release.
 - Source is published for inspection and private personal use under the repository's source-available [LICENSE](LICENSE). It is not open-source software, and compiled artifacts are excluded from the repository.
