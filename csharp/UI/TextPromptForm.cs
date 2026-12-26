@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // Minimal single-line prompt so settings can collect a list of tickers
     // without adding a second window class per field.
@@ -82,7 +82,7 @@ namespace OpenPixel.UI
             CancelButton = cancel;
             Shown += (_, _) =>
             {
-                try { OpenPixel.Rendering.Win32Layered.SetForegroundWindow(Handle); } catch { }
+                try { Maxel.Rendering.Win32Layered.SetForegroundWindow(Handle); } catch { }
                 BringToFront();
                 Activate();
                 _input.Focus();
