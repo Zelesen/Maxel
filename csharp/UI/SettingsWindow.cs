@@ -4,14 +4,14 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using OpenPixel.Core;
-using OpenPixel.Rendering;
-using OpenPixel.Services;
+using Maxel.Core;
+using Maxel.Rendering;
+using Maxel.Services;
 
-namespace OpenPixel.UI
+namespace Maxel.UI
 {
     // ========================================================================
-    // OpenPixel Settings - a calm, spacious menu:
+    // Maxel Settings - a calm, spacious menu:
     // - Inter typeface (bundled) with a single consistent type scale
     // - Animated navigation pill, hover fades, sliding segmented pills,
     //   springing toggle knobs, eased scrolling and a content fade/slide
@@ -239,8 +239,8 @@ namespace OpenPixel.UI
         private static readonly SearchSettingItem[] SearchCatalog =
         {
             // General
-            new("Language", "Choose the display language for OpenPixel", SettingsCategory.General, "language locale english spanish french german"),
-            new("Run at startup", "Start OpenPixel automatically when signing in to Windows", SettingsCategory.General, "startup boot autostart launch windows login"),
+            new("Language", "Choose the display language for Maxel", SettingsCategory.General, "language locale english spanish french german"),
+            new("Run at startup", "Start Maxel automatically when signing in to Windows", SettingsCategory.General, "startup boot autostart launch windows login"),
             new("Draw with the processor", "Software rendering fallback if GPU driver causes black box or flicker", SettingsCategory.General, "cpu processor software render black box flicker gpu"),
             new("Easy Snap (Window Zones)", "Drag any window + hold Shift to snap into custom per-monitor zones", SettingsCategory.General, "easy snap window zones tiling shift layout"),
             new("Zone spacing", "Gap in pixels between snapped Easy Snap windows", SettingsCategory.General, "zone spacing gap margin padding easy snap window zones"),
@@ -249,7 +249,7 @@ namespace OpenPixel.UI
             new("Shape (Island / Notch)", "Floating island or notch joined to the top edge", SettingsCategory.Appearance, "shape island notch pill style"),
             new("Size & Open size", "Adjust the resting pill size and expanded open notch size", SettingsCategory.Appearance, "size pill open width height scale"),
             new("Idle length & Idle width", "Customize the length and thickness of the slim idle strip (or hide it)", SettingsCategory.Appearance, "idle length width thickness slim line hidden bar"),
-            new("Font size", "Scale text across OpenPixel (80% – 140%)", SettingsCategory.Appearance, "font size text scale bigger smaller readability"),
+            new("Font size", "Scale text across Maxel (80% – 140%)", SettingsCategory.Appearance, "font size text scale bigger smaller readability"),
             new("Motion speed", "Fluid, balanced, or battery saver spring animations", SettingsCategory.Appearance, "motion animation speed fluid balanced battery"),
             new("Theme & Surface (Liquid Glass / Acrylic)", "Switch between Liquid Glass, Candy Glass, Acrylic, Pure Black, Soft themes", SettingsCategory.Appearance, "theme surface liquid glass acrylic candy frosted dark light rose lavender peach sakura"),
             new("Glass blur", "Adjust Liquid Glass & Acrylic backdrop blur intensity", SettingsCategory.Appearance, "glass blur radius transparency frosted"),
@@ -277,7 +277,7 @@ namespace OpenPixel.UI
             new("Excluded notification apps", "Block notifications from specific apps (Discord, Chrome, Slack...)", SettingsCategory.Panels, "exclude block mute apps notifications"),
 
             // Taskbar
-            new("OpenPixel bottom taskbar", "Custom Liquid Glass taskbar with Start, pinned apps, tray overflow & clock", SettingsCategory.Taskbar, "taskbar bottom bar dock tray overflow arrow"),
+            new("Maxel bottom taskbar", "Custom Liquid Glass taskbar with Start, pinned apps, tray overflow & clock", SettingsCategory.Taskbar, "taskbar bottom bar dock tray overflow arrow"),
             new("Auto-hide taskbar when maximized", "Hide custom taskbar behind maximized windows", SettingsCategory.Taskbar, "taskbar auto hide maximized"),
             new("Show on every monitor & Window previews", "Multi-monitor taskbar, per-screen apps, hover previews, Win+1-9 shortcuts", SettingsCategory.Taskbar, "taskbar monitor previews win number shortcut"),
 
@@ -287,7 +287,7 @@ namespace OpenPixel.UI
             new("Widget style & color wheel", "Resize desktop widgets and pick global or per-widget colors", SettingsCategory.Widgets, "widget style color wheel hex size outline"),
 
             // Lock Screen
-            new("Sync wallpaper to Windows Lock Screen", "Apply your OpenPixel wallpaper or live wallpaper frame to the real Windows Lock Screen", SettingsCategory.LockScreen, "lock screen wallpaper sync windows"),
+            new("Sync wallpaper to Windows Lock Screen", "Apply your Maxel wallpaper or live wallpaper frame to the real Windows Lock Screen", SettingsCategory.LockScreen, "lock screen wallpaper sync windows"),
             new("Lock Screen widgets", "Add Weather, Date, System Specs, or a custom note in Liquid Glass to your real Windows Lock Screen", SettingsCategory.LockScreen, "lock screen widgets weather date stats note position corner"),
             new("Welcome message on boot & unlock", "Show a clean Good Morning / Good Afternoon message in the top notch on startup or unlock", SettingsCategory.LockScreen, "welcome greeting boot morning afternoon evening unlock notch"),
 
@@ -304,7 +304,7 @@ namespace OpenPixel.UI
             new("Stream chat drawer & OBS recording pill", "Movable Twitch/YouTube chat overlay and live OBS recording timer", SettingsCategory.Streaming, "stream twitch youtube chat obs recording"),
 
             // Gaming
-            new("Fullscreen game overlay & FPS strip", "Show compact telemetry/FPS strip or hide OpenPixel completely in games", SettingsCategory.Gaming, "gaming fps overlay fullscreen strip"),
+            new("Fullscreen game overlay & FPS strip", "Show compact telemetry/FPS strip or hide Maxel completely in games", SettingsCategory.Gaming, "gaming fps overlay fullscreen strip"),
 
             // AI Agents
             new("Coding agent monitor (AI tokens)", "Track Claude Code, Codex, and Antigravity live & all-time token usage", SettingsCategory.AiAgents, "ai agents claude codex antigravity tokens usage tracker"),
@@ -317,7 +317,7 @@ namespace OpenPixel.UI
 
             // Shortcuts
             new("Quick Start launcher (Alt + Space)", "Raycast-style Rust command palette for apps, math, units & clipboard", SettingsCategory.Keys, "quick start raycast launcher alt space calculator"),
-            new("Global shortcuts", "Customize keyboard hotkeys for OpenPixel actions", SettingsCategory.Keys, "shortcuts hotkeys keybindings keyboard"),
+            new("Global shortcuts", "Customize keyboard hotkeys for Maxel actions", SettingsCategory.Keys, "shortcuts hotkeys keybindings keyboard"),
 
             // Accessibility
             new("Higher contrast & Reduce motion", "Stronger borders, snap transitions without spring bounce, notice duration", SettingsCategory.Accessibility, "accessibility contrast reduce motion notice duration"),
@@ -369,7 +369,7 @@ namespace OpenPixel.UI
             _onSettingsChanged = onSettingsChanged;
             _onOpenIslandPreview = onOpenIslandPreview;
             _onOpenOnboarding = onOpenOnboarding;
-            Text = $"OpenPixel {AutoUpdater.CurrentVersion} Settings";
+            Text = $"Maxel {AutoUpdater.CurrentVersion} Settings";
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             try { Icon = BrandLogo.WindowIcon() ?? System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath ?? ""); } catch { }
@@ -1246,9 +1246,9 @@ namespace OpenPixel.UI
                     if (glassThisFrame && PerfFramesWithGlass == 1) PerfFirstFrameGlass = true;
                 }
 
-                // Top chrome bar: brand mark badge + bold OpenPixel + mono version + close X
+                // Top chrome bar: brand mark badge + bold Maxel + mono version + close X
                 DrawTopBarBadge(new RectangleF(18, 12, 22, 22));
-                _renderer.DrawTextStr("OpenPixel", new RectangleF(48, 10, 96, 26), 13.0f, true, Color.FromArgb(255, 245, 245, 247));
+                _renderer.DrawTextStr("Maxel", new RectangleF(48, 10, 96, 26), 13.0f, true, Color.FromArgb(255, 245, 245, 247));
                 _renderer.DrawTextStr(AppVersionString, new RectangleF(134, 12, 92, 24), 9.0f, false, Color.FromArgb(255, 120, 120, 126), mono: true);
 
                 var closeBtn = new RectangleF(LW - 38, 10, 26, 26);
@@ -1641,8 +1641,8 @@ namespace OpenPixel.UI
                         Slider("Glass clarity", $"{Math.Clamp(s.GlassClarity, 0, 100)}%", paneX + 16, ref cy, paneW - 32, Math.Clamp(s.GlassClarity, 0, 100) / 100.0f, "clarity", contentTheme, n =>
                         {
                             s.GlassClarity = Math.Clamp((int)MathF.Round(n * 100.0f), 0, 100);
-                            OpenPixel.Rendering.SkiaLiquidGlass.GlassClarity = s.GlassClarity;
-                            OpenPixel.Rendering.SkiaLiquidGlass.InvalidateBackdrop();
+                            Maxel.Rendering.SkiaLiquidGlass.GlassClarity = s.GlassClarity;
+                            Maxel.Rendering.SkiaLiquidGlass.InvalidateBackdrop();
                             NotifyChanged();
                         });
 
@@ -1658,7 +1658,7 @@ namespace OpenPixel.UI
                         _renderer.DrawTextStr("Font", new RectangleF(paneX + 16, cy + 4, paneW - 32, 20), 11.4f, true, contentTheme.TextPrimary);
                         cy += 24.0f;
                         _renderer.DrawTextStr(
-                            "The letters the island, the taskbar and this window write in. Every one writes all of OpenPixel's languages; numbers keep their own even-width font.",
+                            "The letters the island, the taskbar and this window write in. Every one writes all of Maxel's languages; numbers keep their own even-width font.",
                             new RectangleF(paneX + 16, cy, paneW - 32, 34), 9.4f, false, contentTheme.TextMuted, noWrap: false);
                         cy += 38.0f;
                         var fontBox = new RectangleF(paneX + 16, cy, Math.Min(paneW - 32, 360.0f), 68.0f);
@@ -1710,7 +1710,7 @@ namespace OpenPixel.UI
                         cy = py + 14.0f;
                         Segmented("Progress bar", "Scrub bar animation", paneX + 16, ref cy, paneW - 32,
                             new[] { "Wave", "Pixels", "Comet", "Shape", "Simple", "Hearts" }, (int)s.ProgressBar, "bar", contentTheme,
-                            idx => { s.ProgressBar = (OpenPixel.Core.ProgressBarStyle)idx; NotifyChanged(); });
+                            idx => { s.ProgressBar = (Maxel.Core.ProgressBarStyle)idx; NotifyChanged(); });
                         Segmented("Visualizer", "Closed pill equaliser style", paneX + 16, ref cy, paneW - 32,
                             new[] { "Pixels", "Bars" }, (int)s.Visualizer, "viz", contentTheme,
                             idx => { s.Visualizer = (VisualizerStyle)idx; NotifyChanged(); });
@@ -1794,7 +1794,7 @@ namespace OpenPixel.UI
                                 NotifyChanged();
                             });
 #endif
-                        ToggleCard("Hide from screenshots and recordings", "Optional privacy mode: hides OpenPixel windows from screenshots, OBS, and screen shares when enabled (off by default).", paneX, ref py, paneW,
+                        ToggleCard("Hide from screenshots and recordings", "Optional privacy mode: hides Maxel windows from screenshots, OBS, and screen shares when enabled (off by default).", paneX, ref py, paneW,
                             s.HideFromScreenshots, "hideshots", cardBg, hairline, contentTheme, () =>
                             {
                                 s.HideFromScreenshots = !s.HideFromScreenshots;
@@ -2014,7 +2014,7 @@ namespace OpenPixel.UI
                         Section("GENERAL", paneX, ref py, contentTheme);
                         FlatToggleRow(
                             "Run at startup",
-                            "Start OpenPixel when you sign in to Windows.",
+                            "Start Maxel when you sign in to Windows.",
                             paneX, ref py, paneW, s.LaunchAtStartup, "startup", contentTheme, 58.0f, true,
                             () =>
                             {
@@ -2025,7 +2025,7 @@ namespace OpenPixel.UI
 
                         FlatToggleRow(
                             "Draw with the processor",
-                            "If a black box shows around the island, or it flickers, your graphics card's driver is the likely cause: the processor draws OpenPixel instead. It uses a little more of the processor. Takes effect the next time OpenPixel starts (quit it from the tray and open it again).",
+                            "If a black box shows around the island, or it flickers, your graphics card's driver is the likely cause: the processor draws Maxel instead. It uses a little more of the processor. Takes effect the next time Maxel starts (quit it from the tray and open it again).",
                             paneX, ref py, paneW, s.DrawWithProcessor, "cpu", contentTheme, 96.0f, true,
                             () => { s.DrawWithProcessor = !s.DrawWithProcessor; NotifyChanged(); });
 
@@ -2198,10 +2198,10 @@ namespace OpenPixel.UI
 
                     case SettingsCategory.Taskbar:
                     {
-                        Section("OPENPIXEL TASKBAR", paneX, ref py, contentTheme);
+                        Section("MAXEL TASKBAR", paneX, ref py, contentTheme);
                         FlatToggleRow(
-                            "OpenPixel taskbar",
-                            "A notch along the bottom of your main screen in place of Windows' taskbar, in the island's look: Start, your pinned and open apps, the song playing and the timer, the tray, quick settings and the clock. Right-click an app to pin it. Windows' taskbar comes back as it was when you turn this off or OpenPixel closes.",
+                            "Maxel taskbar",
+                            "A notch along the bottom of your main screen in place of Windows' taskbar, in the island's look: Start, your pinned and open apps, the song playing and the timer, the tray, quick settings and the clock. Right-click an app to pin it. Windows' taskbar comes back as it was when you turn this off or Maxel closes.",
                             paneX, ref py, paneW, s.BottomTaskbarEnabled, "tb-master", contentTheme, 108.0f, true,
                             () =>
                             {
@@ -2211,13 +2211,13 @@ namespace OpenPixel.UI
                             });
 
                         bool tbOn = s.BottomTaskbarEnabled;
-                        // Taskbar style segmented picker: OpenPixel vs floating macOS Dock
+                        // Taskbar style segmented picker: Maxel vs floating macOS Dock
                         {
-                            TrackSearchAnchor("Taskbar style", "Switch between the OpenPixel bottom notch taskbar and a floating macOS Dock.", paneX, py, paneW, 54.0f, contentTheme);
+                            TrackSearchAnchor("Taskbar style", "Switch between the Maxel bottom notch taskbar and a floating macOS Dock.", paneX, py, paneW, 54.0f, contentTheme);
                             _renderer.DrawTextStr("Taskbar style", new RectangleF(paneX, py, paneW * 0.5f, 18.0f), 11.2f, true, contentTheme.TextPrimary);
-                            _renderer.DrawTextStr("Choose the OpenPixel notch taskbar or a floating macOS Dock with magnifying icons, running dots, and Trash.",
+                            _renderer.DrawTextStr("Choose the Maxel notch taskbar or a floating macOS Dock with magnifying icons, running dots, and Trash.",
                                 new RectangleF(paneX, py + 18.0f, paneW - 220.0f, 34.0f), 9.0f, false, contentTheme.TextMuted);
-                            string[] styleNames = { "OpenPixel", "macOS Dock" };
+                            string[] styleNames = { "Maxel", "macOS Dock" };
                             float btnW = 98.0f, btnGap = 6.0f;
                             float bx0 = paneX + paneW - (btnW * 2 + btnGap);
                             for (int i = 0; i < 2; ++i)
@@ -2307,7 +2307,7 @@ namespace OpenPixel.UI
 
                         FlatToggleRow(
                             "Hide over maximized windows",
-                            "Maximized windows get the whole screen, and OpenPixel's taskbar steps aside while one is in front. Push the pointer to the bottom edge to bring it back. Off, windows stop above the taskbar.",
+                            "Maximized windows get the whole screen, and Maxel's taskbar steps aside while one is in front. Push the pointer to the bottom edge to bring it back. Off, windows stop above the taskbar.",
                             paneX, ref py, paneW, s.TaskbarAutoHideMaximized, "tb-autohide", contentTheme, 82.0f, tbOn,
                             () =>
                             {
@@ -2329,7 +2329,7 @@ namespace OpenPixel.UI
 
                         FlatToggleRow(
                             "Windows key + number opens the taskbar's apps",
-                            "Win+1 to Win+9, and Win+0, bring forward the app at that place on OpenPixel's taskbar.",
+                            "Win+1 to Win+9, and Win+0, bring forward the app at that place on Maxel's taskbar.",
                             paneX, ref py, paneW, s.TaskbarWinNumberHotkeys, "tb-winnum", contentTheme, 68.0f, tbOn,
                             () =>
                             {
@@ -2390,7 +2390,7 @@ namespace OpenPixel.UI
                             AccentButton("+ Add app", paneX + paneW - 108, py + 2, 108, contentTheme, () =>
                             {
                                 string app = TextPromptForm.Ask("Exclude notification app",
-                                    "Enter the app name to mute in OpenPixel notifications (e.g. Discord, Slack, Chrome):", "");
+                                    "Enter the app name to mute in Maxel notifications (e.g. Discord, Slack, Chrome):", "");
                                 if (!string.IsNullOrWhiteSpace(app))
                                 {
                                     string clean = app.Trim();
@@ -2834,7 +2834,7 @@ namespace OpenPixel.UI
                     case SettingsCategory.Gaming:
                     {
                         Section("FULLSCREEN GAME OVERLAY", paneX, ref py, contentTheme);
-                        ToggleCard("Enable game overlay", "Off hides OpenPixel completely in fullscreen games", paneX, ref py, paneW,
+                        ToggleCard("Enable game overlay", "Off hides Maxel completely in fullscreen games", paneX, ref py, paneW,
                             s.GameOverlayMasterEnabled, "overlay", cardBg, hairline, contentTheme, () =>
                             {
                                 s.GameOverlayMasterEnabled = !s.GameOverlayMasterEnabled;
@@ -2959,7 +2959,7 @@ namespace OpenPixel.UI
                             float deckTextW = paneW - 196;
                             _renderer.DrawTextStr($"Pairing code \u00B7 2 min", new RectangleF(deckTextX, py + 16, deckTextW, 16), 9.0f, true, contentTheme.TextFaint, mono: true);
                             _renderer.DrawTextStr(_state.ActivePairingCode, new RectangleF(deckTextX, py + 32, deckTextW, 30), 19.0f, true, contentTheme.Accent, mono: true);
-                            _renderer.DrawTextStr("Scan with OpenPixel Deck on the same Wi-Fi", new RectangleF(deckTextX, py + 64, deckTextW, 18), 10.0f, false, contentTheme.TextMuted);
+                            _renderer.DrawTextStr("Scan with Maxel Deck on the same Wi-Fi", new RectangleF(deckTextX, py + 64, deckTextW, 18), 10.0f, false, contentTheme.TextMuted);
                             _renderer.DrawTextStr($"TLS pinned \u00B7 {_state.PairedDeckDevices.Count} phone(s)", new RectangleF(deckTextX, py + 82, deckTextW, 18), 9.5f, false, contentTheme.TextFaint);
 
                             SmallButton("New code", deckTextX, py + 106, 96, contentTheme, () =>
@@ -3071,12 +3071,12 @@ namespace OpenPixel.UI
                             cyAi += 42.0f;
                             AccentButton("Simulate AI alert", paneX + 16, cyAi, 180, contentTheme, () =>
                             {
-                                WindowsSystemHooks.UpsertAgentSession(_state, "OpenPixel", "Task ready for review", "Needs input", 94, true, true);
+                                WindowsSystemHooks.UpsertAgentSession(_state, "Maxel", "Task ready for review", "Needs input", 94, true, true);
                                 long nowMs = ConfigManager.GetTickMs();
                                 lock (_state.SyncRoot)
                                 {
                                     _state.ToastPopupType = TopPopupType.AgentNudge;
-                                    _state.ToastAppName = "OpenPixel";
+                                    _state.ToastAppName = "Maxel";
                                     _state.ToastTitle = "Agent finished";
                                     _state.ToastSubtitle = "Task ready for review";
                                     _state.ToastAccent = Color.FromArgb(255, 48, 209, 88);
@@ -3097,7 +3097,7 @@ namespace OpenPixel.UI
                         Section("QUICK START (RAYCAST-STYLE LAUNCHER)", paneX, ref py, contentTheme);
                         FlatToggleRow(
                             "Enable Quick Start",
-                            "Rust-accelerated instant app launcher, calculator, unit converter, clipboard search, and window commands following your OpenPixel theme. Default shortcut: Alt + Space.",
+                            "Rust-accelerated instant app launcher, calculator, unit converter, clipboard search, and window commands following your Maxel theme. Default shortcut: Alt + Space.",
                             paneX, ref py, paneW, s.QuickStartEnabled, "qs-enable", contentTheme, 74.0f, true,
                             () =>
                             {
@@ -3170,13 +3170,13 @@ namespace OpenPixel.UI
                     case SettingsCategory.About:
                     {
                         _versionAnchorRect = RectangleF.Empty;
-                        Section($"OPENPIXEL {AutoUpdater.CurrentVersion}", paneX, ref py, contentTheme);
+                        Section($"MAXEL {AutoUpdater.CurrentVersion}", paneX, ref py, contentTheme);
                         float aboutH = CardHeight(26.0f, 56.0f, 42.0f);
                         Card(py, aboutH, paneX, paneW, cardBg, hairline);
                         float cy = py + 16.0f;
-                        _renderer.DrawTextStr("OpenPixel for Windows 10 & 11", new RectangleF(paneX + 16, cy, paneW - 32, 24), 13.0f, true, contentTheme.TextPrimary);
+                        _renderer.DrawTextStr("Maxel for Windows 10 & 11", new RectangleF(paneX + 16, cy, paneW - 32, 24), 13.0f, true, contentTheme.TextPrimary);
                         cy += 26.0f;
-                        _renderer.DrawTextStr("Zero accounts, zero telemetry, zero ads. Inter typeface by Rasmus Andersson (OFL).\nAndroid companion: OpenPixel Deck.", new RectangleF(paneX + 16, cy, paneW - 32, 44), 10.5f, false, contentTheme.TextMuted, noWrap: false);
+                        _renderer.DrawTextStr("Zero accounts, zero telemetry, zero ads. Inter typeface by Rasmus Andersson (OFL).\nAndroid companion: Maxel Deck.", new RectangleF(paneX + 16, cy, paneW - 32, 44), 10.5f, false, contentTheme.TextMuted, noWrap: false);
                         cy += 56.0f;
                         AccentButton("Save diagnostic report", paneX + 16, cy, 200, contentTheme, () =>
                         {
@@ -3304,17 +3304,17 @@ namespace OpenPixel.UI
                         }
                         py += 30.0f;
 
-                        Section("SUPPORT OPENPIXEL", paneX, ref py, contentTheme);
+                        Section("SUPPORT MAXEL", paneX, ref py, contentTheme);
                         float supportH = CardHeight(40.0f, 40.0f);
                         Card(py, supportH, paneX, paneW, cardBg2, hairline);
                         float supportY = py + 16.0f;
                         _renderer.DrawTextStr(
-                            "OpenPixel is free and local-first. A GitHub star is optional — it never locks or unlocks features.",
+                            "Maxel is free and local-first. A GitHub star is optional — it never locks or unlocks features.",
                             new RectangleF(paneX + 16, supportY, paneW - 32, 34), 10.2f, false, contentTheme.TextMuted, noWrap: false);
                         AccentButton("Star on GitHub", paneX + 16, supportY + 44.0f, 168, contentTheme, IslandMainForm.OpenGitHubPage);
                         SmallButton("Join Discord", paneX + 194, supportY + 46.0f, 140, contentTheme, () =>
                         {
-                            try { Process.Start(new ProcessStartInfo("https://discord.gg/openpixel") { UseShellExecute = true }); } catch { }
+                            try { Process.Start(new ProcessStartInfo("https://discord.gg/maxel") { UseShellExecute = true }); } catch { }
                         });
                         py += supportH + 16.0f;
 
@@ -3333,7 +3333,7 @@ namespace OpenPixel.UI
                         _renderer.DrawLine(paneX, py, paneX + paneW, py, hairline, 1.0f);
                         py += 14.0f;
                         Section("CONFIGS", paneX, ref py, contentTheme);
-                        ActionPill("Open Configs manager", "Export, import, save, or share your OpenPixel look as one line of text.",
+                        ActionPill("Open Configs manager", "Export, import, save, or share your Maxel look as one line of text.",
                             "Open", paneX, ref py, paneW, "about-open-cfg", contentTheme, () =>
                             {
                                 _state.ActiveSettingsCat = SettingsCategory.Configs;
@@ -3344,11 +3344,11 @@ namespace OpenPixel.UI
                         ActionPill("Russian translation", "Contribute or view the Russian localization site.",
                             "Open site", paneX, ref py, paneW, "about-ru-site", contentTheme, () =>
                             {
-                                try { Process.Start(new ProcessStartInfo("https://github.com/AwabAbidar/OpenPixel") { UseShellExecute = true }); } catch { }
+                                try { Process.Start(new ProcessStartInfo("https://github.com/AwabAbidar/Maxel") { UseShellExecute = true }); } catch { }
                             });
                         py += 8.0f;
                         _renderer.DrawTextStr(
-                            "OpenPixel is an independent open-source project and is not affiliated with, endorsed by, or connected to Apple Inc.",
+                            "Maxel is an independent open-source project and is not affiliated with, endorsed by, or connected to Apple Inc.",
                             new RectangleF(paneX, py, paneW, 32.0f), 8.6f, false, contentTheme.TextFaint, noWrap: false);
                         py += 34.0f;
                         break;
@@ -3704,7 +3704,7 @@ namespace OpenPixel.UI
                     : _previewProgress;
                 float fillW = Math.Clamp(progressW * progress, 4.0f, progressW);
                 Color barCol = settings.AccentColorArgb != 0 ? activeAccent : Color.FromArgb(255, 255, 118, 128);
-                if (settings.ProgressBar == OpenPixel.Core.ProgressBarStyle.Simple)
+                if (settings.ProgressBar == Maxel.Core.ProgressBarStyle.Simple)
                 {
                     _renderer.FillRoundedRect(new RectangleF(progressX, progressY, fillW, 3.0f), 1.5f, barCol);
                 }
@@ -4773,7 +4773,7 @@ namespace OpenPixel.UI
 
         private void Card(float y, float h, float x, float w, Color bg, Color border)
         {
-            // Flat borderless section layout matching OpenPixel Settings (step_160_shot_1)
+            // Flat borderless section layout matching Maxel Settings (step_160_shot_1)
             if (h <= 2.0f || !IsRowVisible(y + h, 2.0f)) return;
             _renderer.DrawLine(x, y + h, x + w, y + h, Color.FromArgb(24, 255, 255, 255), 1.0f);
         }
@@ -4906,7 +4906,7 @@ namespace OpenPixel.UI
             _renderer.FillCircle(knobX + knobD * 0.5f, y + h * 0.5f, knobD * 0.5f, knobCol);
         }
 
-        // Liquid Glass Slider (OpenPixel white track + Kyant0/AndroidLiquidGlass capsule glass thumb & pressed halo)
+        // Liquid Glass Slider (Maxel white track + Kyant0/AndroidLiquidGlass capsule glass thumb & pressed halo)
         private void Slider(string label, string value, float x, ref float y, float w, float norm01, string key,
             ThemeSpec theme, Action<float> onSlide)
         {
