@@ -8,14 +8,14 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     // Discord's local RPC endpoint. The user supplies their own Discord
     // application (client ID + optional secret) and authorises this PC once;
     // the resulting access & refresh tokens are kept in Windows Credential Manager
-    // and OpenPixel stays permanently connected with silent auto-reconnect.
+    // and Maxel stays permanently connected with silent auto-reconnect.
     public static class DiscordService
     {
         private static readonly object Gate = new();
@@ -603,7 +603,7 @@ namespace OpenPixel.Services
                 throw new InvalidOperationException("Discord session expired. Click Connect once to re-authorize.");
 
             _authorizing = true;
-            SetStatus(state, "Approve OpenPixel in the Discord window…");
+            SetStatus(state, "Approve Maxel in the Discord window…");
             JsonElement auth = await RequestAsync("AUTHORIZE", new
             {
                 client_id = state.Settings.DiscordClientId,
@@ -1187,7 +1187,7 @@ namespace OpenPixel.Services
             string e = (raw ?? "").Trim();
             if (e.Length == 0) return "";
             if (e.Contains("invalid scope", StringComparison.OrdinalIgnoreCase) || e.Contains("invalid_scope", StringComparison.OrdinalIgnoreCase))
-                return "Invalid OAuth2 scope. Update OpenPixel to the latest build and click Save and connect again (no extra scopes needed).";
+                return "Invalid OAuth2 scope. Update Maxel to the latest build and click Save and connect again (no extra scopes needed).";
             if (e.Contains("invalid_client", StringComparison.OrdinalIgnoreCase) || e.Contains("Client Secret", StringComparison.OrdinalIgnoreCase) || e.Contains("unauthorized_client", StringComparison.OrdinalIgnoreCase))
                 return "Wrong Client ID or Client Secret. In Discord Developer Portal → OAuth2, copy Client ID and click Reset Secret to get the Client Secret (NOT a bot or user token).";
             if (e.Contains("redirect_uri", StringComparison.OrdinalIgnoreCase) || e.Contains("redirect", StringComparison.OrdinalIgnoreCase))
@@ -1201,7 +1201,7 @@ namespace OpenPixel.Services
             if (e.Contains("closed the connection", StringComparison.OrdinalIgnoreCase))
                 return "Discord closed the link. Make sure Discord desktop is open, then press Save and connect again.";
             if (e.Contains("cancelled", StringComparison.OrdinalIgnoreCase) || e.Contains("did not return", StringComparison.OrdinalIgnoreCase))
-                return "OpenPixel was not approved. Click Save and connect again, then press Authorize in the Discord window.";
+                return "Maxel was not approved. Click Save and connect again, then press Authorize in the Discord window.";
             if (e.Contains("Client ID", StringComparison.OrdinalIgnoreCase) || e.Contains("client_id", StringComparison.OrdinalIgnoreCase))
                 return "The Client ID is not right. Copy the numeric Application / Client ID from Discord Portal → OAuth2 and paste it in the first box.";
             return "Discord said: " + e + " — Check your Client ID, Client Secret, and http://localhost redirect in Discord Portal → OAuth2.";
