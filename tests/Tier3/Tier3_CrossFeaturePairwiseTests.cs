@@ -10,12 +10,12 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenPixel.E2E.Tests.Infrastructure;
+using Maxel.E2E.Tests.Infrastructure;
 using Xunit;
 
-namespace OpenPixel.E2E.Tests.Tier3;
+namespace Maxel.E2E.Tests.Tier3;
 
-[Collection("OpenPixelE2E")]
+[Collection("MaxelE2E")]
 public sealed class Tier3_CrossFeaturePairwiseTests
 {
     private readonly E2ETestSessionFixture _fixture;
@@ -40,7 +40,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
     {
         foreach (string name in new[] { "clipboard_pins.json", "reminders.json", "paired_deck_devices.json", "desktop_widgets.json" })
         {
-            string p = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, name);
+            string p = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, name);
             try { if (File.Exists(p)) File.Delete(p); } catch { }
         }
     }
@@ -82,7 +82,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             try { if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true); } catch { }
         }
     }
@@ -109,11 +109,11 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             using var client = new LoopbackAndDeckClient();
             Assert.True(await client.WaitForLoopbackReadyAsync(5000));
 
-            using (var fullscreen = ProcessAndWindowDriver.CreateDummyFullscreenWindow("OpenPixel_T3_Fullscreen_Mkv"))
+            using (var fullscreen = ProcessAndWindowDriver.CreateDummyFullscreenWindow("Maxel_T3_Fullscreen_Mkv"))
             {
                 fullscreen.BringToFront();
                 await Task.Delay(700);
-                Assert.False(session.Process.HasExited, "OpenPixel.exe must not crash when fullscreen window covers Unicode .mkv wallpaper.");
+                Assert.False(session.Process.HasExited, "Maxel.exe must not crash when fullscreen window covers Unicode .mkv wallpaper.");
                 HttpCallResult duringFs = await client.GetLoopbackRootAsync();
                 Assert.Equal(200, duringFs.StatusCode);
             }
@@ -128,7 +128,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             try { if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true); } catch { }
         }
     }
@@ -151,7 +151,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             var initialWindows = await session.WaitForVisibleWindowsAsync(minCount: 1, timeoutMs: 8000);
             Assert.NotEmpty(initialWindows);
 
-            using (var fullscreen = ProcessAndWindowDriver.CreateDummyFullscreenWindow("OpenPixel_T3_Fullscreen_Game"))
+            using (var fullscreen = ProcessAndWindowDriver.CreateDummyFullscreenWindow("Maxel_T3_Fullscreen_Game"))
             {
                 fullscreen.BringToFront();
                 await Task.Delay(700);
@@ -177,11 +177,11 @@ public sealed class Tier3_CrossFeaturePairwiseTests
 
             session.Dispose();
             bool nativeRestored = await PollUntilAsync(ProcessAndWindowDriver.IsNativeTaskbarVisible, timeoutMs: 6000);
-            Assert.True(nativeRestored, "Windows native taskbar (Shell_TrayWnd) must be visible after OpenPixel exits.");
+            Assert.True(nativeRestored, "Windows native taskbar (Shell_TrayWnd) must be visible after Maxel exits.");
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             ProcessAndWindowDriver.RestoreWindowsNativeTaskbar();
         }
     }
@@ -210,7 +210,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
                     Assert.Equal(ProcessAndWindowDriver.WDA_EXCLUDEFROMCAPTURE, w.DisplayAffinity);
                 }
 
-                using var fs = ProcessAndWindowDriver.CreateDummyFullscreenWindow("OpenPixel_T3_GameStrip_Off");
+                using var fs = ProcessAndWindowDriver.CreateDummyFullscreenWindow("Maxel_T3_GameStrip_Off");
                 fs.BringToFront();
                 await Task.Delay(500);
                 Assert.False(session.Process.HasExited);
@@ -228,7 +228,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
 
             using (var session2 = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 2000, readinessTimeoutMs: 10000))
             {
-                using var fs2 = ProcessAndWindowDriver.CreateDummyFullscreenWindow("OpenPixel_T3_GameStrip_Slim");
+                using var fs2 = ProcessAndWindowDriver.CreateDummyFullscreenWindow("Maxel_T3_GameStrip_Slim");
                 fs2.BringToFront();
                 await Task.Delay(500);
                 var wins2 = session2.GetOwnedWindows(visibleOnly: true);
@@ -241,7 +241,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -275,8 +275,8 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             Assert.Equal(200, notifyRes.StatusCode);
             Assert.Contains("\"endpoint\":\"notify\"", notifyRes.Body);
 
-            // Deck TLS server should reject unauthenticated /deck/state cleanly (401) or public guard (403), never crashing OpenPixel
-            if (ProcessAndWindowDriver.GetBoundOpenPixelPorts().Contains(47825))
+            // Deck TLS server should reject unauthenticated /deck/state cleanly (401) or public guard (403), never crashing Maxel
+            if (ProcessAndWindowDriver.GetBoundMaxelPorts().Contains(47825))
             {
                 TlsCallResult unauthState = await client.GetStateAsync("unpaired-token");
                 Assert.True(unauthState.StatusCode is 401 or 403, $"Expected 401 or 403, got {unauthState.StatusCode}");
@@ -287,7 +287,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -334,7 +334,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -374,7 +374,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             ProcessAndWindowDriver.RestoreWindowsNativeTaskbar();
         }
     }
@@ -412,7 +412,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -457,7 +457,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -493,7 +493,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -527,7 +527,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -567,7 +567,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -577,8 +577,8 @@ public sealed class Tier3_CrossFeaturePairwiseTests
     {
         try
         {
-            string widgetsPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "desktop_widgets.json");
-            Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
+            string widgetsPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "desktop_widgets.json");
+            Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
             File.WriteAllText(widgetsPath, JsonSerializer.Serialize(new[]
             {
                 new { WidgetType = 0, X = 60, Y = 80, Width = 300, Height = 168, StyleMode = 0 },
@@ -597,7 +597,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             var owned = await session.WaitForVisibleWindowsAsync(minCount: 1, timeoutMs: 8000);
             Assert.NotEmpty(owned);
 
-            using var normal = ProcessAndWindowDriver.CreateDummyNormalWindow(new Rectangle(50, 50, 720, 460), "OpenPixel_T3_NormalWindow");
+            using var normal = ProcessAndWindowDriver.CreateDummyNormalWindow(new Rectangle(50, 50, 720, 460), "Maxel_T3_NormalWindow");
             normal.BringToFront();
             await Task.Delay(400);
 
@@ -616,7 +616,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             CleanupSidecarFiles();
         }
     }
@@ -657,7 +657,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -692,7 +692,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
 
             HttpCallResult shelfHtml = await client.GetShelfHtmlAsync();
             Assert.Equal(200, shelfHtml.StatusCode);
-            Assert.Contains("OpenPixel Shelf", shelfHtml.Body);
+            Assert.Contains("Maxel Shelf", shelfHtml.Body);
             Assert.Contains("charset='utf-8'", shelfHtml.Body, StringComparison.OrdinalIgnoreCase);
 
             // Missing index returns clean 404 without crashing server
@@ -702,7 +702,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -710,12 +710,12 @@ public sealed class Tier3_CrossFeaturePairwiseTests
     [Fact]
     public async Task Pair16_ClipboardPersistentPins_SurviveAppRestartWithAtomicConfigSave()
     {
-        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataOpenPixelDir, "clipboard_pins.json");
+        string pinsPath = Path.Combine(TestWorkspace.LocalAppDataMaxelDir, "clipboard_pins.json");
         string pinText = "E2E-Pinned-Snippet-αβγ-" + Guid.NewGuid().ToString("N");
         string? previousPins = null;
         try
         {
-            Directory.CreateDirectory(TestWorkspace.LocalAppDataOpenPixelDir);
+            Directory.CreateDirectory(TestWorkspace.LocalAppDataMaxelDir);
             if (File.Exists(pinsPath)) previousPins = File.ReadAllText(pinsPath);
 
             void WritePins() => File.WriteAllText(pinsPath, JsonSerializer.Serialize(new[]
@@ -772,7 +772,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             CleanupSidecarFiles();
             // Leave the machine exactly as this test found it.
             try { if (previousPins != null) File.WriteAllText(pinsPath, previousPins); } catch { }
@@ -795,7 +795,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
                 s["ShowObsRecPill"] = true;
                 s["StreamChatEnabled"] = true;
                 s["ShowIslandChatPopups"] = true;
-                s["TwitchChannel"] = "openpixel_test";
+                s["TwitchChannel"] = "maxel_test";
                 s["BottomTaskbarEnabled"] = false;
             });
 
@@ -808,7 +808,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
                 Assert.Equal(ProcessAndWindowDriver.WDA_EXCLUDEFROMCAPTURE, w.DisplayAffinity);
             }
 
-            // Verify mock chat server serves pushed messages cleanly while OpenPixel runs
+            // Verify mock chat server serves pushed messages cleanly while Maxel runs
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(4) };
             string chatJson = await http.GetStringAsync(chat.BaseHttpUrl + "/chat");
             Assert.Contains("StreamViewer", chatJson);
@@ -818,7 +818,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -848,7 +848,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -873,11 +873,11 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             ProcessAndWindowDriver.SimulateCrash(session.Pid);
 
             bool restored = await PollUntilAsync(ProcessAndWindowDriver.IsNativeTaskbarVisible, timeoutMs: 8000, intervalMs: 100);
-            Assert.True(restored, "Out-of-process --watchdog must restore Shell_TrayWnd after OpenPixel crashes.");
+            Assert.True(restored, "Out-of-process --watchdog must restore Shell_TrayWnd after Maxel crashes.");
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             ProcessAndWindowDriver.RestoreWindowsNativeTaskbar();
         }
     }
@@ -904,16 +904,16 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             ProcessAndWindowDriver.SimulateCrash(session.Pid);
 
             bool restored = await PollUntilAsync(ProcessAndWindowDriver.IsNativeTaskbarVisible, timeoutMs: 8000, intervalMs: 100);
-            Assert.True(restored, "Watchdog must restore Shell_TrayWnd when hung OpenPixel process is terminated.");
+            Assert.True(restored, "Watchdog must restore Shell_TrayWnd when hung Maxel process is terminated.");
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
             ProcessAndWindowDriver.RestoreWindowsNativeTaskbar();
         }
     }
 
-    // 21. Android OpenPixel Deck APK (main.apk) + Zero iOS check + apksigner verification
+    // 21. Android Maxel Deck APK (main.apk) + Zero iOS check + apksigner verification
     [Fact]
     public async Task Pair21_AndroidDeckApk_ZeroIosArtifactsAndApkSignerVerified()
     {
@@ -954,7 +954,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         using var mockDeck = new MediaAndFixtureBuilder.MockDeckTlsServer(enableUdpDiscovery: true);
         using var client = new LoopbackAndDeckClient(deckTlsPort: mockDeck.TlsPort, discoveryUdpPort: mockDeck.UdpPort);
 
-        UdpDiscoveryResponse? udp = await client.SendDiscoveryProbeAsync("OPENPIXEL_DECK_DISCOVER", timeoutMs: 2000);
+        UdpDiscoveryResponse? udp = await client.SendDiscoveryProbeAsync("MAXEL_DECK_DISCOVER", timeoutMs: 2000);
         Assert.NotNull(udp);
         Assert.Equal(mockDeck.CertFingerprintSha256, udp!.CertFingerprint);
         Assert.Equal(mockDeck.PcName, udp.PcName);
@@ -1008,7 +1008,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
             using (var sessionOff = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1800, readinessTimeoutMs: 10000))
             {
                 using var clientOff = new LoopbackAndDeckClient();
-                if (ProcessAndWindowDriver.GetBoundOpenPixelPorts().Contains(47825))
+                if (ProcessAndWindowDriver.GetBoundMaxelPorts().Contains(47825))
                 {
                     TlsCallResult res = await clientOff.SendPowerAsync("any-token", "lock");
                     Assert.True(res.StatusCode is 401 or 403, $"Expected 401 or 403 when PcDeckEnabled=false, got {res.StatusCode}");
@@ -1016,13 +1016,13 @@ public sealed class Tier3_CrossFeaturePairwiseTests
                 Assert.False(sessionOff.Process.HasExited);
             }
 
-            // NEVER send destructive power commands with a valid token to live OpenPixel.exe!
-            // Verify with an explicitly invalid/unpaired token against live OpenPixel.exe (expects 401 or 403)
+            // NEVER send destructive power commands with a valid token to live Maxel.exe!
+            // Verify with an explicitly invalid/unpaired token against live Maxel.exe (expects 401 or 403)
             SettingsJsonHelper.Patch(s => s["PcDeckEnabled"] = true);
             using (var sessionOn = await ProcessAndWindowDriver.StartGuiSessionAsync(startupWaitMs: 1800, readinessTimeoutMs: 10000))
             {
                 using var clientOn = new LoopbackAndDeckClient();
-                if (ProcessAndWindowDriver.GetBoundOpenPixelPorts().Contains(47825))
+                if (ProcessAndWindowDriver.GetBoundMaxelPorts().Contains(47825))
                 {
                     TlsCallResult res = await clientOn.SendPowerAsync("unpaired-invalid-token", "shutdown");
                     Assert.True(res.StatusCode is 401 or 403, $"Expected 401 (unpaired) or 403 (public Wi-Fi guard), got {res.StatusCode}");
@@ -1038,7 +1038,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
@@ -1074,11 +1074,11 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 
-    // 26. Multi-theme switch (Rosé/Lavender/Peach/Sakura/Acrylic) + OpenPixel.exe window stability & low idle memory
+    // 26. Multi-theme switch (Rosé/Lavender/Peach/Sakura/Acrylic) + Maxel.exe window stability & low idle memory
     [Fact]
     public async Task Pair26_MultiThemeSwitch_MaintainsWindowStabilityAndLowIdleMemory()
     {
@@ -1118,7 +1118,7 @@ public sealed class Tier3_CrossFeaturePairwiseTests
         }
         finally
         {
-            ProcessAndWindowDriver.TerminateAllOpenPixelInstances();
+            ProcessAndWindowDriver.TerminateAllMaxelInstances();
         }
     }
 }
