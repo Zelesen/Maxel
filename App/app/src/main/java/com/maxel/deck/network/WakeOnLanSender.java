@@ -1,4 +1,4 @@
-package com.openpixel.deck.network;
+package com.maxel.deck.network;
 
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
