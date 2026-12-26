@@ -1,9 +1,9 @@
-package com.openpixel.deck.harness;
+package com.maxel.deck.harness;
 
 import android.content.Context;
-import com.openpixel.deck.network.WakeOnLanSender;
-import com.openpixel.deck.security.PinnedDeckClient;
-import com.openpixel.deck.security.SecurePairingStore;
+import com.maxel.deck.network.WakeOnLanSender;
+import com.maxel.deck.security.PinnedDeckClient;
+import com.maxel.deck.security.SecurePairingStore;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -31,10 +31,10 @@ import javax.net.ssl.SSLServerSocketFactory;
 import javax.net.ssl.SSLSocket;
 
 /**
- * Real JVM unit and protocol tests exercising OpenPixel Deck Java classes.
+ * Real JVM unit and protocol tests exercising Maxel Deck Java classes.
  * Outputs deterministic [PASS] / [FAIL] lines for AndroidHarnessRunner.
  */
-public final class OpenPixelDeckProtocolTests {
+public final class MaxelDeckProtocolTests {
     private static final List<String> PASSED = new ArrayList<>();
     private static final List<String> FAILED = new ArrayList<>();
 
@@ -42,14 +42,14 @@ public final class OpenPixelDeckProtocolTests {
         AndroidTestShim.ensureInitialized();
         String filter = (args != null && args.length > 0 && !args[0].isBlank()) ? args[0].trim() : null;
 
-        runTest("testWakeOnLanValidAndInvalidMacs", filter, OpenPixelDeckProtocolTests::testWakeOnLanValidAndInvalidMacs);
-        runTest("testWakeOnLanMagicPacketLayoutBytes", filter, OpenPixelDeckProtocolTests::testWakeOnLanMagicPacketLayoutBytes);
-        runTest("testQrUriParsing", filter, OpenPixelDeckProtocolTests::testQrUriParsing);
-        runTest("testQrUriParsingRejectsMalformedAndUnsupportedSchemes", filter, OpenPixelDeckProtocolTests::testQrUriParsingRejectsMalformedAndUnsupportedSchemes);
-        runTest("testUdpDiscoveryJsonParsingRequiredFields", filter, OpenPixelDeckProtocolTests::testUdpDiscoveryJsonParsingRequiredFields);
-        runTest("testSecurePairingStoreEncryptsPersistsAndClearsOnRemoval", filter, OpenPixelDeckProtocolTests::testSecurePairingStoreEncryptsPersistsAndClearsOnRemoval);
-        runTest("testPinnedDeckClientPairFetchAndPinningMismatchRejection", filter, OpenPixelDeckProtocolTests::testPinnedDeckClientPairFetchAndPinningMismatchRejection);
-        runTest("testPinnedDeckClientSubnetRediscoveryUpdatesIp", filter, OpenPixelDeckProtocolTests::testPinnedDeckClientSubnetRediscoveryUpdatesIp);
+        runTest("testWakeOnLanValidAndInvalidMacs", filter, MaxelDeckProtocolTests::testWakeOnLanValidAndInvalidMacs);
+        runTest("testWakeOnLanMagicPacketLayoutBytes", filter, MaxelDeckProtocolTests::testWakeOnLanMagicPacketLayoutBytes);
+        runTest("testQrUriParsing", filter, MaxelDeckProtocolTests::testQrUriParsing);
+        runTest("testQrUriParsingRejectsMalformedAndUnsupportedSchemes", filter, MaxelDeckProtocolTests::testQrUriParsingRejectsMalformedAndUnsupportedSchemes);
+        runTest("testUdpDiscoveryJsonParsingRequiredFields", filter, MaxelDeckProtocolTests::testUdpDiscoveryJsonParsingRequiredFields);
+        runTest("testSecurePairingStoreEncryptsPersistsAndClearsOnRemoval", filter, MaxelDeckProtocolTests::testSecurePairingStoreEncryptsPersistsAndClearsOnRemoval);
+        runTest("testPinnedDeckClientPairFetchAndPinningMismatchRejection", filter, MaxelDeckProtocolTests::testPinnedDeckClientPairFetchAndPinningMismatchRejection);
+        runTest("testPinnedDeckClientSubnetRediscoveryUpdatesIp", filter, MaxelDeckProtocolTests::testPinnedDeckClientSubnetRediscoveryUpdatesIp);
 
         System.out.println("SUMMARY: " + PASSED.size() + " passed, " + FAILED.size() + " failed");
         if (!FAILED.isEmpty() || PASSED.isEmpty()) {
@@ -136,9 +136,9 @@ public final class OpenPixelDeckProtocolTests {
     }
 
     private static void testQrUriParsing() {
-        String pairUri = "openpixel-deck://pair?ip=192.168.1.42&port=47825&code=482913&fp=abcdef0123456789&mac=AA:BB:CC:DD:EE:FF&name=My%20Workstation";
+        String pairUri = "maxel-deck://pair?ip=192.168.1.42&port=47825&code=482913&fp=abcdef0123456789&mac=AA:BB:CC:DD:EE:FF&name=My%20Workstation";
         AndroidTestShim.ParsedPairingUri p1 = AndroidTestShim.parsePairingUri(pairUri);
-        assertEquals("openpixel-deck", p1.scheme, "Scheme openpixel-deck");
+        assertEquals("maxel-deck", p1.scheme, "Scheme maxel-deck");
         assertEquals("192.168.1.42", p1.ip, "IP");
         assertEquals(47825, p1.port, "Port");
         assertEquals("482913", p1.code, "Code");
@@ -146,9 +146,9 @@ public final class OpenPixelDeckProtocolTests {
         assertEquals("AA:BB:CC:DD:EE:FF", p1.mac, "MAC");
         assertEquals("My Workstation", p1.pcName, "Decoded PC name");
 
-        String openUri = "openpixel-deck://pair?host=10.0.0.8&port=47825&code=991122&cert=deadbeef";
+        String openUri = "maxel-deck://pair?host=10.0.0.8&port=47825&code=991122&cert=deadbeef";
         AndroidTestShim.ParsedPairingUri p2 = AndroidTestShim.parsePairingUri(openUri);
-        assertEquals("openpixel-deck", p2.scheme, "Scheme openpixel-deck");
+        assertEquals("maxel-deck", p2.scheme, "Scheme maxel-deck");
         assertEquals("10.0.0.8", p2.ip, "Host fallback param");
         assertEquals("deadbeef", p2.certFingerprint, "Fingerprint from cert param");
     }
@@ -164,7 +164,7 @@ public final class OpenPixelDeckProtocolTests {
 
         boolean rejectedWrongHost = false;
         try {
-            AndroidTestShim.parsePairingUri("openpixel-deck://exec?cmd=bad");
+            AndroidTestShim.parsePairingUri("maxel-deck://exec?cmd=bad");
         } catch (IllegalArgumentException ex) {
             rejectedWrongHost = true;
         }
@@ -310,7 +310,7 @@ public final class OpenPixelDeckProtocolTests {
                     "-keystore", p12.toString(),
                     "-storepass", "testpass",
                     "-keypass", "testpass",
-                    "-dname", "CN=127.0.0.1,O=OpenPixelTest"
+                    "-dname", "CN=127.0.0.1,O=MaxelTest"
             );
             pb.redirectErrorStream(true);
             Process p = pb.start();
