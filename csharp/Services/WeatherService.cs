@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using OpenPixel.Core;
+using Maxel.Core;
 
-namespace OpenPixel.Services
+namespace Maxel.Services
 {
     /// <summary>
     /// Fetches real live weather for the user's current location (or configured WeatherCity)
@@ -195,7 +195,7 @@ namespace OpenPixel.Services
             }
             _lastQueriedCity = state.Settings.WeatherCity;
             WindowsSystemHooks.RequestUiWake();
-            try { OpenPixel.UI.AuxiliaryWindows.ForceRepaintAllWidgets(); } catch { }
+            try { Maxel.UI.AuxiliaryWindows.ForceRepaintAllWidgets(); } catch { }
         }
 
         private static string DescribeWmoCode(int code)
