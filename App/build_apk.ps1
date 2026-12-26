@@ -70,18 +70,18 @@ if (Test-Path $AssetsDir) {
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
 # Generate BuildMeta.java so the PC tab always shows the exact build version / Dev Build number
-$MetaDir = Join-Path $GenSrc "com\openpixel\deck"
+$MetaDir = Join-Path $GenSrc "com\maxel\deck"
 New-Item -ItemType Directory -Force -Path $MetaDir | Out-Null
 $IsDevJava = if ($IsDevBuild) { "true" } else { "false" }
 $MetaCode = @"
-package com.openpixel.deck;
+package com.maxel.deck;
 public final class BuildMeta {
     public static final String VERSION_NAME = "$AppVersion";
     public static final int VERSION_CODE = $VersionCode;
     public static final boolean IS_DEV_BUILD = $IsDevJava;
     public static final String DISPLAY_LABEL = IS_DEV_BUILD
         ? "Dev Build #" + VERSION_CODE + " \u00B7 v" + VERSION_NAME
-        : "OpenPixel Deck \u00B7 v" + VERSION_NAME;
+        : "Maxel Deck \u00B7 v" + VERSION_NAME;
 }
 "@
 [System.IO.File]::WriteAllText((Join-Path $MetaDir "BuildMeta.java"), $MetaCode, [System.Text.UTF8Encoding]::new($false))
@@ -101,8 +101,8 @@ Add-Type -AssemblyName System.IO.Compression
 if ($LASTEXITCODE -ne 0) { throw "d8 failed" }
 
 Write-Host "[5/6] Packaging APK and zipaligning..."
-$UnalignedApk = Join-Path $BuildDir "OpenPixelDeck-unaligned.apk"
-$AlignedApk = Join-Path $BuildDir "OpenPixelDeck-aligned.apk"
+$UnalignedApk = Join-Path $BuildDir "MaxelDeck-unaligned.apk"
+$AlignedApk = Join-Path $BuildDir "MaxelDeck-aligned.apk"
 $FinalApk = Join-Path $BuildDir "main.apk"
 $RootApk = Join-Path $AppRoot "main.apk"
 Copy-Item -Force $ResApk $UnalignedApk
@@ -121,13 +121,13 @@ if ($LASTEXITCODE -ne 0) { throw "zipalign failed" }
 
 $KeystoreDir = Join-Path $AppRoot "keystore"
 New-Item -ItemType Directory -Force -Path $KeystoreDir | Out-Null
-$Keystore = Join-Path $KeystoreDir "openpixel-deck.keystore"
+$Keystore = Join-Path $KeystoreDir "maxel-deck.keystore"
 $LegacyKeystore = Join-Path $BuildDir "debug.keystore"
 if (-not (Test-Path $Keystore)) {
     if (Test-Path $LegacyKeystore) {
         Copy-Item -Force $LegacyKeystore $Keystore
     } else {
-        & $Keytool -genkey -v -keystore $Keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=OpenPixelDeck,O=OpenPixel,C=US" | Out-Null
+        & $Keytool -genkey -v -keystore $Keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=MaxelDeck,O=Maxel,C=US" | Out-Null
     }
 }
 
