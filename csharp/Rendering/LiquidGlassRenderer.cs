@@ -7,10 +7,10 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using OpenPixel.Core;
+using Maxel.Core;
 using SkiaSharp;
 
-namespace OpenPixel.Rendering
+namespace Maxel.Rendering
 {
     public sealed class HitRegion
     {
@@ -1954,7 +1954,7 @@ namespace OpenPixel.Rendering
             if (_g == null || sizeDip <= 16.0f) return;
             FillRoundedRect(new RectangleF(left, top, sizeDip, sizeDip), 8.0f, bgColor);
 
-            string effectivePayload = string.IsNullOrEmpty(payload) ? "openpixel-deck://pair" : payload;
+            string effectivePayload = string.IsNullOrEmpty(payload) ? "maxel-deck://pair" : payload;
             QrMatrix qr;
             try
             {
